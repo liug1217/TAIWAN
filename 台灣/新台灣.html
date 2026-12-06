@@ -2,7 +2,10 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>新台灣</title>
 <!--
   新台灣：把 Blender 做好的模型放到網頁上，看起來要跟 Blender 算圖一樣。
@@ -50,6 +53,40 @@
   #wipe { position:absolute; top:0; bottom:0; width:2px; background:#fff8; pointer-events:none; }
   .tag { position:absolute; top:8px; font-size:12px; background:#000a; padding:2px 8px; border-radius:4px; pointer-events:none; }
   #status { position:absolute; left:12px; bottom:10px; font-size:12px; color:var(--dim); }
+
+  /* ---------- 開車模式 ---------- */
+  #hud, #touch { display:none; }
+  body.drive { display:block; overflow:hidden; touch-action:none; -webkit-user-select:none; user-select:none; }
+  body.drive aside { display:none; }
+  body.drive main { position:fixed; inset:0; }
+  body.drive #stage { position:absolute; inset:0; width:100% !important; height:100% !important; }
+  body.drive #hud { display:block; }
+  #hud .top { position:absolute; top:max(10px, env(safe-area-inset-top)); left:0; right:0; display:flex; gap:8px;
+    justify-content:flex-end; padding:0 max(12px, env(safe-area-inset-right)) 0 12px; pointer-events:none; }
+  #hud button { pointer-events:auto; background:#000a; color:#fff; border:1px solid #fff4; border-radius:8px;
+    padding:8px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  #hud button:active { background:#7fb3a3; color:#111; }
+  #speed { position:absolute; left:50%; transform:translateX(-50%); bottom:max(14px, env(safe-area-inset-bottom));
+    text-align:center; pointer-events:none; text-shadow:0 1px 4px #000; }
+  #speed b { font-size:46px; font-weight:700; font-variant-numeric:tabular-nums; display:block; line-height:1; }
+  #speed span { font-size:13px; opacity:.85; }
+  #keys { position:absolute; left:12px; top:max(10px, env(safe-area-inset-top)); font-size:12px; line-height:1.7;
+    background:#0008; padding:8px 10px; border-radius:8px; pointer-events:none; }
+  body.touch #keys { display:none; }
+  body.drive.touch #touch { display:block; }
+  #wheel { position:absolute; left:max(18px, env(safe-area-inset-left)); bottom:max(18px, env(safe-area-inset-bottom));
+    width:min(38vmin, 220px); height:min(38vmin, 220px); touch-action:none; }
+  #wheel svg { width:100%; height:100%; display:block; }
+  .pedal { position:absolute; bottom:max(18px, env(safe-area-inset-bottom)); touch-action:none; border-radius:12px;
+    background:#222c; border:2px solid #fff5; color:#fff; display:flex; align-items:flex-end; justify-content:center;
+    padding-bottom:10px; font-size:15px; }
+  .pedal.on { background:#7fb3a3cc; color:#111; }
+  #throttle { right:max(18px, env(safe-area-inset-right)); width:min(15vmin, 90px); height:min(42vmin, 230px); }
+  #brake { right:calc(max(18px, env(safe-area-inset-right)) + min(15vmin, 90px) + 14px); width:min(22vmin, 130px); height:min(26vmin, 150px); }
+  #hud #gear { padding:0; }
+  #hud #gear, #gear { position:absolute; right:calc(max(18px, env(safe-area-inset-right)) + min(37vmin, 220px) + 28px);
+    bottom:max(18px, env(safe-area-inset-bottom)); width:60px; height:60px; border-radius:50%; background:#000a;
+    color:#fff; border:2px solid #fff6; font-size:22px; font-weight:700; touch-action:none; }
 </style>
 </head>
 <body>
@@ -86,6 +123,29 @@
     <div class="tag" id="tagR" style="right:8px">網頁</div>
   </div>
   <div id="status">載入中…</div>
+  <div id="hud">
+    <div class="top">
+      <button id="btnView">視角：車後追蹤</button>
+      <button id="btnReset">回起點</button>
+      <button id="btnFull">全螢幕</button>
+      <button id="btnCompare">比對模式</button>
+    </div>
+    <div id="keys">W／↑ 油門　S／↓ 煞車（停住按住＝倒車）<br>A D／← → 方向盤　C 換視角<br>F 全螢幕　R 回起點　G 切 D／R 檔</div>
+    <div id="speed"><b id="kmh">0</b><span id="gearTxt">D 檔 · km/h</span></div>
+    <div id="touch">
+      <div id="wheel"><svg viewBox="-100 -100 200 200" id="wheelImg">
+        <circle r="90" fill="none" stroke="#111d" stroke-width="20"/>
+        <circle r="90" fill="none" stroke="#fff5" stroke-width="2"/>
+        <rect x="-80" y="-6" width="160" height="12" rx="6" fill="#111d"/>
+        <rect x="-6" y="0" width="12" height="80" rx="6" fill="#111d"/>
+        <circle r="22" fill="#222e" stroke="#fff5" stroke-width="2"/>
+        <rect x="-5" y="-100" width="10" height="20" rx="3" fill="#7fb3a3"/>
+      </svg></div>
+      <button id="gear">D</button>
+      <div class="pedal" id="brake">煞車</div>
+      <div class="pedal" id="throttle">油門</div>
+    </div>
+  </div>
 </main>
 
 <script type="module">
@@ -93,20 +153,34 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { Drive, bindControls } from "./web/drive.js";
 
 const SCENES = [
   { id: "yuanshan", name: "圓山大橋（整段場景）", sub: "國道一號 圓山大橋 · 建造區 w3 全部物件", first: "Cam_w_sv03_driver_east_h110" },
   { id: "parapet", name: "橋外側護牆（精細模型）", sub: "國道一號 圓山大橋 · 橋外側護牆與鋼管欄杆", first: "Cam_sv_p1" },
 ];
-const sceneId = new URLSearchParams(location.search).get("scene") || "yuanshan";
+const params = new URLSearchParams(location.search);
+const sceneId = params.get("scene") || "yuanshan";
 const SCENE = SCENES.find(s => s.id === sceneId) || SCENES[0];
+// 模式：開車（預設，圓山場景）／比對（原本的 Blender 比對工具，?mode=compare）
+const MODE = SCENE.id === "yuanshan" && params.get("mode") !== "compare" ? "drive" : "compare";
+const TOUCH = params.get("touch") === "1" || matchMedia("(pointer: coarse)").matches || navigator.maxTouchPoints > 0 && !matchMedia("(pointer: fine)").matches;
+if (MODE === "drive") document.body.classList.add("drive");
+if (TOUCH) document.body.classList.add("touch");
 const BASE = `./web/${SCENE.id}/`;
 document.getElementById("sub").textContent = SCENE.sub;
 for (const s of SCENES) {
   const b = document.createElement("button");
   b.className = "view" + (s === SCENE ? " on" : "");
   b.textContent = s.name;
-  b.onclick = () => { location.search = "?scene=" + s.id; };
+  b.onclick = () => { location.search = "?scene=" + s.id + (s.id === "yuanshan" ? "&mode=compare" : ""); };
+  document.getElementById("scenes").appendChild(b);
+}
+if (SCENE.id === "yuanshan") {
+  const b = document.createElement("button");
+  b.className = "view";
+  b.textContent = "🚗 開車模式";
+  b.onclick = () => { location.search = "?scene=yuanshan"; };
   document.getElementById("scenes").appendChild(b);
 }
 const stage = document.getElementById("stage");
@@ -120,7 +194,7 @@ const showRef = document.getElementById("showRef");
 const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true });   // 標線離路面只有 4 mm，遠處才不會閃
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.AgXToneMapping;          // 跟 Blender 的 AgX 一樣
-renderer.setPixelRatio(window.devicePixelRatio);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, TOUCH ? 1.5 : 2));   // 手機解析度降一點，跑得順
 stage.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
@@ -132,6 +206,15 @@ let aspect = 800 / 485;
 
 function layout() {
   const main = stage.parentElement;
+  if (MODE === "drive") {                     // 開車：畫面填滿整個視窗
+    const w = main.clientWidth, h = main.clientHeight;
+    renderer.setSize(w, h);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    refBox.style.display = wipe.style.display = "none";
+    document.getElementById("tagL").style.display = document.getElementById("tagR").style.display = "none";
+    return;
+  }
   const W = main.clientWidth - 24, H = main.clientHeight - 24;
   let w = W, h = W / aspect;
   if (h > H) { h = H; w = H * aspect; }
@@ -295,12 +378,63 @@ async function main() {
     box.appendChild(b);
     if (!first || c.name === SCENE.first) first = [c, b];
   }
+  if (MODE === "drive") return startDrive();
   useCam(...first);
   statusEl.textContent = "";
   renderer.setAnimationLoop(() => { fly(); if (controls.enabled) controls.update(); renderer.render(scene, camera); });
 }
 
+// ---------------- 開車模式 ----------------
+async function toggleFullscreen() {
+  const d = document, el = d.documentElement;
+  if (d.fullscreenElement || d.webkitFullscreenElement) { (d.exitFullscreen || d.webkitExitFullscreen).call(d); return; }
+  const req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (!req) {
+    statusEl.textContent = "這台裝置的瀏覽器不支援網頁全螢幕（iPhone：分享 → 加入主畫面，從主畫面打開就是全螢幕）";
+    setTimeout(() => { statusEl.textContent = ""; }, 6000);
+    return;
+  }
+  try {
+    await req.call(el, { navigationUI: "hide" });
+    if (screen.orientation && screen.orientation.lock) await screen.orientation.lock("landscape").catch(() => {});   // 手機轉橫的
+  } catch (e) { console.warn(e); }
+}
+
+async function startDrive() {
+  statusEl.textContent = "載入道路…";
+  const roadData = await (await fetch(BASE + "road.json")).json();
+  const drive = new Drive({ scene, camera, roadData });
+  const $ = id => document.getElementById(id);
+  const ui = {
+    wheel: $("wheel"), wheelImg: $("wheelImg"), throttle: $("throttle"), brake: $("brake"), gear: $("gear"),
+    onView: v => { $("btnView").textContent = "視角：" + v.name; },
+    toggleFullscreen,
+  };
+  const poll = bindControls(drive, ui);
+  $("btnView").onclick = e => { ui.onView(drive.nextView()); e.currentTarget.blur(); };
+  $("btnReset").onclick = e => { drive.reset(); e.currentTarget.blur(); };
+  $("btnFull").onclick = e => { toggleFullscreen(); e.currentTarget.blur(); };
+  $("btnCompare").onclick = () => { location.search = "?scene=yuanshan&mode=compare"; };
+  for (const ev of ["fullscreenchange", "webkitfullscreenchange"]) document.addEventListener(ev, () => setTimeout(layout, 50));
+  window.__drive = drive;
+  layout();
+  statusEl.textContent = "";
+  const kmh = $("kmh"), gearTxt = $("gearTxt"), gearBtn = $("gear");
+  const clk = new THREE.Clock();
+  renderer.setAnimationLoop(() => {
+    // 照真實時間算（畫面卡的時候車速不會跟著變慢）：每格最多補 1 秒，切成 ≤ 1/60 秒的小步
+    const dt = Math.min(clk.getDelta(), 1.0);
+    const n = Math.max(1, Math.ceil(dt / (1 / 60)));
+    for (let i = 0; i < n; i++) { poll(dt / n); drive.update(dt / n); }
+    kmh.textContent = Math.round(drive.kmh());
+    gearTxt.textContent = `${drive.gear} 檔 · km/h`;
+    gearBtn.textContent = drive.gear;
+    renderer.render(scene, camera);
+  });
+}
+
 window.addEventListener("resize", layout);
+window.addEventListener("orientationchange", () => setTimeout(layout, 200));
 layout();
 main().catch(err => { statusEl.textContent = "載入失敗：" + err.message; console.error(err); });
 </script>

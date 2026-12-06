@@ -10,6 +10,103 @@
   "Trees_lit": "tex/lm_Trees_lit.png",
   "Viaduct_Concrete_lit": "tex/lm_Viaduct_Concrete_lit.png"
  },
+ "unique": {
+  "UQ_BP_Module_EndX_00": {
+   "color": "tex/uq2_BP_Module_EndX_00_color.bc1",
+   "normal": "tex/uq2_BP_Module_EndX_00_normal.bc1",
+   "orm": "tex/uq2_BP_Module_EndX_00_orm.bc1"
+  },
+  "UQ_BP_Module_00": {
+   "color": "tex/uq2_BP_Module_00_color.bc1",
+   "normal": "tex/uq2_BP_Module_00_normal.bc1",
+   "orm": "tex/uq2_BP_Module_00_orm.bc1"
+  },
+  "UQ_BP_Module_01": {
+   "color": "tex/uq2_BP_Module_01_color.bc1",
+   "normal": "tex/uq2_BP_Module_01_normal.bc1",
+   "orm": "tex/uq2_BP_Module_01_orm.bc1"
+  },
+  "UQ_BP_Module_02": {
+   "color": "tex/uq2_BP_Module_02_color.bc1",
+   "normal": "tex/uq2_BP_Module_02_normal.bc1",
+   "orm": "tex/uq2_BP_Module_02_orm.bc1"
+  },
+  "UQ_BP_Module_03": {
+   "color": "tex/uq2_BP_Module_03_color.bc1",
+   "normal": "tex/uq2_BP_Module_03_normal.bc1",
+   "orm": "tex/uq2_BP_Module_03_orm.bc1"
+  },
+  "UQ_BP_Module_04": {
+   "color": "tex/uq2_BP_Module_04_color.bc1",
+   "normal": "tex/uq2_BP_Module_04_normal.bc1",
+   "orm": "tex/uq2_BP_Module_04_orm.bc1"
+  },
+  "UQ_BP_Module_05": {
+   "color": "tex/uq2_BP_Module_05_color.bc1",
+   "normal": "tex/uq2_BP_Module_05_normal.bc1",
+   "orm": "tex/uq2_BP_Module_05_orm.bc1"
+  },
+  "UQ_BP_Module_06": {
+   "color": "tex/uq2_BP_Module_06_color.bc1",
+   "normal": "tex/uq2_BP_Module_06_normal.bc1",
+   "orm": "tex/uq2_BP_Module_06_orm.bc1"
+  },
+  "UQ_BP_Module_07": {
+   "color": "tex/uq2_BP_Module_07_color.bc1",
+   "normal": "tex/uq2_BP_Module_07_normal.bc1",
+   "orm": "tex/uq2_BP_Module_07_orm.bc1"
+  },
+  "UQ_BP_Module_08": {
+   "color": "tex/uq2_BP_Module_08_color.bc1",
+   "normal": "tex/uq2_BP_Module_08_normal.bc1",
+   "orm": "tex/uq2_BP_Module_08_orm.bc1"
+  },
+  "UQ_BP_Module_09": {
+   "color": "tex/uq2_BP_Module_09_color.bc1",
+   "normal": "tex/uq2_BP_Module_09_normal.bc1",
+   "orm": "tex/uq2_BP_Module_09_orm.bc1"
+  },
+  "UQ_BP_Module_Start_00": {
+   "color": "tex/uq2_BP_Module_Start_00_color.bc1",
+   "normal": "tex/uq2_BP_Module_Start_00_normal.bc1",
+   "orm": "tex/uq2_BP_Module_Start_00_orm.bc1"
+  },
+  "UQ_NJ_Barrier_00": {
+   "color": "tex/uq2_NJ_Barrier_00_color.bc1",
+   "normal": "tex/uq2_NJ_Barrier_00_normal.bc1",
+   "orm": "tex/uq2_NJ_Barrier_00_orm.bc1"
+  },
+  "UQ_NJ_Barrier_01": {
+   "color": "tex/uq2_NJ_Barrier_01_color.bc1",
+   "normal": "tex/uq2_NJ_Barrier_01_normal.bc1",
+   "orm": "tex/uq2_NJ_Barrier_01_orm.bc1"
+  },
+  "UQ_NJ_Barrier_02": {
+   "color": "tex/uq2_NJ_Barrier_02_color.bc1",
+   "normal": "tex/uq2_NJ_Barrier_02_normal.bc1",
+   "orm": "tex/uq2_NJ_Barrier_02_orm.bc1"
+  },
+  "UQ_NJ_Barrier_03": {
+   "color": "tex/uq2_NJ_Barrier_03_color.bc1",
+   "normal": "tex/uq2_NJ_Barrier_03_normal.bc1",
+   "orm": "tex/uq2_NJ_Barrier_03_orm.bc1"
+  },
+  "UQ_NJ_Barrier_04": {
+   "color": "tex/uq2_NJ_Barrier_04_color.bc1",
+   "normal": "tex/uq2_NJ_Barrier_04_normal.bc1",
+   "orm": "tex/uq2_NJ_Barrier_04_orm.bc1"
+  },
+  "UQ_NJ_Barrier_05": {
+   "color": "tex/uq2_NJ_Barrier_05_color.bc1",
+   "normal": "tex/uq2_NJ_Barrier_05_normal.bc1",
+   "orm": "tex/uq2_NJ_Barrier_05_orm.bc1"
+  },
+  "UQ_NJ_Barrier_06": {
+   "color": "tex/uq2_NJ_Barrier_06_color.bc1",
+   "normal": "tex/uq2_NJ_Barrier_06_normal.bc1",
+   "orm": "tex/uq2_NJ_Barrier_06_orm.bc1"
+  }
+ },
  "cameras": [
   {
    "name": "Cam_w_sv03_driver_east_h110",
@@ -29,7 +126,7 @@
     800,
     484
    ],
-   "ref": "ref/w5_w_sv03_driver_east_h110.png"
+   "ref": "ref/w6_w_sv03_driver_east_h110.png"
   },
   {
    "name": "Cam_w_sv02_driver_west_h290",
@@ -49,7 +146,7 @@
     800,
     484
    ],
-   "ref": "ref/w5_w_sv02_driver_west_h290.png"
+   "ref": "ref/w6_w_sv02_driver_west_h290.png"
   },
   {
    "name": "Cam_w_sv01_outer_edge_h200",
@@ -69,7 +166,7 @@
     800,
     484
    ],
-   "ref": "ref/w5_w_sv01_outer_edge_h200.png"
+   "ref": "ref/w6_w_sv01_outer_edge_h200.png"
   },
   {
    "name": "Cam_sv01_oblique_west_h320",
@@ -89,7 +186,7 @@
     800,
     484
    ],
-   "ref": "ref/w5_sv01_oblique_west_h320.png"
+   "ref": "ref/w6_sv01_oblique_west_h320.png"
   },
   {
    "name": "Cam_Aerial",
@@ -109,7 +206,7 @@
     1600,
     900
    ],
-   "ref": "ref/w5_aerial.png"
+   "ref": "ref/w6_aerial.png"
   }
  ]
 }

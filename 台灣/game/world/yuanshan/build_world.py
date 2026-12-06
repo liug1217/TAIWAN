@@ -40,7 +40,7 @@ PARAPET_JITTER = 0.012  # 每段前後錯位（街景接縫處看得到小台階
 PANO = (25.075561, 121.5242358)   # 街景比對點（圓山大橋上）
 SV_CAM_H = 2.57         # 街景車相機高（用車道寬反推）
 BLOCKOUTS = True        # 加上周邊粗模（blockouts.py）
-VER = "w7"              # 算圖版本號（w4：橋外側精細護牆；w5：所有道路曲線改貝茲；w6：刪除不存在的路面字；w7：精細防眩板＋護牆尾端彎管）
+VER = "w9"              # 算圖版本號（w9：精細汐五高架＋OSM 頂面道路、鵝頸路燈、基隆端做法的樹與草、程序式河水、刪穿模房子；w8：刪除車流粗模；w4：橋外側精細護牆；w5：所有道路曲線改貝茲；w6：刪除不存在的路面字；w7：精細防眩板＋護牆尾端彎管）
 LINE_W = 0.15           # 標線寬
 DASH, GAP = 4.0, 6.0    # 車道虛線：劃 4 m、空 6 m
 STEP = 2.0              # OSM 中點取樣間距（擬合前）
@@ -568,6 +568,29 @@ def sv_cam(name, pos, heading, pitch_t, fov=75.0):
     return ob
 
 
+def write_road_json(mid, left, s, side_a, pano, k):
+    """網頁開車用的道路資料 web/yuanshan/road.json（座標已換成 three.js：x, 高, −y）。
+    中線每 2 m 一點＋左法線；橫向尺寸跟路面、護欄、護牆同一組參數。"""
+    idx = list(range(0, len(s), 2)) + ([len(s) - 1] if (len(s) - 1) % 2 else [])
+    to3 = lambda p: [round(float(p[0]), 3), 0.0, round(float(-p[1]), 3)]
+    d = {
+        "note": "build_world.py 產生：中線（沿 A 方向）、左法線；side_a 那一側的車道往 s 增加的方向開（台灣靠右）",
+        "mid": [to3(mid[i]) for i in idx],
+        "left": [[round(float(left[i][0]), 5), 0.0, round(float(-left[i][1]), 5)] for i in idx],
+        "s": [round(float(s[i]), 3) for i in idx],
+        "side_a": int(side_a),
+        "lanes": LANES, "lane_w": LANE_W, "inner_sh": INNER_SH, "outer_sh": OUTER_SH,
+        "barrier_half": 0.305,                                   # 中央護欄半寬（底）
+        "wall_off": INNER_SH + LANES * LANE_W + OUTER_SH,        # 中線 → 護牆內面
+        "start": {"s": round(float(s[k]), 3), "lat": round(float(np.dot(pano - mid[k], left[k])), 3)},
+    }
+    out = os.path.join(ROOT, "web", "yuanshan", "road.json")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        json.dump(d, f, ensure_ascii=False)
+    print("road.json", out, len(idx), "點")
+
+
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene
@@ -609,9 +632,13 @@ def main():
                mid=mid, left=left, s=s, tan=tan, side_a=side_a, resample=resample, smooth=smooth,
                sweep=sweep_segments, frame_at=frame_at, steel=steel, white=white,
                edge_off=INNER_SH + LANES * LANE_W + OUTER_SH + PARAPET_W / 2,
-               inner=INNER_SH, lane_w=LANE_W, skip_glare=True)
+               inner=INNER_SH, lane_w=LANE_W, skip_glare=True,
+               asphalt=asphalt, yellow=yellow,
+               xiwu_v2=True, swan_lamps=True, details=True,
+               edge_lamps=False)    # 街景：主線外側沒有路燈（看到的都是高架上的）
     if BLOCKOUTS:
         blockouts.build_all(ctx)
+    write_road_json(mid, left, s, side_a, pano, k)
     red = bpy.data.materials.new("OSM_Red")
     red.use_nodes = True
     rp = red.node_tree.nodes["Principled BSDF"]
@@ -620,6 +647,8 @@ def main():
     rp.inputs["Emission Strength"].default_value = 2.0
     list(osm_overlay(ways, red))
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "yuanshan_world.blend"))
+    if "norender" in sys.argv:              # 只建世界檔（趕著匯出網頁時）
+        return
 
     # ---- 算圖：跟街景同位置、同方向、同視角 ----
     lat = float(np.dot(pano - mid[k], left[k]))

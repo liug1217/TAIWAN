@@ -37,7 +37,7 @@ BLEND = bpy.data.filepath
 HERE = os.path.dirname(BLEND)
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 RENDERS = os.path.join(HERE, "renders")
-VER = "w6"
+VER = "w9"
 
 sc = bpy.context.scene
 sc.render.engine = "CYCLES"
@@ -288,9 +288,12 @@ def keep_only_uv(me, name):
 
 
 # ================= 1. 準備：文字轉網格、拿掉不算圖的東西 =================
+SKIP_VEG = "veg" not in ARGS                 # 植栽（Poly Haven 每棵 200 萬面）要走實例清單，合併網格會爆 → 預設先不匯出
 for ob in list(bpy.data.objects):
     if ob.hide_render or ob.type not in ("MESH", "FONT", "CURVE"):
         bpy.data.objects.remove(ob)          # OSM 檢查線（不算圖）、相機、燈：不匯出
+    elif SKIP_VEG and ob.name.startswith(("Veg_", "Grass_Field", "PH_", "Bezier_")):
+        bpy.data.objects.remove(ob)
 for ob in [o for o in bpy.data.objects if o.type in ("FONT", "CURVE")]:
     select_only(ob)
     bpy.ops.object.convert(target="MESH")

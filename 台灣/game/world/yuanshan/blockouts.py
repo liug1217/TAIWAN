@@ -32,7 +32,16 @@ N_CARS = 70
 SEED = 7
 
 
+MEDIAN_LAMP_AHEAD = 10.0    # 街景點前方最近中央燈：方位 81°、離中線 6.03 m → 沿路 10 m
+
 # ---------- 小工具 ----------
+def _travel(ctx):
+    """街景車的行駛方向（沿 s 為 +1、逆 s 為 -1）。"""
+    pano_side = 1 if ctx["pano_lat"] > 0 else -1
+    return 1 if pano_side == ctx["side_a"] else -1
+
+
+
 def coll(name):
     c = bpy.data.collections.new(name)
     bpy.context.scene.collection.children.link(c)
@@ -123,7 +132,49 @@ def dist_to(poly, p):
     return float(np.min(np.linalg.norm(poly - p, axis=1)))
 
 
+def seg_dist(poly, p):
+    """點到折線（線段，不只頂點）的最短距離。"""
+    a, b = poly[:-1], poly[1:]
+    e = b - a
+    t = np.clip(np.einsum("ij,ij->i", p - a, e) / np.maximum(np.einsum("ij,ij->i", e, e), 1e-9), 0, 1)
+    return float(np.min(np.linalg.norm(a + e * t[:, None] - p, axis=1)))
+
+
+ROAD_CLEAR = 18.0       # 房子外緣離任何 OSM 道路（主線、高架、匝道）中心線至少這麼遠
+
+
+RIVER_W = 140.0         # 基隆河寬（background 的河面）
+
+
+def in_river(pano, tan_k, p, rad):
+    """河面：過街景點、沿主線切線方向寬 RIVER_W 的長條；房子壓到河就算穿模。"""
+    return abs(float(np.dot(p - pano, tan_k))) < RIVER_W / 2 + rad
+
+
+def clear_of_roads(ways, p, rad):
+    """房子（半徑 rad 的圓）不能壓到任何 OSM 道路 → 不穿模。"""
+    return all(seg_dist(pts, p) > rad + ROAD_CLEAR for pts in ways.values() if len(pts) > 1)
+
+
 # ---------- 1. 汐五高架 ----------
+def xiwu_v2(ctx, c):
+    """w9：lab/xiwu_viaduct 照街景精細建模的變斷面箱梁（viaduct.py）＋ OSM 頂面道路＋鵝頸路燈。"""
+    import viaduct
+    import details
+    W = ctx["ways"]
+    for ids in XIWU_WAYS:                       # 先建貝茲中心線物件（viaduct.SPEC 的里程以它為準）
+        pts = np.vstack([W[ids[0]]] + [W[i][1:] for i in ids[1:]])
+        path_frames(clip_near(pts, ctx["pano"], CLIP_R), ctx, name=f"Bezier_Xiwu_{ids[0]}")
+    mats = dict(concrete=viaduct.make_concrete(2), pier=viaduct.make_concrete(2, uv=False),
+                steel=ctx["steel"], lamp_mesh=details.lamp_mesh("viaduct"),
+                parapet=bpy.data.materials.get("NJ_Concrete"),     # 跟主線中央護欄同材質
+                asphalt=ctx["asphalt"], white=ctx["white"], yellow=ctx["yellow"])
+    for name, spv in viaduct.SPEC.items():
+        r, left, s = viaduct.path_from_curve(bpy.data.objects[name])
+        viaduct.build(name.replace("Bezier_", ""), r, left, s, spv, mats, c)
+    print("汐五高架（精細 v2）完成")
+
+
 def xiwu(ctx, c):
     con = simple_mat("Viaduct_Concrete", (0.30, 0.29, 0.27), 0.85, noise=0.12)
     W = ctx["ways"]
@@ -160,8 +211,28 @@ def xiwu(ctx, c):
 # ---------- 2. 路燈、防眩支柱 ----------
 def lamps_and_posts(ctx, c):
     steel = ctx["steel"]
-    head = simple_mat("Lamp_Head", (0.55, 0.56, 0.55), 0.4, 0.6)
     mid, left, s = ctx["mid"], ctx["left"], ctx["s"]
+    if ctx.get("swan_lamps"):                   # w9：照街景的鵝頸臂路燈（details.py）
+        import details
+        med_me, edge_me = details.lamp_mesh("median"), details.lamp_mesh("edge")
+        e = ctx["edge_off"]
+        n = 0
+        # 街景（refs/spot01/10 仰視）：最近的中央燈在起點前方 MEDIAN_LAMP_AHEAD m，建國北路牌掛在它旁邊
+        t0 = s[ctx["pano_k"]] + _travel(ctx) * MEDIAN_LAMP_AHEAD
+        for t in np.arange(t0 % LAMP_STEP, s[-1], LAMP_STEP):
+            p, l = ctx["frame_at"](mid, left, s, t)
+            ang = math.atan2(l[1], l[0]) - math.pi / 2
+            inst(med_me, f"Lamp_Median.{n:03d}", (p[0], p[1], 0), ang, c)
+            if ctx.get("edge_lamps", True):
+                for sg in (+1, -1):
+                    q, _ = ctx["frame_at"](mid, left, s, t + LAMP_STEP / 2)
+                    q = q + l * sg * e
+                    inst(edge_me, f"Lamp_Edge.{n:03d}{'L' if sg > 0 else 'R'}", (q[0], q[1], 0),
+                         ang + (math.pi if sg > 0 else 0), c)     # 臂朝路面
+            n += 1
+        print(f"鵝頸路燈 {n} 組")
+        return
+    head = simple_mat("Lamp_Head", (0.55, 0.56, 0.55), 0.4, 0.6)
     # 中央雙臂燈（本地 x 沿路、y 橫向）
     v, f = [], []
     z0 = 0.81
@@ -231,8 +302,8 @@ def road_text_and_sign(ctx, c):
     # 路面字「中山高速」已刪除（2026-12-06）：圓山段路面實際上沒有這組字
     # 建國北路牌：掛在中央燈桿旁，面向東行（街景 h110 前方）車輛
     pano_side = 1 if ctx["pano_lat"] > 0 else -1
-    travel = 1 if pano_side == side_a else -1
-    t = s[k] + travel * 22
+    travel = _travel(ctx)
+    t = s[k] + travel * MEDIAN_LAMP_AHEAD                # 街景：牌掛在最近那支中央燈旁（原本 22 m 太遠）
     p, l = ctx["frame_at"](mid, left, s, t)
     d = np.array([l[1], -l[0]]) * travel
     face = math.atan2(-d[1], -d[0])                   # 面板朝向來車
@@ -270,7 +341,7 @@ def background(ctx, c):
     bpy.ops.mesh.primitive_plane_add(size=1, location=(pano[0], pano[1], GROUND_Z + 0.05))
     r = bpy.context.active_object
     r.name = "River_Keelung"
-    r.scale = (140, 4000, 1)
+    r.scale = (RIVER_W, 4000, 1)
     r.rotation_euler = (0, 0, ang)
     r.data.materials.append(water)
     # 圓山綠地（街景 h200 方向的樹林小丘）
@@ -295,13 +366,27 @@ def background(ctx, c):
         a = rnd.uniform(0, 2 * math.pi)
         dist = rnd.uniform(450, 1900)
         p = pano + np.array([math.cos(a), math.sin(a)]) * dist
-        if dist_to(mid, p) < 160:
+        sc = (rnd.uniform(18, 45), rnd.uniform(18, 45), rnd.uniform(12, 95))
+        rot = rnd.uniform(0, math.pi)
+        rad = 0.71 * max(sc[0], sc[1])
+        if dist_to(mid, p) < 160 or not clear_of_roads(ctx["ways"], p, rad):
             continue
-        ob = inst(unit, f"City.{n:03d}", (p[0], p[1], GROUND_Z), rnd.uniform(0, math.pi), c,
-                  (rnd.uniform(18, 45), rnd.uniform(18, 45), rnd.uniform(12, 95)))
+        if ctx.get("details"):                         # w9：用 OSM 實際河面判斷
+            import details
+            if details.in_water(pano, p[None])[0] or details.dist_to_shore(pano, p[None])[0] < rad + 10:
+                continue
+        elif in_river(pano, tan_k, p, rad):
+            continue                                   # 壓到道路（主線、汐五高架、匝道）或河 → 不放（避免穿模）
+        ob = inst(unit, f"City.{n:03d}", (p[0], p[1], GROUND_Z), rot, c, sc)
         ob.material_slots[0].link = "OBJECT"          # 同一網格、每棟不同灰
         ob.material_slots[0].material = rnd.choice(city_mats)
         n += 1
+    if ctx.get("details"):                      # w9：基隆端做法的草地、樹、棕櫚、灌木；程序式河水
+        import details
+        details.apply_ground_and_water()
+        details.osm_river(ctx, GROUND_Z)
+        details.carousel(ctx, c, GROUND_Z)
+        details.vegetation(ctx, coll("Vegetation"), clear_of_roads, GROUND_Z)
     print("背景完成")
 
 
@@ -344,8 +429,12 @@ def traffic(ctx, c):
 
 
 def build_all(ctx):
-    xiwu(ctx, coll("Blockout_Xiwu"))
+    if ctx.get("xiwu_v2"):
+        xiwu_v2(ctx, coll("Xiwu_Viaduct"))
+    else:
+        xiwu(ctx, coll("Blockout_Xiwu"))
     lamps_and_posts(ctx, coll("Blockout_Lamps_Glare"))
     road_text_and_sign(ctx, coll("Blockout_Text_Sign"))
     background(ctx, coll("Blockout_Background"))
-    traffic(ctx, coll("Blockout_Traffic"))
+    # 車流粗模已刪除（2026-12-06 使用者：先刪掉，之後換成精細建模的卡車、貨車、一般車）
+    # traffic(ctx, coll("Blockout_Traffic"))
