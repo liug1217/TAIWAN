@@ -17,6 +17,7 @@ import random
 
 import bpy
 import numpy as np
+from mathutils import Matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEX_DIR = os.path.join(HERE, "textures")
@@ -692,17 +693,39 @@ GRASS_COUNT = 250000
 GRASS_SCALE = (1.6, 2.6)
 
 
+# 第二批（island_tree_01~03、shrub_01/03/04、fern_02）：tools/fetch_polyhaven.ps1 下載、
+# tools/extract_polyhaven_veg2.py 轉成 blend，放本機快取（太大不進 git）；沒有就只用第一批
+PH2_BLEND = os.path.join(os.path.expanduser("~"), "Documents", "polyhaven_cache", "polyhaven_veg2.blend")
+# 樹種：(網格名前綴, 權重, 樹高範圍 m)。圓山河岸、小丘是亞熱帶闊葉林，混種不同樹形
+TREE_SPECIES = [("PH_tree_small_02", 0.40, (10.0, 15.6)),
+                ("PH_island_tree_01", 0.25, (6.0, 10.0)),     # 原 5.0 m，放大不超過 2 倍（葉子不會變巨大）
+                ("PH_island_tree_02", 0.17, (5.0, 8.0)),      # 原 3.4 m
+                ("PH_island_tree_03", 0.18, (4.0, 7.0))]      # 原 2.6 m
+# 灌木：(前綴, 高度範圍 m)。shrub_01／04 一個檔是一排好幾株（沒法單株擺），不用
+SHRUB_SPECIES = [("PH_shrub_02", None), ("PH_shrub_03", (0.4, 0.9)), ("PH_fern_02", (0.5, 1.0))]
+
+
 def ph_meshes():
-    """polyhaven_veg.blend → {名稱: 網格}（tools/extract_polyhaven_veg.py 產生）。沒有檔案就回傳空 dict。"""
+    """polyhaven_veg.blend（＋第二批 polyhaven_veg2.blend）→ {名稱: 網格}。沒有檔案就回傳空 dict。"""
     if not os.path.exists(PH_BLEND):
         return {}
     have = {m.name: m for m in bpy.data.meshes if m.name.startswith("PH_")}
     if have:
         return have
-    with bpy.data.libraries.load(PH_BLEND, link=False) as (src, dst):
-        dst.meshes = [n for n in src.meshes if n.startswith("PH_")]
-    print(f"Poly Haven 植物 {len(dst.meshes)} 種")
-    return {m.name: m for m in dst.meshes}
+    out = {}
+    for path in (PH_BLEND, PH2_BLEND):
+        if not os.path.exists(path):
+            print("沒有", path)
+            continue
+        with bpy.data.libraries.load(path, link=False) as (src, dst):
+            dst.meshes = [n for n in src.meshes if n.startswith("PH_")]
+        out.update({m.name: m for m in dst.meshes})
+    print(f"Poly Haven 植物 {len(out)} 種")
+    return out
+
+
+def _height(me):
+    return max(v.co.z for v in me.vertices) if len(me.vertices) else 1.0
 
 
 def grass_field(ctx, c, clear_of_roads, ground_z, ph):
@@ -729,6 +752,11 @@ def grass_field(ctx, c, clear_of_roads, ground_z, ph):
     src = bpy.data.collections.new("PH_Grass_Src")          # 不連到場景：只給粒子當實例來源
     for name, m in ph.items():
         if name.startswith("PH_grass_"):
+            # 毛髮粒子的實例：物件的 +Y 對齊毛髮方向（朝上）。草叢網格是 Z 朝上 → 先轉成 Y 朝上，
+            # 否則草叢會整叢躺平（舊版就是躺的）
+            if not m.get("y_up"):
+                m.transform(Matrix.Rotation(-math.pi / 2, 4, "X"))
+                m["y_up"] = 1
             src.objects.link(bpy.data.objects.new(name, m))
     mod = ob.modifiers.new("Grass", "PARTICLE_SYSTEM")
     ps = mod.particle_system.settings
@@ -756,13 +784,43 @@ def vegetation(ctx, c, clear_of_roads, ground_z):
     pano = ctx["pano"]
     ph = ph_meshes()
     if ph:
-        trees = [ph["PH_tree_small_02"]]
-        shrubs = [m for k, m in sorted(ph.items()) if k.startswith("PH_shrub_02")]
+        # 樹：每個樹種的變體 + 權重 + 樹高（不同樹種、不同大小，不會整片一樣）
+        species = []
+        for pre, w, hr in TREE_SPECIES:
+            vs = [m for k, m in sorted(ph.items()) if k.startswith(pre)]
+            if vs:
+                species.append((vs, w, hr))
+        trees = None
+        shrubs = [m for k, m in sorted(ph.items()) if k.startswith(tuple(p for p, _ in SHRUB_SPECIES))]
+        shrub_h = {m.name: next(h for p, h in SHRUB_SPECIES if m.name.startswith(p)) for m in shrubs}
         tsc, ssc = TREE_SCALE, SHRUB_SCALE
+        hcache = {}
+
+        def pick_tree():
+            vs, _, hr = rnd.choices(species, weights=[s[1] for s in species])[0]
+            me = rnd.choice(vs)
+            if me.name not in hcache:
+                hcache[me.name] = _height(me)
+            return me, rnd.uniform(*hr) / hcache[me.name]
+
+        def pick_shrub():
+            me = rnd.choice(shrubs)
+            if me.name not in hcache:
+                hcache[me.name] = _height(me)
+            hr = shrub_h[me.name]
+            if hr is None:                       # shrub_02：跟之前一樣的縮放
+                return me, rnd.uniform(*ssc)
+            return me, rnd.uniform(*hr) / hcache[me.name]
     else:
         trees = [tree_mesh(k, H) for k, H in enumerate((7.0, 9.0, 11.0, 13.0, 15.0))]
         shrubs = [shrub_mesh(k, rh, rv) for k, (rh, rv) in enumerate(((0.8, 0.7), (1.2, 0.9), (1.6, 1.2)))]
         tsc, ssc = (0.8, 1.2), (0.8, 1.3)
+
+        def pick_tree():
+            return rnd.choice(trees), rnd.uniform(*tsc)
+
+        def pick_shrub():
+            return rnd.choice(shrubs), rnd.uniform(*ssc)
     palms = [palm_mesh(k) for k in range(2)]
     n = [0, 0, 0]
 
@@ -782,7 +840,8 @@ def vegetation(ctx, c, clear_of_roads, ground_z):
             put(rnd.choice(palms), p, z, "Palm", rnd.uniform(0.85, 1.15))
             n[1] += 1
         else:
-            put(rnd.choice(trees), p, z, "Tree", rnd.uniform(*tsc))
+            me, s = pick_tree()
+            put(me, p, z, "Tree", s)
             n[0] += 1
     # 1) 小丘樹林（抖動格點，間距 9 m）
     for h in [o for o in bpy.data.objects if o.name.startswith("Hill_Trees")]:
@@ -819,9 +878,15 @@ def vegetation(ctx, c, clear_of_roads, ground_z):
             continue
         if not clear_of_roads(ctx["ways"], p, 2.0) or np.linalg.norm(p - keep_out) < CAROUSEL_R + 3:
             continue
-        put(rnd.choice(shrubs), p, ground_z, "Shrub", rnd.uniform(*ssc))
+        me, s = pick_shrub()
+        put(me, p, ground_z, "Shrub", s)
         n[2] += 1
     print(f"植栽：闊葉樹 {n[0]}、棕櫚 {n[1]}、灌木 {n[2]}（{'Poly Haven' if ph else '程式葉叢'}）")
+    by = {}
+    for o in c.objects:
+        if o.name.startswith("Veg_"):
+            by[o.data.name] = by.get(o.data.name, 0) + 1
+    print("各網格棵數", dict(sorted(by.items())))
     if ph:
         grass_field(ctx, c, clear_of_roads, ground_z, ph)
 

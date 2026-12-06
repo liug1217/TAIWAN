@@ -1,0 +1,280 @@
+{
+ "stride": 7,
+ "fields": [
+  "x",
+  "y",
+  "z",
+  "yaw",
+  "sx",
+  "sy",
+  "sz"
+ ],
+ "types": [
+  {
+   "mesh": "V_PH_fern_02_0",
+   "src": "PH_fern_02_0",
+   "count": 26,
+   "tex": "veg/PH_fern_02_0.webp",
+   "offset": 0
+  },
+  {
+   "mesh": "V_PH_fern_02_1",
+   "src": "PH_fern_02_1",
+   "count": 30,
+   "tex": "veg/PH_fern_02_1.webp",
+   "offset": 728
+  },
+  {
+   "mesh": "V_PH_fern_02_2",
+   "src": "PH_fern_02_2",
+   "count": 25,
+   "tex": "veg/PH_fern_02_2.webp",
+   "offset": 1568
+  },
+  {
+   "mesh": "V_PH_fern_02_3",
+   "src": "PH_fern_02_3",
+   "count": 30,
+   "tex": "veg/PH_fern_02_3.webp",
+   "offset": 2268
+  },
+  {
+   "mesh": "V_PH_grass_bermuda_01_16",
+   "src": "PH_grass_bermuda_01_16",
+   "count": 12597,
+   "tex": "veg/PH_grass_bermuda_01_16.webp",
+   "offset": 3108
+  },
+  {
+   "mesh": "V_PH_grass_bermuda_01_17",
+   "src": "PH_grass_bermuda_01_17",
+   "count": 12462,
+   "tex": "veg/PH_grass_bermuda_01_17.webp",
+   "offset": 355824
+  },
+  {
+   "mesh": "V_PH_grass_bermuda_01_18",
+   "src": "PH_grass_bermuda_01_18",
+   "count": 12645,
+   "tex": "veg/PH_grass_bermuda_01_18.webp",
+   "offset": 704760
+  },
+  {
+   "mesh": "V_PH_grass_bermuda_01_19",
+   "src": "PH_grass_bermuda_01_19",
+   "count": 12431,
+   "tex": "veg/PH_grass_bermuda_01_19.webp",
+   "offset": 1058820
+  },
+  {
+   "mesh": "V_PH_grass_medium_01_00",
+   "src": "PH_grass_medium_01_00",
+   "count": 12351,
+   "tex": "veg/PH_grass_medium_01_00.webp",
+   "offset": 1406888
+  },
+  {
+   "mesh": "V_PH_grass_medium_01_01",
+   "src": "PH_grass_medium_01_01",
+   "count": 12523,
+   "tex": "veg/PH_grass_medium_01_01.webp",
+   "offset": 1752716
+  },
+  {
+   "mesh": "V_PH_grass_medium_01_02",
+   "src": "PH_grass_medium_01_02",
+   "count": 12677,
+   "tex": "veg/PH_grass_medium_01_02.webp",
+   "offset": 2103360
+  },
+  {
+   "mesh": "V_PH_grass_medium_01_03",
+   "src": "PH_grass_medium_01_03",
+   "count": 12632,
+   "tex": "veg/PH_grass_medium_01_03.webp",
+   "offset": 2458316
+  },
+  {
+   "mesh": "V_PH_grass_medium_01_04",
+   "src": "PH_grass_medium_01_04",
+   "count": 12288,
+   "tex": "veg/PH_grass_medium_01_04.webp",
+   "offset": 2812012
+  },
+  {
+   "mesh": "V_PH_grass_medium_01_05",
+   "src": "PH_grass_medium_01_05",
+   "count": 12481,
+   "tex": "veg/PH_grass_medium_01_05.webp",
+   "offset": 3156076
+  },
+  {
+   "mesh": "V_PH_grass_medium_01_06",
+   "src": "PH_grass_medium_01_06",
+   "count": 12416,
+   "tex": "veg/PH_grass_medium_01_06.webp",
+   "offset": 3505544
+  },
+  {
+   "mesh": "V_PH_grass_medium_01_07",
+   "src": "PH_grass_medium_01_07",
+   "count": 12592,
+   "tex": "veg/PH_grass_medium_01_07.webp",
+   "offset": 3853192
+  },
+  {
+   "mesh": "V_PH_grass_medium_01_08",
+   "src": "PH_grass_medium_01_08",
+   "count": 12553,
+   "tex": "veg/PH_grass_medium_01_08.webp",
+   "offset": 4205768
+  },
+  {
+   "mesh": "V_PH_grass_medium_01_09",
+   "src": "PH_grass_medium_01_09",
+   "count": 12566,
+   "tex": "veg/PH_grass_medium_01_09.webp",
+   "offset": 4557252
+  },
+  {
+   "mesh": "V_PH_grass_medium_01_10",
+   "src": "PH_grass_medium_01_10",
+   "count": 12652,
+   "tex": "veg/PH_grass_medium_01_10.webp",
+   "offset": 4909100
+  },
+  {
+   "mesh": "V_PH_grass_medium_02_11",
+   "src": "PH_grass_medium_02_11",
+   "count": 12356,
+   "tex": "veg/PH_grass_medium_02_11.webp",
+   "offset": 5263356
+  },
+  {
+   "mesh": "V_PH_grass_medium_02_12",
+   "src": "PH_grass_medium_02_12",
+   "count": 12390,
+   "tex": "veg/PH_grass_medium_02_12.webp",
+   "offset": 5609324
+  },
+  {
+   "mesh": "V_PH_grass_medium_02_13",
+   "src": "PH_grass_medium_02_13",
+   "count": 12532,
+   "tex": "veg/PH_grass_medium_02_13.webp",
+   "offset": 5956244
+  },
+  {
+   "mesh": "V_PH_grass_medium_02_14",
+   "src": "PH_grass_medium_02_14",
+   "count": 12475,
+   "tex": "veg/PH_grass_medium_02_14.webp",
+   "offset": 6307140
+  },
+  {
+   "mesh": "V_PH_grass_medium_02_15",
+   "src": "PH_grass_medium_02_15",
+   "count": 12381,
+   "tex": "veg/PH_grass_medium_02_15.webp",
+   "offset": 6656440
+  },
+  {
+   "mesh": "V_PH_island_tree_01_0",
+   "src": "PH_island_tree_01_0",
+   "count": 1867,
+   "tex": "veg/PH_island_tree_01_0.webp",
+   "offset": 7003108
+  },
+  {
+   "mesh": "V_PH_island_tree_02_0",
+   "src": "PH_island_tree_02_0",
+   "count": 1268,
+   "tex": "veg/PH_island_tree_02_0.webp",
+   "offset": 7055384
+  },
+  {
+   "mesh": "V_PH_island_tree_03_0",
+   "src": "PH_island_tree_03_0",
+   "count": 1398,
+   "tex": "veg/PH_island_tree_03_0.webp",
+   "offset": 7090888
+  },
+  {
+   "mesh": "V_PH_shrub_02_0",
+   "src": "PH_shrub_02_0",
+   "count": 38,
+   "tex": "veg/PH_shrub_02_0.webp",
+   "offset": 7130032
+  },
+  {
+   "mesh": "V_PH_shrub_02_1",
+   "src": "PH_shrub_02_1",
+   "count": 27,
+   "tex": "veg/PH_shrub_02_1.webp",
+   "offset": 7131096
+  },
+  {
+   "mesh": "V_PH_shrub_02_2",
+   "src": "PH_shrub_02_2",
+   "count": 31,
+   "tex": "veg/PH_shrub_02_2.webp",
+   "offset": 7131852
+  },
+  {
+   "mesh": "V_PH_shrub_02_3",
+   "src": "PH_shrub_02_3",
+   "count": 24,
+   "tex": "veg/PH_shrub_02_3.webp",
+   "offset": 7132720
+  },
+  {
+   "mesh": "V_PH_shrub_03_0",
+   "src": "PH_shrub_03_0",
+   "count": 33,
+   "tex": "veg/PH_shrub_03_0.webp",
+   "offset": 7133392
+  },
+  {
+   "mesh": "V_PH_shrub_03_1",
+   "src": "PH_shrub_03_1",
+   "count": 27,
+   "tex": "veg/PH_shrub_03_1.webp",
+   "offset": 7134316
+  },
+  {
+   "mesh": "V_PH_shrub_03_2",
+   "src": "PH_shrub_03_2",
+   "count": 22,
+   "tex": "veg/PH_shrub_03_2.webp",
+   "offset": 7135072
+  },
+  {
+   "mesh": "V_PH_shrub_03_3",
+   "src": "PH_shrub_03_3",
+   "count": 27,
+   "tex": "veg/PH_shrub_03_3.webp",
+   "offset": 7135688
+  },
+  {
+   "mesh": "V_PH_tree_small_02",
+   "src": "PH_tree_small_02",
+   "count": 2964,
+   "tex": "veg/PH_tree_small_02.webp",
+   "offset": 7136444
+  },
+  {
+   "mesh": "V_Veg_Palm_0",
+   "src": "Veg_Palm_0",
+   "count": 181,
+   "tex": "veg/Veg_Palm_0.webp",
+   "offset": 7219436
+  },
+  {
+   "mesh": "V_Veg_Palm_1",
+   "src": "Veg_Palm_1",
+   "count": 170,
+   "tex": "veg/Veg_Palm_1.webp",
+   "offset": 7224504
+  }
+ ]
+}

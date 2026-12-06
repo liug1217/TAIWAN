@@ -360,13 +360,26 @@ async function main() {
     }
     if (m.name.startsWith("Asphalt")) m.specularIntensity = ASPHALT_SPEC;
     if (m.name.startsWith("River") && riverEnv) m.envMap = riverEnv;   // 河面倒映橋與河岸（Blender 反射探針）
-    if (lmTex[m.name] && o.geometry.attributes.uv1) {
+    if (m.name.startsWith("River") && m.isMeshStandardMaterial) {
+      // 跟 Blender 的水一樣（details.water_material）：底色 (0.030, 0.042, 0.036)、粗糙度 0.035、細微波紋
+      m.map = null; m.roughnessMap = null; m.metalnessMap = null;
+      m.color.setRGB(0.030, 0.042, 0.036);
+      m.roughness = 0.035; m.metalness = 0.0;
+      if (m.normalMap) m.normalScale.set(0.15, -0.15);
+      m.needsUpdate = true;
+    }
+    // 河面要保留反射（反射探針），不換成只吃光照貼圖的不打光材質
+    if (lmTex[m.name] && o.geometry.attributes.uv1 && !m.name.startsWith("River")) {
       // three.js r186 的 MeshBasicMaterial 會把 lightMap 乘 1/π（著色器 RECIPROCAL_PI），強度給 π 抵消
       o.material = new THREE.MeshBasicMaterial({ name: m.name, map: m.map, lightMap: lmTex[m.name], lightMapIntensity: Math.PI });
     }
   });
   scene.add(gltf.scene);
   Object.assign(window, { __scene: scene, __renderer: renderer, __camera: camera });   // 方便檢查
+  if (SCENE.id === "yuanshan") {
+    statusEl.textContent = "載入植栽…";
+    await loadVeg().catch(e => console.warn("植栽沒載入", e));
+  }
 
   const box = document.getElementById("views");
   let first = null;
@@ -382,6 +395,51 @@ async function main() {
   useCam(...first);
   statusEl.textContent = "";
   renderer.setAnimationLoop(() => { fly(); if (controls.enabled) controls.update(); renderer.render(scene, camera); });
+}
+
+// ---------------- 植栽（tools/export_veg.py）----------------
+// Blender 的每棵樹／灌木／棕櫚／草叢 → 一種網格一個 InstancedMesh。網格是十幾張交叉的切片卡，
+// 貼圖是 Cycles 在同一個陰天天空下算的（已含明暗），所以用不打光的 MeshBasicMaterial，跟光照貼圖同一套。
+async function loadVeg() {
+  const res = await fetch(BASE + "veg_inst.json");
+  if (!res.ok) return;
+  const meta = await res.json();
+  const [vg, bin] = await Promise.all([
+    new GLTFLoader().loadAsync(BASE + "veg.glb"),
+    fetch(BASE + "veg_inst.bin").then(r => r.arrayBuffer()),
+  ]);
+  const geoms = {};
+  vg.scene.traverse(o => { if (o.isMesh) geoms[o.name] = o.geometry; });
+  const F = new Float32Array(bin);
+  const tl = new THREE.TextureLoader();
+  const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), p = new THREE.Vector3(), s = new THREE.Vector3();
+  const Y = new THREE.Vector3(0, 1, 0);
+  const aniso = renderer.capabilities.getMaxAnisotropy();
+  let n = 0;
+  await Promise.all(meta.types.map(async t => {
+    const g = geoms[t.mesh];
+    if (!g) { console.warn("植栽缺網格", t.mesh); return; }
+    const tex = await tl.loadAsync(BASE + t.tex);
+    tex.flipY = false;                        // glTF 的 UV 方向
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.anisotropy = aniso;
+    const mat = new THREE.MeshBasicMaterial({ name: t.mesh, map: tex, alphaTest: 0.45, alphaToCoverage: true, side: THREE.DoubleSide });
+    const im = new THREE.InstancedMesh(g, mat, t.count);
+    im.name = t.mesh;
+    const base = t.offset / 4;
+    for (let i = 0; i < t.count; i++) {
+      const o = base + i * meta.stride;
+      p.set(F[o], F[o + 1], F[o + 2]);
+      q.setFromAxisAngle(Y, F[o + 3]);
+      s.set(F[o + 4], F[o + 5], F[o + 6]);
+      im.setMatrixAt(i, m4.compose(p, q, s));
+    }
+    im.instanceMatrix.needsUpdate = true;
+    im.computeBoundingSphere();
+    scene.add(im);
+    n += t.count;
+  }));
+  console.log("植栽", meta.types.length, "種", n, "株");
 }
 
 // ---------------- 開車模式 ----------------

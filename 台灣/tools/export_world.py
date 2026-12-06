@@ -31,6 +31,7 @@ from mathutils import Matrix, Vector
 ARGS = sys.argv[sys.argv.index("--") + 1:]
 OUT = os.path.abspath(ARGS[0])
 REUSE = "rebake" not in ARGS
+REUSE_LM = REUSE and "rebake_lm" not in ARGS     # rebake_lm：只重烘光照貼圖（幾何／遮擋變了），護欄每段貼圖照舊
 TEX = os.path.join(OUT, "tex")
 os.makedirs(TEX, exist_ok=True)
 BLEND = bpy.data.filepath
@@ -288,21 +289,35 @@ def keep_only_uv(me, name):
 
 
 # ================= 1. 準備：文字轉網格、拿掉不算圖的東西 =================
-SKIP_VEG = "veg" not in ARGS                 # 植栽（Poly Haven 每棵 200 萬面）要走實例清單，合併網格會爆 → 預設先不匯出
+# 植栽（Poly Haven 每棵 200 萬面、草叢 25 萬叢）不進 model.glb：另外由 tools/export_veg.py 做成切片貼圖 + 實例清單（veg.glb）。
+# 但留在場景裡當遮擋物 → 地面／高架的光照貼圖烘得到樹蔭（跟 Blender 算圖一樣）。
+VEG_PREFIX = ("Veg_", "Grass_Field")
+veg_occluders = []
 for ob in list(bpy.data.objects):
     if ob.hide_render or ob.type not in ("MESH", "FONT", "CURVE"):
         bpy.data.objects.remove(ob)          # OSM 檢查線（不算圖）、相機、燈：不匯出
-    elif SKIP_VEG and ob.name.startswith(("Veg_", "Grass_Field", "PH_", "Bezier_")):
+    elif ob.name.startswith(("PH_", "Bezier_")):
         bpy.data.objects.remove(ob)
+    elif ob.name.startswith(VEG_PREFIX):
+        veg_occluders.append(ob)
+gf = bpy.data.objects.get("Grass_Field")
+if gf is not None:                           # 草叢底下的草地片本身要進 model.glb（不帶粒子）
+    g2 = bpy.data.objects.new("Ground_GrassField", gf.data.copy())
+    gf.users_collection[0].objects.link(g2)
+    g2.matrix_world = gf.matrix_world
+for ob in veg_occluders:
+    ob.hide_select = False
 for ob in [o for o in bpy.data.objects if o.type in ("FONT", "CURVE")]:
     select_only(ob)
     bpy.ops.object.convert(target="MESH")
-for ob in [o for o in bpy.data.objects if o.type == "MESH" and o.modifiers]:
+VEG_SET = set(veg_occluders)
+for ob in [o for o in bpy.data.objects if o.type == "MESH" and o.modifiers and o not in VEG_SET]:
     select_only(ob)
     for mod in list(ob.modifiers):
         bpy.ops.object.modifier_apply(modifier=mod.name)
 
-meshes = [o for o in bpy.data.objects if o.type == "MESH"]
+meshes = [o for o in bpy.data.objects if o.type == "MESH" and o not in VEG_SET]
+print("植栽遮擋物（不匯出）", len(veg_occluders))
 print("物件", len(meshes))
 # 掃掠出來的封閉斷面，面的方向可能朝內：Cycles 算圖會自動翻面看不出來，但烘遮蔽會全黑、網頁打光也會變黑 → 統一朝外
 for me in {o.data for o in meshes if o.name.startswith(("Parapet_", "Rail_", "Xiwu"))}:
@@ -763,7 +778,7 @@ for ob in merged:
     me.uv_layers.active = me.uv_layers["UVMap"]
     for l in me.uv_layers:
         l.active_render = l.name == "UVMap"
-    if not (REUSE and os.path.exists(path)):
+    if not (REUSE_LM and os.path.exists(path)):
         im = bpy.data.images.new("lm_" + mname, lm_res, lm_res, alpha=False, float_buffer=True)
         im.colorspace_settings.name = "Linear Rec.709"
         mat = me.materials[0]
