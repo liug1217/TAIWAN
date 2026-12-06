@@ -1,0 +1,4824 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.4 2390de5a",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-05T07:40:38Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 49074696,
+  "bounds": {
+    "minlat": 25.0703127,
+    "minlon": 121.5319148,
+    "maxlat": 25.0723471,
+    "maxlon": 121.5331762
+  },
+  "nodes": [
+    622639171,
+    4412996206,
+    4412996204,
+    622639172,
+    14396011774,
+    622639173,
+    14396011773,
+    14396011772,
+    622639174,
+    14396011771,
+    622639175,
+    14396011770,
+    4412996203,
+    4412996201,
+    4412996199,
+    14396011769,
+    4412996196,
+    4412996193,
+    4412996191,
+    622639176
+  ],
+  "geometry": [
+    { "lat": 25.0723471, "lon": 121.5319148 },
+    { "lat": 25.0722512, "lon": 121.5320349 },
+    { "lat": 25.0721432, "lon": 121.5321891 },
+    { "lat": 25.0719697, "lon": 121.5323896 },
+    { "lat": 25.0718895, "lon": 121.5324703 },
+    { "lat": 25.0718164, "lon": 121.5325445 },
+    { "lat": 25.0717133, "lon": 121.5326232 },
+    { "lat": 25.0716617, "lon": 121.5326634 },
+    { "lat": 25.0716076, "lon": 121.5327021 },
+    { "lat": 25.0715062, "lon": 121.5327734 },
+    { "lat": 25.0714085, "lon": 121.5328369 },
+    { "lat": 25.0712797, "lon": 121.5329115 },
+    { "lat": 25.0711537, "lon": 121.5329777 },
+    { "lat": 25.0710383, "lon": 121.5330272 },
+    { "lat": 25.0709247, "lon": 121.5330716 },
+    { "lat": 25.0708430, "lon": 121.5330979 },
+    { "lat": 25.0707510, "lon": 121.5331252 },
+    { "lat": 25.0704886, "lon": 121.5331762 },
+    { "lat": 25.0704036, "lon": 121.5331762 },
+    { "lat": 25.0703127, "lon": 121.5331647 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49074699,
+  "bounds": {
+    "minlat": 25.0708878,
+    "minlon": 121.5375435,
+    "maxlat": 25.0726488,
+    "maxlon": 121.5698854
+  },
+  "nodes": [
+    622639191,
+    622639192,
+    622639193,
+    622639194,
+    12599898843,
+    12599898842,
+    12599898841,
+    12599898840,
+    12599898839,
+    622639197,
+    622639198,
+    622639199,
+    4411413028,
+    622639200,
+    622639201,
+    661095200,
+    622639202,
+    622639203,
+    622639204,
+    622639205,
+    622639206,
+    622639208,
+    622639209,
+    4411413025,
+    622639210,
+    622639211,
+    622639212,
+    4411413024,
+    622639213,
+    618880985,
+    618880986,
+    618880987,
+    618880988
+  ],
+  "geometry": [
+    { "lat": 25.0726488, "lon": 121.5375435 },
+    { "lat": 25.0725734, "lon": 121.5383911 },
+    { "lat": 25.0725199, "lon": 121.5392256 },
+    { "lat": 25.0723242, "lon": 121.5439765 },
+    { "lat": 25.0723186, "lon": 121.5442563 },
+    { "lat": 25.0723119, "lon": 121.5445956 },
+    { "lat": 25.0722926, "lon": 121.5455691 },
+    { "lat": 25.0722819, "lon": 121.5461043 },
+    { "lat": 25.0722711, "lon": 121.5466497 },
+    { "lat": 25.0722358, "lon": 121.5484279 },
+    { "lat": 25.0722297, "lon": 121.5498789 },
+    { "lat": 25.0722552, "lon": 121.5509787 },
+    { "lat": 25.0723126, "lon": 121.5527278 },
+    { "lat": 25.0723271, "lon": 121.5536894 },
+    { "lat": 25.0723195, "lon": 121.5546305 },
+    { "lat": 25.0722590, "lon": 121.5565537 },
+    { "lat": 25.0722709, "lon": 121.5569251 },
+    { "lat": 25.0722348, "lon": 121.5574351 },
+    { "lat": 25.0721595, "lon": 121.5579863 },
+    { "lat": 25.0720681, "lon": 121.5584634 },
+    { "lat": 25.0719421, "lon": 121.5589679 },
+    { "lat": 25.0717914, "lon": 121.5594615 },
+    { "lat": 25.0714404, "lon": 121.5605397 },
+    { "lat": 25.0713432, "lon": 121.5608656 },
+    { "lat": 25.0712509, "lon": 121.5612076 },
+    { "lat": 25.0711246, "lon": 121.5618044 },
+    { "lat": 25.0710201, "lon": 121.5624307 },
+    { "lat": 25.0709740, "lon": 121.5628773 },
+    { "lat": 25.0709302, "lon": 121.5635063 },
+    { "lat": 25.0709254, "lon": 121.5640400 },
+    { "lat": 25.0709654, "lon": 121.5673467 },
+    { "lat": 25.0709601, "lon": 121.5682023 },
+    { "lat": 25.0708878, "lon": 121.5698854 }
+  ],
+  "tags": {
+    "alt_name": "中山高汐止五股高架橋",
+    "alt_name:en": "Zhongshan Freeway Xhizhi-Wugu Elevated Road",
+    "alt_name:zh": "中山高汐止五股高架橋",
+    "bicycle": "no",
+    "bridge": "yes",
+    "foot": "no",
+    "hgv": "no",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "2",
+    "lit": "yes",
+    "maxspeed": "100",
+    "maxweight:goods": "5",
+    "name": "汐止五股高架道路",
+    "name:en": "Xizhi-Wugu Elevated Road",
+    "name:nan": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Hant": "汐止五股高架道路",
+    "name:nan-Latn-pehoeji": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Latn-tailo": "Si̍k-tsí Gōo-kóo Ko-kè Tō-lōo",
+    "name:zh": "汐止五股高架道路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "sidewalk": "no",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費"
+  }
+},
+{
+  "type": "way",
+  "id": 49074700,
+  "bounds": {
+    "minlat": 25.0731471,
+    "minlon": 121.5095236,
+    "maxlat": 25.0784735,
+    "maxlon": 121.5375690
+  },
+  "nodes": [
+    622639214,
+    622639215,
+    622639216,
+    622639217,
+    622639218,
+    622639219,
+    622639220,
+    622639221,
+    622639222,
+    622639223,
+    622639224,
+    622639225,
+    622639226,
+    622639227,
+    622639228,
+    622639229,
+    623059810,
+    623059812,
+    623059813,
+    623059814,
+    623059815,
+    623059816,
+    623059817,
+    4412969288,
+    623059818,
+    623059819,
+    623059820,
+    623658042,
+    623658044,
+    623658047,
+    623658049,
+    623658052,
+    623658054,
+    623658065,
+    623656646
+  ],
+  "geometry": [
+    { "lat": 25.0732707, "lon": 121.5375690 },
+    { "lat": 25.0731772, "lon": 121.5367737 },
+    { "lat": 25.0731471, "lon": 121.5362590 },
+    { "lat": 25.0731544, "lon": 121.5355830 },
+    { "lat": 25.0732042, "lon": 121.5350011 },
+    { "lat": 25.0732966, "lon": 121.5343882 },
+    { "lat": 25.0734411, "lon": 121.5336036 },
+    { "lat": 25.0735357, "lon": 121.5330430 },
+    { "lat": 25.0736245, "lon": 121.5324275 },
+    { "lat": 25.0737108, "lon": 121.5316041 },
+    { "lat": 25.0737957, "lon": 121.5306625 },
+    { "lat": 25.0738723, "lon": 121.5300443 },
+    { "lat": 25.0739780, "lon": 121.5294865 },
+    { "lat": 25.0741419, "lon": 121.5288883 },
+    { "lat": 25.0743631, "lon": 121.5282485 },
+    { "lat": 25.0746886, "lon": 121.5273769 },
+    { "lat": 25.0751854, "lon": 121.5260291 },
+    { "lat": 25.0755741, "lon": 121.5249709 },
+    { "lat": 25.0758923, "lon": 121.5241327 },
+    { "lat": 25.0762673, "lon": 121.5230554 },
+    { "lat": 25.0764933, "lon": 121.5223487 },
+    { "lat": 25.0767532, "lon": 121.5215011 },
+    { "lat": 25.0770728, "lon": 121.5203611 },
+    { "lat": 25.0772312, "lon": 121.5197449 },
+    { "lat": 25.0773800, "lon": 121.5191140 },
+    { "lat": 25.0776133, "lon": 121.5180330 },
+    { "lat": 25.0778288, "lon": 121.5169389 },
+    { "lat": 25.0779751, "lon": 121.5160660 },
+    { "lat": 25.0780883, "lon": 121.5153102 },
+    { "lat": 25.0781831, "lon": 121.5145297 },
+    { "lat": 25.0782924, "lon": 121.5134810 },
+    { "lat": 25.0783726, "lon": 121.5124939 },
+    { "lat": 25.0784333, "lon": 121.5115042 },
+    { "lat": 25.0784735, "lon": 121.5103960 },
+    { "lat": 25.0784523, "lon": 121.5095236 }
+  ],
+  "tags": {
+    "alt_name": "中山高汐止五股高架橋",
+    "alt_name:en": "Zhongshan Freeway Xhizhi-Wugu Elevated Road",
+    "alt_name:zh": "中山高汐止五股高架橋",
+    "bridge": "yes",
+    "hgv": "no",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "汐止五股高架道路",
+    "name:en": "Xizhi-Wugu Elevated Road",
+    "name:nan": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Hant": "汐止五股高架道路",
+    "name:nan-Latn-pehoeji": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Latn-tailo": "Si̍k-tsí Gōo-kóo Ko-kè Tō-lōo",
+    "name:zh": "汐止五股高架道路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費"
+  }
+},
+{
+  "type": "way",
+  "id": 49074701,
+  "bounds": {
+    "minlat": 25.0732655,
+    "minlon": 121.5323816,
+    "maxlat": 25.0738550,
+    "maxlon": 121.5330769
+  },
+  "nodes": [
+    622639237,
+    622639240,
+    622639243,
+    622639245,
+    622639255,
+    622639256
+  ],
+  "geometry": [
+    { "lat": 25.0732655, "lon": 121.5330769 },
+    { "lat": 25.0733946, "lon": 121.5329864 },
+    { "lat": 25.0735148, "lon": 121.5328939 },
+    { "lat": 25.0736679, "lon": 121.5326834 },
+    { "lat": 25.0737809, "lon": 121.5325023 },
+    { "lat": 25.0738550, "lon": 121.5323816 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49074705,
+  "bounds": {
+    "minlat": 25.0711431,
+    "minlon": 121.5329616,
+    "maxlat": 25.0732704,
+    "maxlon": 121.5333401
+  },
+  "nodes": [
+    622639263,
+    622639266,
+    622639268,
+    622639269,
+    622639270,
+    622639271,
+    14396011754
+  ],
+  "geometry": [
+    { "lat": 25.0732704, "lon": 121.5329616 },
+    { "lat": 25.0731042, "lon": 121.5330709 },
+    { "lat": 25.0728112, "lon": 121.5332023 },
+    { "lat": 25.0724711, "lon": 121.5332928 },
+    { "lat": 25.0722160, "lon": 121.5333330 },
+    { "lat": 25.0719038, "lon": 121.5333371 },
+    { "lat": 25.0711431, "lon": 121.5333401 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49074706,
+  "bounds": {
+    "minlat": 25.0723471,
+    "minlon": 121.5301597,
+    "maxlat": 25.0732627,
+    "maxlon": 121.5319148
+  },
+  "nodes": [
+    622639276,
+    9814977908,
+    622639277,
+    622639278,
+    4412996195,
+    622639171
+  ],
+  "geometry": [
+    { "lat": 25.0732627, "lon": 121.5301597 },
+    { "lat": 25.0731583, "lon": 121.5303245 },
+    { "lat": 25.0728601, "lon": 121.5309587 },
+    { "lat": 25.0726703, "lon": 121.5313217 },
+    { "lat": 25.0724980, "lon": 121.5316474 },
+    { "lat": 25.0723471, "lon": 121.5319148 }
+  ],
+  "tags": {
+    "destination:lanes": "建國北路|松江路",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49074709,
+  "bounds": {
+    "minlat": 25.0729839,
+    "minlon": 121.5343429,
+    "maxlat": 25.0732304,
+    "maxlon": 121.5344308
+  },
+  "nodes": [
+    623059716,
+    7900702999,
+    7900702996,
+    7900702998,
+    623059801,
+    623059727,
+    623059802
+  ],
+  "geometry": [
+    { "lat": 25.0732304, "lon": 121.5343724 },
+    { "lat": 25.0731869, "lon": 121.5344093 },
+    { "lat": 25.0731464, "lon": 121.5344289 },
+    { "lat": 25.0731096, "lon": 121.5344308 },
+    { "lat": 25.0730773, "lon": 121.5344210 },
+    { "lat": 25.0730393, "lon": 121.5343897 },
+    { "lat": 25.0729839, "lon": 121.5343429 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49074711,
+  "bounds": {
+    "minlat": 25.0709445,
+    "minlon": 121.5335349,
+    "maxlat": 25.0715215,
+    "maxlon": 121.5336503
+  },
+  "nodes": [
+    622639316,
+    4412999194,
+    622639317,
+    4412999195,
+    4412999196,
+    622639318
+  ],
+  "geometry": [
+    { "lat": 25.0709445, "lon": 121.5335417 },
+    { "lat": 25.0711119, "lon": 121.5335349 },
+    { "lat": 25.0712203, "lon": 121.5335449 },
+    { "lat": 25.0713352, "lon": 121.5335736 },
+    { "lat": 25.0714131, "lon": 121.5336058 },
+    { "lat": 25.0715215, "lon": 121.5336503 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "40",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49074713,
+  "bounds": {
+    "minlat": 25.0732704,
+    "minlon": 121.5321577,
+    "maxlat": 25.0738137,
+    "maxlon": 121.5329616
+  },
+  "nodes": [
+    622639336,
+    622639337,
+    622639338,
+    622639339,
+    622639340,
+    622639263
+  ],
+  "geometry": [
+    { "lat": 25.0738137, "lon": 121.5321577 },
+    { "lat": 25.0737590, "lon": 121.5323173 },
+    { "lat": 25.0736789, "lon": 121.5324876 },
+    { "lat": 25.0735501, "lon": 121.5327196 },
+    { "lat": 25.0734162, "lon": 121.5328516 },
+    { "lat": 25.0732704, "lon": 121.5329616 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49074714,
+  "bounds": {
+    "minlat": 25.0727431,
+    "minlon": 121.5314683,
+    "maxlat": 25.0738392,
+    "maxlon": 121.5324939
+  },
+  "nodes": [
+    622639343,
+    622639344,
+    622639345,
+    622639346,
+    622639347,
+    622639348,
+    622639349,
+    622639350,
+    622639351,
+    622639352,
+    622639353,
+    622639354,
+    622639336
+  ],
+  "geometry": [
+    { "lat": 25.0727431, "lon": 121.5324939 },
+    { "lat": 25.0728115, "lon": 121.5322783 },
+    { "lat": 25.0728942, "lon": 121.5319739 },
+    { "lat": 25.0729840, "lon": 121.5317606 },
+    { "lat": 25.0730982, "lon": 121.5316065 },
+    { "lat": 25.0732330, "lon": 121.5315099 },
+    { "lat": 25.0733606, "lon": 121.5314683 },
+    { "lat": 25.0734820, "lon": 121.5314697 },
+    { "lat": 25.0736351, "lon": 121.5315340 },
+    { "lat": 25.0737748, "lon": 121.5316763 },
+    { "lat": 25.0738259, "lon": 121.5318438 },
+    { "lat": 25.0738392, "lon": 121.5319873 },
+    { "lat": 25.0738137, "lon": 121.5321577 }
+  ],
+  "tags": {
+    "destination": "建國北路",
+    "destination:lang:en": "Jianguo North Road",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49074715,
+  "bounds": {
+    "minlat": 25.0711534,
+    "minlon": 121.5368126,
+    "maxlat": 25.0733581,
+    "maxlon": 121.5679555
+  },
+  "nodes": [
+    618880865,
+    618880866,
+    622639361,
+    622639362,
+    622639363,
+    622639364,
+    622639365,
+    622639366,
+    622639367,
+    622639368,
+    622639369,
+    622639370,
+    622639371,
+    622639372,
+    622639373,
+    622639374,
+    622639375,
+    622639376,
+    622639377,
+    622639378,
+    622639379,
+    622639380,
+    622639381,
+    622639382
+  ],
+  "geometry": [
+    { "lat": 25.0712036, "lon": 121.5679555 },
+    { "lat": 25.0711963, "lon": 121.5670100 },
+    { "lat": 25.0711534, "lon": 121.5640438 },
+    { "lat": 25.0711692, "lon": 121.5634362 },
+    { "lat": 25.0712120, "lon": 121.5628317 },
+    { "lat": 25.0712862, "lon": 121.5621960 },
+    { "lat": 25.0714040, "lon": 121.5615737 },
+    { "lat": 25.0715582, "lon": 121.5609555 },
+    { "lat": 25.0717465, "lon": 121.5603413 },
+    { "lat": 25.0723660, "lon": 121.5586126 },
+    { "lat": 25.0725588, "lon": 121.5580289 },
+    { "lat": 25.0726900, "lon": 121.5575782 },
+    { "lat": 25.0728309, "lon": 121.5570096 },
+    { "lat": 25.0729329, "lon": 121.5564678 },
+    { "lat": 25.0730156, "lon": 121.5558522 },
+    { "lat": 25.0730727, "lon": 121.5550811 },
+    { "lat": 25.0730933, "lon": 121.5543274 },
+    { "lat": 25.0731723, "lon": 121.5501928 },
+    { "lat": 25.0733545, "lon": 121.5408225 },
+    { "lat": 25.0733581, "lon": 121.5400339 },
+    { "lat": 25.0733278, "lon": 121.5393071 },
+    { "lat": 25.0732792, "lon": 121.5386539 },
+    { "lat": 25.0731820, "lon": 121.5378372 },
+    { "lat": 25.0730484, "lon": 121.5368126 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49134091,
+  "bounds": {
+    "minlat": 25.0733453,
+    "minlon": 121.5286707,
+    "maxlat": 25.0740123,
+    "maxlon": 121.5303406
+  },
+  "nodes": [
+    9814977913,
+    623059563,
+    622639308
+  ],
+  "geometry": [
+    { "lat": 25.0733453, "lon": 121.5303406 },
+    { "lat": 25.0738899, "lon": 121.5289004 },
+    { "lat": 25.0740123, "lon": 121.5286707 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49134093,
+  "bounds": {
+    "minlat": 25.0742886,
+    "minlon": 121.5200876,
+    "maxlat": 25.0769537,
+    "maxlon": 121.5279383
+  },
+  "nodes": [
+    623059564,
+    2514871644,
+    622639392,
+    859707913,
+    623059565,
+    623059566,
+    623059567,
+    623059569,
+    623059570,
+    623059571,
+    623059574
+  ],
+  "geometry": [
+    { "lat": 25.0742886, "lon": 121.5279383 },
+    { "lat": 25.0743848, "lon": 121.5276892 },
+    { "lat": 25.0745085, "lon": 121.5273564 },
+    { "lat": 25.0746730, "lon": 121.5269236 },
+    { "lat": 25.0749349, "lon": 121.5262204 },
+    { "lat": 25.0753576, "lon": 121.5251462 },
+    { "lat": 25.0756759, "lon": 121.5243133 },
+    { "lat": 25.0759820, "lon": 121.5234390 },
+    { "lat": 25.0762310, "lon": 121.5226732 },
+    { "lat": 25.0765078, "lon": 121.5217486 },
+    { "lat": 25.0769537, "lon": 121.5200876 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "圓山大橋",
+    "name:en": "Yuanshan Bridge",
+    "name:nan": "Înn-suann-tuā-kiô",
+    "name:zh": "圓山大橋",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49134094,
+  "bounds": {
+    "minlat": 25.0737719,
+    "minlon": 121.5278610,
+    "maxlat": 25.0741497,
+    "maxlon": 121.5288476
+  },
+  "nodes": [
+    623059577,
+    623059578
+  ],
+  "geometry": [
+    { "lat": 25.0741497, "lon": 121.5278610 },
+    { "lat": 25.0737719, "lon": 121.5288476 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49134095,
+  "bounds": {
+    "minlat": 25.0769537,
+    "minlon": 121.5177286,
+    "maxlat": 25.0774772,
+    "maxlon": 121.5200876
+  },
+  "nodes": [
+    623059574,
+    12947723874,
+    623059575,
+    623059576
+  ],
+  "geometry": [
+    { "lat": 25.0769537, "lon": 121.5200876 },
+    { "lat": 25.0771628, "lon": 121.5192020 },
+    { "lat": 25.0772270, "lon": 121.5189302 },
+    { "lat": 25.0774772, "lon": 121.5177286 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49134103,
+  "bounds": {
+    "minlat": 25.0732627,
+    "minlon": 121.5288476,
+    "maxlat": 25.0737719,
+    "maxlon": 121.5301597
+  },
+  "nodes": [
+    623059578,
+    622639276
+  ],
+  "geometry": [
+    { "lat": 25.0737719, "lon": 121.5288476 },
+    { "lat": 25.0732627, "lon": 121.5301597 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49134106,
+  "bounds": {
+    "minlat": 25.0701962,
+    "minlon": 121.5334011,
+    "maxlat": 25.0709134,
+    "maxlon": 121.5334258
+  },
+  "nodes": [
+    623059678,
+    623059679
+  ],
+  "geometry": [
+    { "lat": 25.0701962, "lon": 121.5334011 },
+    { "lat": 25.0709134, "lon": 121.5334258 }
+  ],
+  "tags": {
+    "foot": "no",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49134108,
+  "bounds": {
+    "minlat": 25.0676535,
+    "minlon": 121.5333380,
+    "maxlat": 25.0681940,
+    "maxlon": 121.5333775
+  },
+  "nodes": [
+    623059770,
+    4442427302,
+    13253587822,
+    623059634
+  ],
+  "geometry": [
+    { "lat": 25.0676535, "lon": 121.5333775 },
+    { "lat": 25.0677961, "lon": 121.5333380 },
+    { "lat": 25.0681341, "lon": 121.5333383 },
+    { "lat": 25.0681940, "lon": 121.5333384 }
+  ],
+  "tags": {
+    "destination": "桃園",
+    "destination:lang:en": "Taoyuan",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49134109,
+  "bounds": {
+    "minlat": 25.0676518,
+    "minlon": 121.5334356,
+    "maxlat": 25.0702739,
+    "maxlon": 121.5338303
+  },
+  "nodes": [
+    623059692,
+    623059693,
+    623059694,
+    623059696,
+    623059697,
+    623059698,
+    623059699
+  ],
+  "geometry": [
+    { "lat": 25.0676518, "lon": 121.5338303 },
+    { "lat": 25.0679974, "lon": 121.5335965 },
+    { "lat": 25.0683181, "lon": 121.5334678 },
+    { "lat": 25.0686486, "lon": 121.5334356 },
+    { "lat": 25.0690081, "lon": 121.5334570 },
+    { "lat": 25.0696398, "lon": 121.5335321 },
+    { "lat": 25.0702739, "lon": 121.5335374 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "destination": "基隆;濱江街",
+    "destination:lang:en": "Keelung;Binjiang Street",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "layer": "1",
+    "maxspeed": "40",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49134110,
+  "bounds": {
+    "minlat": 25.0702739,
+    "minlon": 121.5335374,
+    "maxlat": 25.0709445,
+    "maxlon": 121.5335417
+  },
+  "nodes": [
+    623059699,
+    622639316
+  ],
+  "geometry": [
+    { "lat": 25.0702739, "lon": 121.5335374 },
+    { "lat": 25.0709445, "lon": 121.5335417 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "40",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49134111,
+  "bounds": {
+    "minlat": 25.0726183,
+    "minlon": 121.5341760,
+    "maxlat": 25.0727107,
+    "maxlon": 121.5349820
+  },
+  "nodes": [
+    622639516,
+    622639517
+  ],
+  "geometry": [
+    { "lat": 25.0726183, "lon": 121.5341760 },
+    { "lat": 25.0727107, "lon": 121.5349820 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49134112,
+  "bounds": {
+    "minlat": 25.0726803,
+    "minlon": 121.5324939,
+    "maxlat": 25.0727431,
+    "maxlon": 121.5340888
+  },
+  "nodes": [
+    622639385,
+    622639386,
+    9814977906,
+    622639387,
+    622639343
+  ],
+  "geometry": [
+    { "lat": 25.0727106, "lon": 121.5340888 },
+    { "lat": 25.0726803, "lon": 121.5335067 },
+    { "lat": 25.0726906, "lon": 121.5332213 },
+    { "lat": 25.0727119, "lon": 121.5328067 },
+    { "lat": 25.0727431, "lon": 121.5324939 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49134114,
+  "bounds": {
+    "minlat": 25.0728287,
+    "minlon": 121.5350783,
+    "maxlat": 25.0730484,
+    "maxlon": 121.5368126
+  },
+  "nodes": [
+    622639382,
+    622639383,
+    623059702
+  ],
+  "geometry": [
+    { "lat": 25.0730484, "lon": 121.5368126 },
+    { "lat": 25.0728698, "lon": 121.5354232 },
+    { "lat": 25.0728287, "lon": 121.5350783 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49134115,
+  "bounds": {
+    "minlat": 25.0727106,
+    "minlon": 121.5340888,
+    "maxlat": 25.0728287,
+    "maxlon": 121.5350783
+  },
+  "nodes": [
+    623059702,
+    622639384,
+    623059703,
+    622639385
+  ],
+  "geometry": [
+    { "lat": 25.0728287, "lon": 121.5350783 },
+    { "lat": 25.0727835, "lon": 121.5347419 },
+    { "lat": 25.0727441, "lon": 121.5344147 },
+    { "lat": 25.0727106, "lon": 121.5340888 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49134120,
+  "bounds": {
+    "minlat": 25.0725716,
+    "minlon": 121.5327582,
+    "maxlat": 25.0726183,
+    "maxlon": 121.5341760
+  },
+  "nodes": [
+    623059640,
+    622639514,
+    622639515,
+    622639516
+  ],
+  "geometry": [
+    { "lat": 25.0725926, "lon": 121.5327582 },
+    { "lat": 25.0725716, "lon": 121.5332211 },
+    { "lat": 25.0725790, "lon": 121.5337308 },
+    { "lat": 25.0726183, "lon": 121.5341760 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49134121,
+  "bounds": {
+    "minlat": 25.0727431,
+    "minlon": 121.5303406,
+    "maxlat": 25.0733453,
+    "maxlon": 121.5324939
+  },
+  "nodes": [
+    622639343,
+    622639388,
+    622639389,
+    622639390,
+    622639391,
+    9814977913
+  ],
+  "geometry": [
+    { "lat": 25.0727431, "lon": 121.5324939 },
+    { "lat": 25.0727605, "lon": 121.5322649 },
+    { "lat": 25.0728273, "lon": 121.5319135 },
+    { "lat": 25.0729548, "lon": 121.5314280 },
+    { "lat": 25.0731104, "lon": 121.5309546 },
+    { "lat": 25.0733453, "lon": 121.5303406 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49134122,
+  "bounds": {
+    "minlat": 25.0727107,
+    "minlon": 121.5349820,
+    "maxlat": 25.0728658,
+    "maxlon": 121.5364854
+  },
+  "nodes": [
+    622639517,
+    622639518,
+    622639326
+  ],
+  "geometry": [
+    { "lat": 25.0727107, "lon": 121.5349820 },
+    { "lat": 25.0728018, "lon": 121.5357236 },
+    { "lat": 25.0728658, "lon": 121.5364854 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49134123,
+  "bounds": {
+    "minlat": 25.0726022,
+    "minlon": 121.5351743,
+    "maxlat": 25.0728658,
+    "maxlon": 121.5364854
+  },
+  "nodes": [
+    623059731,
+    622639325,
+    622639326
+  ],
+  "geometry": [
+    { "lat": 25.0726022, "lon": 121.5351743 },
+    { "lat": 25.0726463, "lon": 121.5353159 },
+    { "lat": 25.0728658, "lon": 121.5364854 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "layer": "1",
+    "maxspeed": "40",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49134131,
+  "bounds": {
+    "minlat": 25.0710428,
+    "minlon": 121.5376320,
+    "maxlat": 25.0732488,
+    "maxlon": 121.5674606
+  },
+  "nodes": [
+    622639519,
+    622639520,
+    622639521,
+    622639522,
+    622639523,
+    622639524,
+    622639525,
+    622639526,
+    622639527,
+    622639528,
+    622639529,
+    622639530,
+    622639531,
+    622639532,
+    622639533,
+    622639534,
+    622639535,
+    622639537,
+    622639538,
+    622639539,
+    622639541,
+    618881105,
+    618881106
+  ],
+  "geometry": [
+    { "lat": 25.0730241, "lon": 121.5376320 },
+    { "lat": 25.0730751, "lon": 121.5379754 },
+    { "lat": 25.0731674, "lon": 121.5387357 },
+    { "lat": 25.0732306, "lon": 121.5394573 },
+    { "lat": 25.0732488, "lon": 121.5401506 },
+    { "lat": 25.0732379, "lon": 121.5411631 },
+    { "lat": 25.0730581, "lon": 121.5501968 },
+    { "lat": 25.0729712, "lon": 121.5547123 },
+    { "lat": 25.0729440, "lon": 121.5553594 },
+    { "lat": 25.0728850, "lon": 121.5560058 },
+    { "lat": 25.0727824, "lon": 121.5566770 },
+    { "lat": 25.0726463, "lon": 121.5573100 },
+    { "lat": 25.0724908, "lon": 121.5578679 },
+    { "lat": 25.0722883, "lon": 121.5584892 },
+    { "lat": 25.0716214, "lon": 121.5603775 },
+    { "lat": 25.0714380, "lon": 121.5609730 },
+    { "lat": 25.0712861, "lon": 121.5616167 },
+    { "lat": 25.0711792, "lon": 121.5621866 },
+    { "lat": 25.0710914, "lon": 121.5628998 },
+    { "lat": 25.0710526, "lon": 121.5634791 },
+    { "lat": 25.0710428, "lon": 121.5639941 },
+    { "lat": 25.0710602, "lon": 121.5653068 },
+    { "lat": 25.0710907, "lon": 121.5674606 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49164244,
+  "bounds": {
+    "minlat": 25.0780427,
+    "minlon": 121.5093477,
+    "maxlat": 25.0781175,
+    "maxlon": 121.5116277
+  },
+  "nodes": [
+    623656618,
+    623656622,
+    648979294
+  ],
+  "geometry": [
+    { "lat": 25.0781175, "lon": 121.5093477 },
+    { "lat": 25.0780981, "lon": 121.5105386 },
+    { "lat": 25.0780427, "lon": 121.5116277 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49164245,
+  "bounds": {
+    "minlat": 25.0740058,
+    "minlon": 121.5096390,
+    "maxlat": 25.0779291,
+    "maxlon": 121.5272616
+  },
+  "nodes": [
+    623059835,
+    623059836,
+    623059837,
+    623059838,
+    623059840,
+    623059841,
+    623059842,
+    623059844,
+    623059845,
+    623059846,
+    623059847,
+    623059848,
+    623059849,
+    4412969285,
+    623059851,
+    623059852,
+    623059853,
+    623059854,
+    623059855,
+    622639478,
+    3466879040
+  ],
+  "geometry": [
+    { "lat": 25.0779291, "lon": 121.5096390 },
+    { "lat": 25.0778513, "lon": 121.5109694 },
+    { "lat": 25.0778088, "lon": 121.5117486 },
+    { "lat": 25.0777384, "lon": 121.5128872 },
+    { "lat": 25.0776339, "lon": 121.5141049 },
+    { "lat": 25.0775052, "lon": 121.5152757 },
+    { "lat": 25.0773546, "lon": 121.5164411 },
+    { "lat": 25.0771335, "lon": 121.5178292 },
+    { "lat": 25.0769136, "lon": 121.5190630 },
+    { "lat": 25.0766537, "lon": 121.5202324 },
+    { "lat": 25.0764496, "lon": 121.5210143 },
+    { "lat": 25.0762213, "lon": 121.5218016 },
+    { "lat": 25.0759419, "lon": 121.5226813 },
+    { "lat": 25.0757347, "lon": 121.5232533 },
+    { "lat": 25.0755255, "lon": 121.5237600 },
+    { "lat": 25.0752716, "lon": 121.5243782 },
+    { "lat": 25.0749753, "lon": 121.5250232 },
+    { "lat": 25.0746163, "lon": 121.5257830 },
+    { "lat": 25.0743290, "lon": 121.5264126 },
+    { "lat": 25.0741359, "lon": 121.5268880 },
+    { "lat": 25.0740058, "lon": 121.5272616 }
+  ],
+  "tags": {
+    "alt_name": "中山高汐止五股高架橋",
+    "alt_name:en": "Zhongshan Freeway Xhizhi-Wugu Elevated Road",
+    "alt_name:zh": "中山高汐止五股高架橋",
+    "bridge": "yes",
+    "hgv": "no",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "汐止五股高架道路",
+    "name:en": "Xizhi-Wugu Elevated Road",
+    "name:nan": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Hant": "汐止五股高架道路",
+    "name:nan-Latn-pehoeji": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Latn-tailo": "Si̍k-tsí Gōo-kóo Ko-kè Tō-lōo",
+    "name:zh": "汐止五股高架道路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費"
+  }
+},
+{
+  "type": "way",
+  "id": 49164254,
+  "bounds": {
+    "minlat": 25.0775229,
+    "minlon": 121.5153384,
+    "maxlat": 25.0775915,
+    "maxlon": 121.5158450
+  },
+  "nodes": [
+    623656825,
+    623656828
+  ],
+  "geometry": [
+    { "lat": 25.0775915, "lon": 121.5153384 },
+    { "lat": 25.0775229, "lon": 121.5158450 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "lanes": "4",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164255,
+  "bounds": {
+    "minlat": 25.0772599,
+    "minlon": 121.5158450,
+    "maxlat": 25.0775229,
+    "maxlon": 121.5173956
+  },
+  "nodes": [
+    623656828,
+    623656837,
+    623656840
+  ],
+  "geometry": [
+    { "lat": 25.0775229, "lon": 121.5158450 },
+    { "lat": 25.0774263, "lon": 121.5164636 },
+    { "lat": 25.0772599, "lon": 121.5173956 }
+  ],
+  "tags": {
+    "embankment": "right",
+    "highway": "motorway_link",
+    "lanes": "4",
+    "maxspeed": "100",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164256,
+  "bounds": {
+    "minlat": 25.0793338,
+    "minlon": 121.5132637,
+    "maxlat": 25.0794245,
+    "maxlon": 121.5143192
+  },
+  "nodes": [
+    623656841,
+    623656842,
+    623656845,
+    623656847,
+    623656850
+  ],
+  "geometry": [
+    { "lat": 25.0793338, "lon": 121.5143192 },
+    { "lat": 25.0794002, "lon": 121.5140362 },
+    { "lat": 25.0794245, "lon": 121.5138109 },
+    { "lat": 25.0794196, "lon": 121.5135319 },
+    { "lat": 25.0793905, "lon": 121.5132637 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "layer": "1",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164257,
+  "bounds": {
+    "minlat": 25.0793067,
+    "minlon": 121.5129646,
+    "maxlat": 25.0793905,
+    "maxlon": 121.5132637
+  },
+  "nodes": [
+    623656850,
+    623656861
+  ],
+  "geometry": [
+    { "lat": 25.0793905, "lon": 121.5132637 },
+    { "lat": 25.0793067, "lon": 121.5129646 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164259,
+  "bounds": {
+    "minlat": 25.0779620,
+    "minlon": 121.5136620,
+    "maxlat": 25.0800901,
+    "maxlon": 121.5153840
+  },
+  "nodes": [
+    623656929,
+    623656932,
+    623656934,
+    623656935,
+    623656936,
+    623656939,
+    623656943,
+    665843185,
+    623656946
+  ],
+  "geometry": [
+    { "lat": 25.0779620, "lon": 121.5153840 },
+    { "lat": 25.0780495, "lon": 121.5151091 },
+    { "lat": 25.0781333, "lon": 121.5148932 },
+    { "lat": 25.0783095, "lon": 121.5146263 },
+    { "lat": 25.0785220, "lon": 121.5144197 },
+    { "lat": 25.0787382, "lon": 121.5142723 },
+    { "lat": 25.0790321, "lon": 121.5141033 },
+    { "lat": 25.0798820, "lon": 121.5137674 },
+    { "lat": 25.0800901, "lon": 121.5136620 }
+  ],
+  "tags": {
+    "destination": "士林",
+    "highway": "motorway_link",
+    "junction:ref": "25A",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "25A Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "25A Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164260,
+  "bounds": {
+    "minlat": 25.0778545,
+    "minlon": 121.5145941,
+    "maxlat": 25.0779669,
+    "maxlon": 121.5153792
+  },
+  "nodes": [
+    623059581,
+    623656964,
+    623657306,
+    623657067
+  ],
+  "geometry": [
+    { "lat": 25.0778545, "lon": 121.5153792 },
+    { "lat": 25.0779141, "lon": 121.5149340 },
+    { "lat": 25.0779495, "lon": 121.5147133 },
+    { "lat": 25.0779669, "lon": 121.5145941 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49164261,
+  "bounds": {
+    "minlat": 25.0777858,
+    "minlon": 121.5153792,
+    "maxlat": 25.0778545,
+    "maxlon": 121.5158723
+  },
+  "nodes": [
+    623656990,
+    623059581
+  ],
+  "geometry": [
+    { "lat": 25.0777858, "lon": 121.5158723 },
+    { "lat": 25.0778545, "lon": 121.5153792 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49164262,
+  "bounds": {
+    "minlat": 25.0769440,
+    "minlon": 121.5176691,
+    "maxlat": 25.0773274,
+    "maxlon": 121.5194183
+  },
+  "nodes": [
+    623059583,
+    7994909572,
+    623059584
+  ],
+  "geometry": [
+    { "lat": 25.0773274, "lon": 121.5176691 },
+    { "lat": 25.0770539, "lon": 121.5190110 },
+    { "lat": 25.0769440, "lon": 121.5194183 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49164263,
+  "bounds": {
+    "minlat": 25.0776337,
+    "minlon": 121.5153535,
+    "maxlat": 25.0777044,
+    "maxlon": 121.5158618
+  },
+  "nodes": [
+    623059797,
+    623657006
+  ],
+  "geometry": [
+    { "lat": 25.0777044, "lon": 121.5153535 },
+    { "lat": 25.0776337, "lon": 121.5158618 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49164264,
+  "bounds": {
+    "minlat": 25.0780012,
+    "minlon": 121.5136126,
+    "maxlat": 25.0780497,
+    "maxlon": 121.5141877
+  },
+  "nodes": [
+    13969631325,
+    13969631326
+  ],
+  "geometry": [
+    { "lat": 25.0780012, "lon": 121.5141877 },
+    { "lat": 25.0780497, "lon": 121.5136126 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49164265,
+  "bounds": {
+    "minlat": 25.0781364,
+    "minlon": 121.5127273,
+    "maxlat": 25.0791694,
+    "maxlon": 121.5138034
+  },
+  "nodes": [
+    13969631324,
+    7994909578,
+    623657071,
+    623657076,
+    623657079,
+    623657081,
+    623657084,
+    623657088,
+    623657092,
+    623657096,
+    623657099,
+    623657101,
+    623657104,
+    623657106,
+    623657113,
+    623657114,
+    623657115,
+    623657116,
+    623657117,
+    623657119,
+    7994909579,
+    623657122
+  ],
+  "geometry": [
+    { "lat": 25.0781364, "lon": 121.5136181 },
+    { "lat": 25.0781835, "lon": 121.5134306 },
+    { "lat": 25.0782426, "lon": 121.5132221 },
+    { "lat": 25.0783167, "lon": 121.5130505 },
+    { "lat": 25.0783859, "lon": 121.5129257 },
+    { "lat": 25.0784734, "lon": 121.5128279 },
+    { "lat": 25.0785693, "lon": 121.5127635 },
+    { "lat": 25.0786872, "lon": 121.5127299 },
+    { "lat": 25.0788025, "lon": 121.5127273 },
+    { "lat": 25.0789216, "lon": 121.5127608 },
+    { "lat": 25.0790200, "lon": 121.5128332 },
+    { "lat": 25.0790929, "lon": 121.5129151 },
+    { "lat": 25.0791439, "lon": 121.5130228 },
+    { "lat": 25.0791694, "lon": 121.5131730 },
+    { "lat": 25.0791682, "lon": 121.5132789 },
+    { "lat": 25.0791208, "lon": 121.5134171 },
+    { "lat": 25.0790576, "lon": 121.5135164 },
+    { "lat": 25.0789677, "lon": 121.5135941 },
+    { "lat": 25.0788451, "lon": 121.5136732 },
+    { "lat": 25.0786871, "lon": 121.5137229 },
+    { "lat": 25.0784107, "lon": 121.5137458 },
+    { "lat": 25.0781539, "lon": 121.5138034 }
+  ],
+  "tags": {
+    "destination": "台北市區",
+    "highway": "motorway_link",
+    "junction:ref": "25B",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "25B Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164266,
+  "bounds": {
+    "minlat": 25.0778381,
+    "minlon": 121.5136070,
+    "maxlat": 25.0779000,
+    "maxlon": 121.5142588
+  },
+  "nodes": [
+    623656630,
+    623657131
+  ],
+  "geometry": [
+    { "lat": 25.0779000, "lon": 121.5136070 },
+    { "lat": 25.0778381, "lon": 121.5142588 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49164267,
+  "bounds": {
+    "minlat": 25.0777093,
+    "minlon": 121.5135922,
+    "maxlat": 25.0777762,
+    "maxlon": 121.5142428
+  },
+  "nodes": [
+    623657142,
+    623657144
+  ],
+  "geometry": [
+    { "lat": 25.0777762, "lon": 121.5135922 },
+    { "lat": 25.0777093, "lon": 121.5142428 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "lanes": "4",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164268,
+  "bounds": {
+    "minlat": 25.0778500,
+    "minlon": 121.5153840,
+    "maxlat": 25.0779620,
+    "maxlon": 121.5158919
+  },
+  "nodes": [
+    623657158,
+    623656929
+  ],
+  "geometry": [
+    { "lat": 25.0778500, "lon": 121.5158919 },
+    { "lat": 25.0779620, "lon": 121.5153840 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "destination": "士林",
+    "highway": "motorway_link",
+    "junction:ref": "25A",
+    "layer": "1",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "25A Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "25A Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164270,
+  "bounds": {
+    "minlat": 25.0770899,
+    "minlon": 121.5127594,
+    "maxlat": 25.0779353,
+    "maxlon": 121.5138006
+  },
+  "nodes": [
+    623657201,
+    623657205,
+    32617774,
+    623657206,
+    623657207,
+    623657209,
+    623657212,
+    623657216,
+    623657219,
+    623657229,
+    623657233,
+    623657237,
+    623657240,
+    623657244,
+    623657247,
+    623657249,
+    623657252,
+    623657255,
+    623657258
+  ],
+  "geometry": [
+    { "lat": 25.0779353, "lon": 121.5138006 },
+    { "lat": 25.0774166, "lon": 121.5137121 },
+    { "lat": 25.0773666, "lon": 121.5136913 },
+    { "lat": 25.0772879, "lon": 121.5136585 },
+    { "lat": 25.0772089, "lon": 121.5135754 },
+    { "lat": 25.0771530, "lon": 121.5134681 },
+    { "lat": 25.0771154, "lon": 121.5133648 },
+    { "lat": 25.0770923, "lon": 121.5132629 },
+    { "lat": 25.0770899, "lon": 121.5131529 },
+    { "lat": 25.0771166, "lon": 121.5130384 },
+    { "lat": 25.0771652, "lon": 121.5129311 },
+    { "lat": 25.0772332, "lon": 121.5128345 },
+    { "lat": 25.0773304, "lon": 121.5127702 },
+    { "lat": 25.0774373, "lon": 121.5127594 },
+    { "lat": 25.0775503, "lon": 121.5127808 },
+    { "lat": 25.0776437, "lon": 121.5128560 },
+    { "lat": 25.0777008, "lon": 121.5129592 },
+    { "lat": 25.0777471, "lon": 121.5131430 },
+    { "lat": 25.0777808, "lon": 121.5135362 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "maxspeed": "30",
+    "motorcycle": "no",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164271,
+  "bounds": {
+    "minlat": 25.0769099,
+    "minlon": 121.5110536,
+    "maxlat": 25.0777968,
+    "maxlon": 121.5133946
+  },
+  "nodes": [
+    623657269,
+    623657272,
+    13051553790,
+    623657275,
+    623657278,
+    623657281
+  ],
+  "geometry": [
+    { "lat": 25.0777968, "lon": 121.5110536 },
+    { "lat": 25.0770097, "lon": 121.5128453 },
+    { "lat": 25.0769844, "lon": 121.5129343 },
+    { "lat": 25.0769661, "lon": 121.5130195 },
+    { "lat": 25.0769365, "lon": 121.5132638 },
+    { "lat": 25.0769099, "lon": 121.5133946 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "40",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164273,
+  "bounds": {
+    "minlat": 25.0777044,
+    "minlon": 121.5142588,
+    "maxlat": 25.0778381,
+    "maxlon": 121.5153535
+  },
+  "nodes": [
+    623657131,
+    623059797
+  ],
+  "geometry": [
+    { "lat": 25.0778381, "lon": 121.5142588 },
+    { "lat": 25.0777044, "lon": 121.5153535 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49164274,
+  "bounds": {
+    "minlat": 25.0775915,
+    "minlon": 121.5142428,
+    "maxlat": 25.0777093,
+    "maxlon": 121.5153384
+  },
+  "nodes": [
+    623657144,
+    7994909574,
+    623656825
+  ],
+  "geometry": [
+    { "lat": 25.0777093, "lon": 121.5142428 },
+    { "lat": 25.0777025, "lon": 121.5144324 },
+    { "lat": 25.0775915, "lon": 121.5153384 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "4",
+    "maxspeed": "100",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164276,
+  "bounds": {
+    "minlat": 25.0768239,
+    "minlon": 121.5139835,
+    "maxlat": 25.0777093,
+    "maxlon": 121.5149106
+  },
+  "nodes": [
+    623657144,
+    623657387,
+    623657390,
+    623657391,
+    623657392,
+    623657393,
+    623657394,
+    623657396,
+    623657399,
+    623657401,
+    623657403,
+    623657406,
+    623657409,
+    623657411,
+    623657415,
+    4412913300,
+    623657417,
+    32617775,
+    623657420
+  ],
+  "geometry": [
+    { "lat": 25.0777093, "lon": 121.5142428 },
+    { "lat": 25.0776316, "lon": 121.5144639 },
+    { "lat": 25.0775235, "lon": 121.5147322 },
+    { "lat": 25.0774081, "lon": 121.5148516 },
+    { "lat": 25.0773000, "lon": 121.5148972 },
+    { "lat": 25.0772090, "lon": 121.5149106 },
+    { "lat": 25.0770838, "lon": 121.5148959 },
+    { "lat": 25.0769903, "lon": 121.5148408 },
+    { "lat": 25.0769125, "lon": 121.5147657 },
+    { "lat": 25.0768542, "lon": 121.5146692 },
+    { "lat": 25.0768239, "lon": 121.5145552 },
+    { "lat": 25.0768251, "lon": 121.5144224 },
+    { "lat": 25.0768590, "lon": 121.5143017 },
+    { "lat": 25.0769191, "lon": 121.5142089 },
+    { "lat": 25.0770452, "lon": 121.5141150 },
+    { "lat": 25.0771560, "lon": 121.5140664 },
+    { "lat": 25.0772712, "lon": 121.5140434 },
+    { "lat": 25.0773956, "lon": 121.5140265 },
+    { "lat": 25.0775619, "lon": 121.5139835 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "destination": "士林",
+    "foot": "no",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "30",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164279,
+  "bounds": {
+    "minlat": 25.0764942,
+    "minlon": 121.5143192,
+    "maxlat": 25.0793338,
+    "maxlon": 121.5155784
+  },
+  "nodes": [
+    623657429,
+    2815991214,
+    2815991213,
+    623657432,
+    623657441,
+    623657444,
+    623657447,
+    623657450,
+    623657453,
+    623657458,
+    623657461,
+    623657465,
+    4418599161,
+    623657468,
+    4418599162,
+    623657474,
+    623657481,
+    623657486,
+    623656841
+  ],
+  "geometry": [
+    { "lat": 25.0764942, "lon": 121.5143771 },
+    { "lat": 25.0765981, "lon": 121.5145070 },
+    { "lat": 25.0766867, "lon": 121.5146789 },
+    { "lat": 25.0768449, "lon": 121.5149797 },
+    { "lat": 25.0770376, "lon": 121.5152452 },
+    { "lat": 25.0772440, "lon": 121.5154132 },
+    { "lat": 25.0774236, "lon": 121.5155003 },
+    { "lat": 25.0776436, "lon": 121.5155420 },
+    { "lat": 25.0777862, "lon": 121.5155668 },
+    { "lat": 25.0780164, "lon": 121.5155784 },
+    { "lat": 25.0781915, "lon": 121.5155462 },
+    { "lat": 25.0784115, "lon": 121.5154657 },
+    { "lat": 25.0785444, "lon": 121.5153888 },
+    { "lat": 25.0786724, "lon": 121.5153034 },
+    { "lat": 25.0788019, "lon": 121.5151942 },
+    { "lat": 25.0789097, "lon": 121.5150804 },
+    { "lat": 25.0790589, "lon": 121.5148891 },
+    { "lat": 25.0792075, "lon": 121.5146268 },
+    { "lat": 25.0793338, "lon": 121.5143192 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "destination": "桃園",
+    "destination:ref": "1",
+    "foot": "no",
+    "highway": "motorway_link",
+    "junction:ref": "25",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164281,
+  "bounds": {
+    "minlat": 25.0793540,
+    "minlon": 121.5127358,
+    "maxlat": 25.0803683,
+    "maxlon": 121.5133742
+  },
+  "nodes": [
+    623657498,
+    623657501,
+    623657504,
+    623657505,
+    623657506,
+    648979292
+  ],
+  "geometry": [
+    { "lat": 25.0803683, "lon": 121.5132924 },
+    { "lat": 25.0799577, "lon": 121.5133742 },
+    { "lat": 25.0798666, "lon": 121.5133594 },
+    { "lat": 25.0797573, "lon": 121.5133152 },
+    { "lat": 25.0796565, "lon": 121.5132240 },
+    { "lat": 25.0793540, "lon": 121.5127358 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164283,
+  "bounds": {
+    "minlat": 25.0777278,
+    "minlon": 121.5158919,
+    "maxlat": 25.0778500,
+    "maxlon": 121.5162767
+  },
+  "nodes": [
+    623657535,
+    623657158
+  ],
+  "geometry": [
+    { "lat": 25.0777278, "lon": 121.5162767 },
+    { "lat": 25.0778500, "lon": 121.5158919 }
+  ],
+  "tags": {
+    "destination": "士林",
+    "highway": "motorway_link",
+    "junction:ref": "25A",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "25A Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "25A Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164288,
+  "bounds": {
+    "minlat": 25.0741497,
+    "minlon": 121.5200740,
+    "maxlat": 25.0768039,
+    "maxlon": 121.5278610
+  },
+  "nodes": [
+    623657010,
+    623059586,
+    623059587,
+    623059589,
+    623059595,
+    623059596,
+    622639509,
+    623059577
+  ],
+  "geometry": [
+    { "lat": 25.0768039, "lon": 121.5200740 },
+    { "lat": 25.0763560, "lon": 121.5217220 },
+    { "lat": 25.0760832, "lon": 121.5226222 },
+    { "lat": 25.0758423, "lon": 121.5233616 },
+    { "lat": 25.0754383, "lon": 121.5245180 },
+    { "lat": 25.0748437, "lon": 121.5260448 },
+    { "lat": 25.0743930, "lon": 121.5272317 },
+    { "lat": 25.0741497, "lon": 121.5278610 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "圓山大橋",
+    "name:en": "Yuanshan Bridge",
+    "name:nan": "Înn-suann-tuā-kiô",
+    "name:zh": "圓山大橋",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 49164289,
+  "bounds": {
+    "minlat": 25.0777968,
+    "minlon": 121.5093477,
+    "maxlat": 25.0781175,
+    "maxlon": 121.5110536
+  },
+  "nodes": [
+    623656618,
+    623657704,
+    623657708,
+    623657269
+  ],
+  "geometry": [
+    { "lat": 25.0781175, "lon": 121.5093477 },
+    { "lat": 25.0780495, "lon": 121.5100987 },
+    { "lat": 25.0779620, "lon": 121.5105386 },
+    { "lat": 25.0777968, "lon": 121.5110536 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "junction:ref": "25",
+    "lanes": "4",
+    "maxspeed": "100",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 49164291,
+  "bounds": {
+    "minlat": 25.0757059,
+    "minlon": 121.5139267,
+    "maxlat": 25.0764942,
+    "maxlon": 121.5143771
+  },
+  "nodes": [
+    623657752,
+    623657756,
+    623657760,
+    2815991216,
+    623657762,
+    623657429
+  ],
+  "geometry": [
+    { "lat": 25.0757059, "lon": 121.5139267 },
+    { "lat": 25.0760291, "lon": 121.5139960 },
+    { "lat": 25.0761653, "lon": 121.5140422 },
+    { "lat": 25.0762993, "lon": 121.5141326 },
+    { "lat": 25.0763890, "lon": 121.5142298 },
+    { "lat": 25.0764942, "lon": 121.5143771 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "highway": "motorway_link",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 50893428,
+  "bounds": {
+    "minlat": 25.0781895,
+    "minlon": 121.5093477,
+    "maxlat": 25.0782813,
+    "maxlon": 121.5115436
+  },
+  "nodes": [
+    648978840,
+    623657049,
+    623657053,
+    623656889
+  ],
+  "geometry": [
+    { "lat": 25.0781895, "lon": 121.5115436 },
+    { "lat": 25.0782244, "lon": 121.5107639 },
+    { "lat": 25.0782522, "lon": 121.5100880 },
+    { "lat": 25.0782813, "lon": 121.5093477 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 50893498,
+  "bounds": {
+    "minlat": 25.0781759,
+    "minlon": 121.5115436,
+    "maxlat": 25.0781895,
+    "maxlon": 121.5118544
+  },
+  "nodes": [
+    13969631327,
+    623657046,
+    648978840
+  ],
+  "geometry": [
+    { "lat": 25.0781759, "lon": 121.5118544 },
+    { "lat": 25.0781855, "lon": 121.5116329 },
+    { "lat": 25.0781895, "lon": 121.5115436 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 50893499,
+  "bounds": {
+    "minlat": 25.0777762,
+    "minlon": 121.5128453,
+    "maxlat": 25.0778236,
+    "maxlon": 121.5135922
+  },
+  "nodes": [
+    623657730,
+    623657733,
+    7994909575,
+    623657258,
+    623657142
+  ],
+  "geometry": [
+    { "lat": 25.0777871, "lon": 121.5128453 },
+    { "lat": 25.0778236, "lon": 121.5130987 },
+    { "lat": 25.0778142, "lon": 121.5133488 },
+    { "lat": 25.0777808, "lon": 121.5135362 },
+    { "lat": 25.0777762, "lon": 121.5135922 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "4",
+    "maxspeed": "100",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 50893500,
+  "bounds": {
+    "minlat": 25.0775928,
+    "minlon": 121.5110536,
+    "maxlat": 25.0777968,
+    "maxlon": 121.5128453
+  },
+  "nodes": [
+    623657269,
+    623657711,
+    623657715,
+    623657719,
+    623657722,
+    623657726,
+    623657730
+  ],
+  "geometry": [
+    { "lat": 25.0777968, "lon": 121.5110536 },
+    { "lat": 25.0776802, "lon": 121.5114076 },
+    { "lat": 25.0776025, "lon": 121.5117509 },
+    { "lat": 25.0775928, "lon": 121.5120299 },
+    { "lat": 25.0776316, "lon": 121.5122874 },
+    { "lat": 25.0776997, "lon": 121.5125234 },
+    { "lat": 25.0777871, "lon": 121.5128453 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "lanes": "4",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 50893502,
+  "bounds": {
+    "minlat": 25.0786131,
+    "minlon": 121.5114613,
+    "maxlat": 25.0793067,
+    "maxlon": 121.5129646
+  },
+  "nodes": [
+    623656861,
+    623656877,
+    7994909571,
+    7994909568,
+    623657507
+  ],
+  "geometry": [
+    { "lat": 25.0793067, "lon": 121.5129646 },
+    { "lat": 25.0791658, "lon": 121.5126361 },
+    { "lat": 25.0788164, "lon": 121.5119916 },
+    { "lat": 25.0786730, "lon": 121.5116537 },
+    { "lat": 25.0786131, "lon": 121.5114613 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "layer": "1",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 50893503,
+  "bounds": {
+    "minlat": 25.0786131,
+    "minlon": 121.5114613,
+    "maxlat": 25.0793540,
+    "maxlon": 121.5127358
+  },
+  "nodes": [
+    648979292,
+    7994909570,
+    7994909569,
+    623657507
+  ],
+  "geometry": [
+    { "lat": 25.0793540, "lon": 121.5127358 },
+    { "lat": 25.0788577, "lon": 121.5118951 },
+    { "lat": 25.0787180, "lon": 121.5116282 },
+    { "lat": 25.0786131, "lon": 121.5114613 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "layer": "1",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 50893504,
+  "bounds": {
+    "minlat": 25.0782813,
+    "minlon": 121.5093477,
+    "maxlat": 25.0784382,
+    "maxlon": 121.5109677
+  },
+  "nodes": [
+    623657508,
+    623657518,
+    623657522,
+    623656889
+  ],
+  "geometry": [
+    { "lat": 25.0784382, "lon": 121.5109677 },
+    { "lat": 25.0783896, "lon": 121.5106673 },
+    { "lat": 25.0783313, "lon": 121.5102060 },
+    { "lat": 25.0782813, "lon": 121.5093477 }
+  ],
+  "tags": {
+    "destination": "桃園",
+    "destination:ref": "1",
+    "highway": "motorway_link",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 50893505,
+  "bounds": {
+    "minlat": 25.0779000,
+    "minlon": 121.5119132,
+    "maxlat": 25.0780266,
+    "maxlon": 121.5136070
+  },
+  "nodes": [
+    13969631328,
+    648979295,
+    648979293,
+    623656630
+  ],
+  "geometry": [
+    { "lat": 25.0780266, "lon": 121.5119132 },
+    { "lat": 25.0780075, "lon": 121.5122652 },
+    { "lat": 25.0779790, "lon": 121.5127101 },
+    { "lat": 25.0779000, "lon": 121.5136070 }
+  ],
+  "tags": {
+    "embankment": "right",
+    "highway": "motorway",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 50893506,
+  "bounds": {
+    "minlat": 25.0780266,
+    "minlon": 121.5116277,
+    "maxlat": 25.0780427,
+    "maxlon": 121.5119132
+  },
+  "nodes": [
+    648979294,
+    623656624,
+    13969631328
+  ],
+  "geometry": [
+    { "lat": 25.0780427, "lon": 121.5116277 },
+    { "lat": 25.0780371, "lon": 121.5117182 },
+    { "lat": 25.0780266, "lon": 121.5119132 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 50893507,
+  "bounds": {
+    "minlat": 25.0763234,
+    "minlon": 121.5133946,
+    "maxlat": 25.0769099,
+    "maxlon": 121.5138141
+  },
+  "nodes": [
+    623657281,
+    623657291,
+    623657293,
+    7994909577,
+    623657296,
+    623657299
+  ],
+  "geometry": [
+    { "lat": 25.0769099, "lon": 121.5133946 },
+    { "lat": 25.0768615, "lon": 121.5135145 },
+    { "lat": 25.0767595, "lon": 121.5136311 },
+    { "lat": 25.0766542, "lon": 121.5136962 },
+    { "lat": 25.0765724, "lon": 121.5137250 },
+    { "lat": 25.0763234, "lon": 121.5138141 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "maxspeed": "40",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 51821748,
+  "bounds": {
+    "minlat": 25.0712676,
+    "minlon": 121.5580046,
+    "maxlat": 25.0720019,
+    "maxlon": 121.5600079
+  },
+  "nodes": [
+    10655222865,
+    661095203,
+    661095204
+  ],
+  "geometry": [
+    { "lat": 25.0720019, "lon": 121.5580046 },
+    { "lat": 25.0718730, "lon": 121.5583822 },
+    { "lat": 25.0712676, "lon": 121.5600079 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "destination": "濱江街",
+    "hgv": "no",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "layer": "1",
+    "name": "下塔悠出口匝道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 98716307,
+  "bounds": {
+    "minlat": 25.0737845,
+    "minlon": 121.5286707,
+    "maxlat": 25.0740123,
+    "maxlon": 121.5315072
+  },
+  "nodes": [
+    622639302,
+    622639303,
+    622639304,
+    622639305,
+    622639306,
+    622639307,
+    622639308
+  ],
+  "geometry": [
+    { "lat": 25.0739510, "lon": 121.5315072 },
+    { "lat": 25.0739024, "lon": 121.5311142 },
+    { "lat": 25.0737845, "lon": 121.5302103 },
+    { "lat": 25.0737858, "lon": 121.5297745 },
+    { "lat": 25.0738465, "lon": 121.5293654 },
+    { "lat": 25.0739400, "lon": 121.5289926 },
+    { "lat": 25.0740123, "lon": 121.5286707 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 98717318,
+  "bounds": {
+    "minlat": 25.0738550,
+    "minlon": 121.5315072,
+    "maxlat": 25.0739691,
+    "maxlon": 121.5323816
+  },
+  "nodes": [
+    622639256,
+    622639299,
+    622639300,
+    622639301,
+    622639302
+  ],
+  "geometry": [
+    { "lat": 25.0738550, "lon": 121.5323816 },
+    { "lat": 25.0739194, "lon": 121.5322354 },
+    { "lat": 25.0739558, "lon": 121.5320517 },
+    { "lat": 25.0739691, "lon": 121.5317781 },
+    { "lat": 25.0739510, "lon": 121.5315072 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "3",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 98717319,
+  "bounds": {
+    "minlat": 25.0729682,
+    "minlon": 121.5335340,
+    "maxlat": 25.0730857,
+    "maxlon": 121.5339613
+  },
+  "nodes": [
+    623059805,
+    7900702987,
+    4418738280,
+    7900702988,
+    4418738281
+  ],
+  "geometry": [
+    { "lat": 25.0729682, "lon": 121.5339613 },
+    { "lat": 25.0729884, "lon": 121.5338166 },
+    { "lat": 25.0730195, "lon": 121.5337004 },
+    { "lat": 25.0730526, "lon": 121.5336085 },
+    { "lat": 25.0730857, "lon": 121.5335340 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "layer": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 137317900,
+  "bounds": {
+    "minlat": 25.0729751,
+    "minlon": 121.5376320,
+    "maxlat": 25.0731071,
+    "maxlon": 121.5404208
+  },
+  "nodes": [
+    622639519,
+    1506315801,
+    1506315921,
+    1506315932,
+    1506315892,
+    1506316012
+  ],
+  "geometry": [
+    { "lat": 25.0730241, "lon": 121.5376320 },
+    { "lat": 25.0729751, "lon": 121.5379453 },
+    { "lat": 25.0730301, "lon": 121.5385253 },
+    { "lat": 25.0730731, "lon": 121.5391472 },
+    { "lat": 25.0730993, "lon": 121.5397987 },
+    { "lat": 25.0731071, "lon": 121.5404208 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "destination": "濱江街",
+    "destination:lang:en": "Binjiang Street",
+    "highway": "motorway_link",
+    "layer": "3",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "name:en": "Yuanshan Interchange",
+    "name:nan": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Hant": "圓山仔交流道",
+    "name:nan-Latn-pehoeji": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Latn-tailo": "Înn-suann-á Kau-liû-tō",
+    "name:zh": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 137317901,
+  "bounds": {
+    "minlat": 25.0725998,
+    "minlon": 121.5404208,
+    "maxlat": 25.0731071,
+    "maxlon": 121.5422302
+  },
+  "nodes": [
+    1506316012,
+    1506315857,
+    1506315971,
+    1506315951,
+    1506315908,
+    1506316030,
+    1506316011,
+    13373481732,
+    4407897030
+  ],
+  "geometry": [
+    { "lat": 25.0731071, "lon": 121.5404208 },
+    { "lat": 25.0730971, "lon": 121.5411597 },
+    { "lat": 25.0730608, "lon": 121.5416254 },
+    { "lat": 25.0730311, "lon": 121.5417576 },
+    { "lat": 25.0729606, "lon": 121.5419118 },
+    { "lat": 25.0728331, "lon": 121.5420564 },
+    { "lat": 25.0726742, "lon": 121.5421774 },
+    { "lat": 25.0726385, "lon": 121.5422027 },
+    { "lat": 25.0725998, "lon": 121.5422302 }
+  ],
+  "tags": {
+    "destination": "濱江街",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "name:en": "Yuanshan Interchange",
+    "name:nan": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Hant": "圓山仔交流道",
+    "name:nan-Latn-pehoeji": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Latn-tailo": "Înn-suann-á Kau-liû-tō",
+    "name:zh": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 199239739,
+  "bounds": {
+    "minlat": 25.0770583,
+    "minlon": 121.5157850,
+    "maxlat": 25.0772660,
+    "maxlon": 121.5173956
+  },
+  "nodes": [
+    623657765,
+    623657774,
+    623657776,
+    623657781,
+    623656840
+  ],
+  "geometry": [
+    { "lat": 25.0770583, "lon": 121.5157850 },
+    { "lat": 25.0771688, "lon": 121.5161511 },
+    { "lat": 25.0772405, "lon": 121.5165427 },
+    { "lat": 25.0772660, "lon": 121.5170336 },
+    { "lat": 25.0772599, "lon": 121.5173956 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "highway": "motorway_link",
+    "maxspeed": "40",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 242614245,
+  "bounds": {
+    "minlat": 25.0784382,
+    "minlon": 121.5109677,
+    "maxlat": 25.0786131,
+    "maxlon": 121.5114613
+  },
+  "nodes": [
+    623657507,
+    623657508
+  ],
+  "geometry": [
+    { "lat": 25.0786131, "lon": 121.5114613 },
+    { "lat": 25.0784382, "lon": 121.5109677 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "layer": "1",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 291325256,
+  "bounds": {
+    "minlat": 25.0740123,
+    "minlon": 121.5279383,
+    "maxlat": 25.0742886,
+    "maxlon": 121.5286707
+  },
+  "nodes": [
+    622639308,
+    623059564
+  ],
+  "geometry": [
+    { "lat": 25.0740123, "lon": 121.5286707 },
+    { "lat": 25.0742886, "lon": 121.5279383 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 291325258,
+  "bounds": {
+    "minlat": 25.0709134,
+    "minlon": 121.5330769,
+    "maxlat": 25.0732655,
+    "maxlon": 121.5334258
+  },
+  "nodes": [
+    623059679,
+    622639310,
+    622639311,
+    622639312,
+    622639313,
+    622639314,
+    622639237
+  ],
+  "geometry": [
+    { "lat": 25.0709134, "lon": 121.5334258 },
+    { "lat": 25.0722302, "lon": 121.5334190 },
+    { "lat": 25.0724944, "lon": 121.5333767 },
+    { "lat": 25.0728042, "lon": 121.5332962 },
+    { "lat": 25.0729218, "lon": 121.5332499 },
+    { "lat": 25.0730906, "lon": 121.5331721 },
+    { "lat": 25.0732655, "lon": 121.5330769 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 302246988,
+  "bounds": {
+    "minlat": 25.0725926,
+    "minlon": 121.5309560,
+    "maxlat": 25.0729939,
+    "maxlon": 121.5327582
+  },
+  "nodes": [
+    14396011768,
+    622639511,
+    622639512,
+    622639513,
+    623059640
+  ],
+  "geometry": [
+    { "lat": 25.0729939, "lon": 121.5309560 },
+    { "lat": 25.0728917, "lon": 121.5312524 },
+    { "lat": 25.0727253, "lon": 121.5318492 },
+    { "lat": 25.0726402, "lon": 121.5323334 },
+    { "lat": 25.0725926, "lon": 121.5327582 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 302246989,
+  "bounds": {
+    "minlat": 25.0704076,
+    "minlon": 121.5319148,
+    "maxlat": 25.0723471,
+    "maxlon": 121.5333150
+  },
+  "nodes": [
+    622639171,
+    622639279,
+    622639280,
+    622639281,
+    622639282,
+    622639284,
+    622639286,
+    9814977907,
+    622639289,
+    622639272
+  ],
+  "geometry": [
+    { "lat": 25.0723471, "lon": 121.5319148 },
+    { "lat": 25.0723378, "lon": 121.5320087 },
+    { "lat": 25.0721167, "lon": 121.5323454 },
+    { "lat": 25.0718917, "lon": 121.5326176 },
+    { "lat": 25.0716317, "lon": 121.5328778 },
+    { "lat": 25.0713669, "lon": 121.5330548 },
+    { "lat": 25.0711410, "lon": 121.5331581 },
+    { "lat": 25.0708503, "lon": 121.5332495 },
+    { "lat": 25.0705676, "lon": 121.5332855 },
+    { "lat": 25.0704076, "lon": 121.5333150 }
+  ],
+  "tags": {
+    "access": "no",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 324318755,
+  "bounds": {
+    "minlat": 25.0712906,
+    "minlon": 121.5375690,
+    "maxlat": 25.0734870,
+    "maxlon": 121.5683629
+  },
+  "nodes": [
+    618880970,
+    618881011,
+    622639491,
+    622639492,
+    622639493,
+    622639494,
+    622639495,
+    622639496,
+    622639497,
+    622639498,
+    622639499,
+    622639500,
+    622639501,
+    622639502,
+    622639503,
+    4411413029,
+    622639504,
+    7700440099,
+    622639505,
+    622639506,
+    622639507,
+    622639508,
+    622639214
+  ],
+  "geometry": [
+    { "lat": 25.0713018, "lon": 121.5683629 },
+    { "lat": 25.0713117, "lon": 121.5675183 },
+    { "lat": 25.0712906, "lon": 121.5638426 },
+    { "lat": 25.0713174, "lon": 121.5631814 },
+    { "lat": 25.0713797, "lon": 121.5625085 },
+    { "lat": 25.0714768, "lon": 121.5618768 },
+    { "lat": 25.0716274, "lon": 121.5612036 },
+    { "lat": 25.0718291, "lon": 121.5605089 },
+    { "lat": 25.0724704, "lon": 121.5586850 },
+    { "lat": 25.0726721, "lon": 121.5580788 },
+    { "lat": 25.0728552, "lon": 121.5574428 },
+    { "lat": 25.0729913, "lon": 121.5568474 },
+    { "lat": 25.0730997, "lon": 121.5561852 },
+    { "lat": 25.0731774, "lon": 121.5554609 },
+    { "lat": 25.0732160, "lon": 121.5545151 },
+    { "lat": 25.0732491, "lon": 121.5527158 },
+    { "lat": 25.0732828, "lon": 121.5509854 },
+    { "lat": 25.0733999, "lon": 121.5449058 },
+    { "lat": 25.0734480, "lon": 121.5425351 },
+    { "lat": 25.0734870, "lon": 121.5400205 },
+    { "lat": 25.0734626, "lon": 121.5393392 },
+    { "lat": 25.0734068, "lon": 121.5386459 },
+    { "lat": 25.0732707, "lon": 121.5375690 }
+  ],
+  "tags": {
+    "alt_name": "中山高汐止五股高架橋",
+    "alt_name:en": "Zhongshan Freeway Xhizhi-Wugu Elevated Road",
+    "alt_name:zh": "中山高汐止五股高架橋",
+    "bridge": "yes",
+    "hgv": "no",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "汐止五股高架道路",
+    "name:en": "Xizhi-Wugu Elevated Road",
+    "name:nan": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Hant": "汐止五股高架道路",
+    "name:nan-Latn-pehoeji": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Latn-tailo": "Si̍k-tsí Gōo-kóo Ko-kè Tō-lōo",
+    "name:zh": "汐止五股高架道路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費"
+  }
+},
+{
+  "type": "way",
+  "id": 339483436,
+  "bounds": {
+    "minlat": 25.0726488,
+    "minlon": 121.5272616,
+    "maxlat": 25.0740058,
+    "maxlon": 121.5375435
+  },
+  "nodes": [
+    3466879040,
+    622639479,
+    4412901718,
+    622639480,
+    622639481,
+    622639482,
+    622639483,
+    622639484,
+    622639485,
+    622639486,
+    622639487,
+    622639488,
+    622639489,
+    622639490,
+    622639191
+  ],
+  "geometry": [
+    { "lat": 25.0740058, "lon": 121.5272616 },
+    { "lat": 25.0739330, "lon": 121.5275217 },
+    { "lat": 25.0738577, "lon": 121.5278215 },
+    { "lat": 25.0737824, "lon": 121.5281929 },
+    { "lat": 25.0737193, "lon": 121.5286054 },
+    { "lat": 25.0736713, "lon": 121.5291424 },
+    { "lat": 25.0736448, "lon": 121.5298147 },
+    { "lat": 25.0736020, "lon": 121.5310548 },
+    { "lat": 25.0735286, "lon": 121.5320359 },
+    { "lat": 25.0734393, "lon": 121.5328533 },
+    { "lat": 25.0733221, "lon": 121.5336666 },
+    { "lat": 25.0732206, "lon": 121.5342313 },
+    { "lat": 25.0729819, "lon": 121.5354249 },
+    { "lat": 25.0727851, "lon": 121.5365151 },
+    { "lat": 25.0726488, "lon": 121.5375435 }
+  ],
+  "tags": {
+    "alt_name": "中山高汐止五股高架橋",
+    "alt_name:en": "Zhongshan Freeway Xhizhi-Wugu Elevated Road",
+    "alt_name:zh": "中山高汐止五股高架橋",
+    "bridge": "yes",
+    "hgv": "no",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "汐止五股高架道路",
+    "name:en": "Xizhi-Wugu Elevated Road",
+    "name:nan": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Hant": "汐止五股高架道路",
+    "name:nan-Latn-pehoeji": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Latn-tailo": "Si̍k-tsí Gōo-kóo Ko-kè Tō-lōo",
+    "name:zh": "汐止五股高架道路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費"
+  }
+},
+{
+  "type": "way",
+  "id": 425635504,
+  "bounds": {
+    "minlat": 25.0715215,
+    "minlon": 121.5336503,
+    "maxlat": 25.0719880,
+    "maxlon": 121.5340258
+  },
+  "nodes": [
+    622639318,
+    4412999197,
+    622639319,
+    4412999199,
+    622639320
+  ],
+  "geometry": [
+    { "lat": 25.0715215, "lon": 121.5336503 },
+    { "lat": 25.0716609, "lon": 121.5337399 },
+    { "lat": 25.0717823, "lon": 121.5338246 },
+    { "lat": 25.0718935, "lon": 121.5339196 },
+    { "lat": 25.0719880, "lon": 121.5340258 }
+  ],
+  "tags": {
+    "bridge": "viaduct",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "layer": "1",
+    "maxspeed": "40",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 425635505,
+  "bounds": {
+    "minlat": 25.0719880,
+    "minlon": 121.5340258,
+    "maxlat": 25.0726022,
+    "maxlon": 121.5351743
+  },
+  "nodes": [
+    622639320,
+    622639321,
+    622639322,
+    622639323,
+    622639324,
+    623059731
+  ],
+  "geometry": [
+    { "lat": 25.0719880, "lon": 121.5340258 },
+    { "lat": 25.0721313, "lon": 121.5342216 },
+    { "lat": 25.0722867, "lon": 121.5344469 },
+    { "lat": 25.0724325, "lon": 121.5347151 },
+    { "lat": 25.0725394, "lon": 121.5349726 },
+    { "lat": 25.0726022, "lon": 121.5351743 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "40",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 447485172,
+  "bounds": {
+    "minlat": 25.0780421,
+    "minlon": 121.5136181,
+    "maxlat": 25.0781364,
+    "maxlon": 121.5141900
+  },
+  "nodes": [
+    13969631323,
+    13969631324
+  ],
+  "geometry": [
+    { "lat": 25.0780421, "lon": 121.5141900 },
+    { "lat": 25.0781364, "lon": 121.5136181 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "destination": "台北市區",
+    "highway": "motorway_link",
+    "junction:ref": "25B",
+    "layer": "1",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "25B Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 454315057,
+  "bounds": {
+    "minlat": 25.0728658,
+    "minlon": 121.5364854,
+    "maxlat": 25.0730241,
+    "maxlon": 121.5376320
+  },
+  "nodes": [
+    622639326,
+    622639519
+  ],
+  "geometry": [
+    { "lat": 25.0728658, "lon": 121.5364854 },
+    { "lat": 25.0730241, "lon": 121.5376320 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 668037875,
+  "bounds": {
+    "minlat": 25.0701998,
+    "minlon": 121.5332937,
+    "maxlat": 25.0704076,
+    "maxlon": 121.5333150
+  },
+  "nodes": [
+    622639272,
+    623059654
+  ],
+  "geometry": [
+    { "lat": 25.0704076, "lon": 121.5333150 },
+    { "lat": 25.0701998, "lon": 121.5332937 }
+  ],
+  "tags": {
+    "foot": "no",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 779271026,
+  "bounds": {
+    "minlat": 25.0724975,
+    "minlon": 121.5422302,
+    "maxlat": 25.0725998,
+    "maxlon": 121.5423015
+  },
+  "nodes": [
+    4407897030,
+    13373481726,
+    1506315974
+  ],
+  "geometry": [
+    { "lat": 25.0725998, "lon": 121.5422302 },
+    { "lat": 25.0725706, "lon": 121.5422505 },
+    { "lat": 25.0724975, "lon": 121.5423015 }
+  ],
+  "tags": {
+    "destination": "濱江街",
+    "highway": "motorway_link",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "name:en": "Yuanshan Interchange",
+    "name:nan": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Hant": "圓山仔交流道",
+    "name:nan-Latn-pehoeji": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Latn-tailo": "Înn-suann-á Kau-liû-tō",
+    "name:zh": "圓山交流道",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 846770305,
+  "bounds": {
+    "minlat": 25.0730857,
+    "minlon": 121.5323816,
+    "maxlat": 25.0738550,
+    "maxlon": 121.5335340
+  },
+  "nodes": [
+    4418738281,
+    7900702989,
+    623059806,
+    7900702992,
+    7900702990,
+    7900702991,
+    623059807,
+    623059809,
+    622639256
+  ],
+  "geometry": [
+    { "lat": 25.0730857, "lon": 121.5335340 },
+    { "lat": 25.0731785, "lon": 121.5333859 },
+    { "lat": 25.0732591, "lon": 121.5332826 },
+    { "lat": 25.0733215, "lon": 121.5332033 },
+    { "lat": 25.0733888, "lon": 121.5331382 },
+    { "lat": 25.0736031, "lon": 121.5329149 },
+    { "lat": 25.0736630, "lon": 121.5328455 },
+    { "lat": 25.0738015, "lon": 121.5325987 },
+    { "lat": 25.0738550, "lon": 121.5323816 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 846770306,
+  "bounds": {
+    "minlat": 25.0729839,
+    "minlon": 121.5343429,
+    "maxlat": 25.0731218,
+    "maxlon": 121.5349082
+  },
+  "nodes": [
+    623059725,
+    7900703006,
+    623059802
+  ],
+  "geometry": [
+    { "lat": 25.0731218, "lon": 121.5349082 },
+    { "lat": 25.0730705, "lon": 121.5347278 },
+    { "lat": 25.0729839, "lon": 121.5343429 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 846770307,
+  "bounds": {
+    "minlat": 25.0729602,
+    "minlon": 121.5339613,
+    "maxlat": 25.0729839,
+    "maxlon": 121.5343429
+  },
+  "nodes": [
+    623059802,
+    4413004972,
+    7900702995,
+    623059803,
+    623059805
+  ],
+  "geometry": [
+    { "lat": 25.0729839, "lon": 121.5343429 },
+    { "lat": 25.0729754, "lon": 121.5342658 },
+    { "lat": 25.0729649, "lon": 121.5341751 },
+    { "lat": 25.0729602, "lon": 121.5340895 },
+    { "lat": 25.0729682, "lon": 121.5339613 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "1",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 857513613,
+  "bounds": {
+    "minlat": 25.0768039,
+    "minlon": 121.5194183,
+    "maxlat": 25.0769440,
+    "maxlon": 121.5200740
+  },
+  "nodes": [
+    623059584,
+    4298842988,
+    623657010
+  ],
+  "geometry": [
+    { "lat": 25.0769440, "lon": 121.5194183 },
+    { "lat": 25.0769048, "lon": 121.5196241 },
+    { "lat": 25.0768039, "lon": 121.5200740 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 857513614,
+  "bounds": {
+    "minlat": 25.0769440,
+    "minlon": 121.5173956,
+    "maxlat": 25.0772599,
+    "maxlon": 121.5194183
+  },
+  "nodes": [
+    623656840,
+    7994909573,
+    623059584
+  ],
+  "geometry": [
+    { "lat": 25.0772599, "lon": 121.5173956 },
+    { "lat": 25.0769713, "lon": 121.5190230 },
+    { "lat": 25.0769440, "lon": 121.5194183 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1069281615,
+  "bounds": {
+    "minlat": 25.0725367,
+    "minlon": 121.5419055,
+    "maxlat": 25.0728331,
+    "maxlon": 121.5420642
+  },
+  "nodes": [
+    1506316030,
+    1506315865,
+    1506315977,
+    13373481733,
+    13373481725,
+    1506315994,
+    1506315831
+  ],
+  "geometry": [
+    { "lat": 25.0728331, "lon": 121.5420564 },
+    { "lat": 25.0727105, "lon": 121.5420642 },
+    { "lat": 25.0726462, "lon": 121.5420513 },
+    { "lat": 25.0726184, "lon": 121.5420313 },
+    { "lat": 25.0725827, "lon": 121.5420058 },
+    { "lat": 25.0725737, "lon": 121.5419993 },
+    { "lat": 25.0725367, "lon": 121.5419055 }
+  ],
+  "tags": {
+    "destination": "濱江街",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "name:en": "Yuanshan Interchange",
+    "name:nan": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Hant": "圓山仔交流道",
+    "name:nan-Latn-pehoeji": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Latn-tailo": "Înn-suann-á Kau-liû-tō",
+    "name:zh": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1144809783,
+  "bounds": {
+    "minlat": 25.0720019,
+    "minlon": 121.5565537,
+    "maxlat": 25.0722590,
+    "maxlon": 121.5580046
+  },
+  "nodes": [
+    661095200,
+    661095201,
+    661095202,
+    10655222865
+  ],
+  "geometry": [
+    { "lat": 25.0722590, "lon": 121.5565537 },
+    { "lat": 25.0722119, "lon": 121.5570210 },
+    { "lat": 25.0721305, "lon": 121.5575012 },
+    { "lat": 25.0720019, "lon": 121.5580046 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "destination": "濱江街",
+    "hgv": "no",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "layer": "2",
+    "name": "下塔悠出口匝道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1280909687,
+  "bounds": {
+    "minlat": 25.0681940,
+    "minlon": 121.5333384,
+    "maxlat": 25.0683065,
+    "maxlon": 121.5333519
+  },
+  "nodes": [
+    623059634,
+    623059685
+  ],
+  "geometry": [
+    { "lat": 25.0681940, "lon": 121.5333384 },
+    { "lat": 25.0683065, "lon": 121.5333519 }
+  ],
+  "tags": {
+    "destination": "桃園",
+    "destination:lang:en": "Taoyuan",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1330349850,
+  "bounds": {
+    "minlat": 25.0699763,
+    "minlon": 121.5335417,
+    "maxlat": 25.0709445,
+    "maxlon": 121.5335913
+  },
+  "nodes": [
+    622639315,
+    4412999190,
+    622639316
+  ],
+  "geometry": [
+    { "lat": 25.0699763, "lon": 121.5335913 },
+    { "lat": 25.0705482, "lon": 121.5335790 },
+    { "lat": 25.0709445, "lon": 121.5335417 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "40",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1458653559,
+  "bounds": {
+    "minlat": 25.0683065,
+    "minlon": 121.5333519,
+    "maxlat": 25.0709134,
+    "maxlon": 121.5334771
+  },
+  "nodes": [
+    623059685,
+    7723486849,
+    623059686,
+    4412996190,
+    623059687,
+    623059688,
+    623059689,
+    623059690,
+    623059679
+  ],
+  "geometry": [
+    { "lat": 25.0683065, "lon": 121.5333519 },
+    { "lat": 25.0683810, "lon": 121.5333543 },
+    { "lat": 25.0685028, "lon": 121.5333605 },
+    { "lat": 25.0687321, "lon": 121.5333545 },
+    { "lat": 25.0689595, "lon": 121.5333712 },
+    { "lat": 25.0693859, "lon": 121.5334155 },
+    { "lat": 25.0697758, "lon": 121.5334597 },
+    { "lat": 25.0702181, "lon": 121.5334771 },
+    { "lat": 25.0709134, "lon": 121.5334258 }
+  ],
+  "tags": {
+    "destination": "桃園",
+    "destination:lang:en": "Taoyuan",
+    "emergency": "yes",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "motor_vehicle": "no",
+    "motor_vehicle:conditional": "yes @ (Mo-Fr 19:00-17:00)",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "psv": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1465081240,
+  "bounds": {
+    "minlat": 25.0770256,
+    "minlon": 121.5156965,
+    "maxlat": 25.0770583,
+    "maxlon": 121.5157850
+  },
+  "nodes": [
+    623657764,
+    623657765
+  ],
+  "geometry": [
+    { "lat": 25.0770256, "lon": 121.5156965 },
+    { "lat": 25.0770583, "lon": 121.5157850 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "bridge": "yes",
+    "foot": "no",
+    "highway": "motorway_link",
+    "layer": "1",
+    "maxspeed": "40",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1465081241,
+  "bounds": {
+    "minlat": 25.0764942,
+    "minlon": 121.5143771,
+    "maxlat": 25.0770256,
+    "maxlon": 121.5156965
+  },
+  "nodes": [
+    623657429,
+    2815991215,
+    623657764
+  ],
+  "geometry": [
+    { "lat": 25.0764942, "lon": 121.5143771 },
+    { "lat": 25.0765687, "lon": 121.5145729 },
+    { "lat": 25.0770256, "lon": 121.5156965 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "foot": "no",
+    "highway": "motorway_link",
+    "maxspeed": "40",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1532900613,
+  "bounds": {
+    "minlat": 25.0774772,
+    "minlon": 121.5158723,
+    "maxlat": 25.0777858,
+    "maxlon": 121.5177286
+  },
+  "nodes": [
+    623059576,
+    623059580,
+    623657535,
+    623656990
+  ],
+  "geometry": [
+    { "lat": 25.0774772, "lon": 121.5177286 },
+    { "lat": 25.0776861, "lon": 121.5165806 },
+    { "lat": 25.0777278, "lon": 121.5162767 },
+    { "lat": 25.0777858, "lon": 121.5158723 }
+  ],
+  "tags": {
+    "embankment": "right",
+    "highway": "motorway",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 1532900614,
+  "bounds": {
+    "minlat": 25.0773274,
+    "minlon": 121.5158618,
+    "maxlat": 25.0776337,
+    "maxlon": 121.5176691
+  },
+  "nodes": [
+    623657006,
+    623059798,
+    623059583
+  ],
+  "geometry": [
+    { "lat": 25.0776337, "lon": 121.5158618 },
+    { "lat": 25.0775367, "lon": 121.5165108 },
+    { "lat": 25.0773274, "lon": 121.5176691 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 1532900615,
+  "bounds": {
+    "minlat": 25.0779669,
+    "minlon": 121.5141900,
+    "maxlat": 25.0780421,
+    "maxlon": 121.5145941
+  },
+  "nodes": [
+    623657067,
+    13969631323
+  ],
+  "geometry": [
+    { "lat": 25.0779669, "lon": 121.5145941 },
+    { "lat": 25.0780421, "lon": 121.5141900 }
+  ],
+  "tags": {
+    "destination": "台北市區",
+    "highway": "motorway_link",
+    "junction:ref": "25B",
+    "layer": "1",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "25B Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1532900616,
+  "bounds": {
+    "minlat": 25.0779669,
+    "minlon": 121.5141877,
+    "maxlat": 25.0780012,
+    "maxlon": 121.5145941
+  },
+  "nodes": [
+    623657067,
+    13969631325
+  ],
+  "geometry": [
+    { "lat": 25.0779669, "lon": 121.5145941 },
+    { "lat": 25.0780012, "lon": 121.5141877 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 1532900617,
+  "bounds": {
+    "minlat": 25.0780497,
+    "minlon": 121.5118544,
+    "maxlat": 25.0781759,
+    "maxlon": 121.5136126
+  },
+  "nodes": [
+    13969631326,
+    648979281,
+    648979282,
+    13969631327
+  ],
+  "geometry": [
+    { "lat": 25.0780497, "lon": 121.5136126 },
+    { "lat": 25.0781275, "lon": 121.5126893 },
+    { "lat": 25.0781578, "lon": 121.5122734 },
+    { "lat": 25.0781759, "lon": 121.5118544 }
+  ],
+  "tags": {
+    "embankment": "right",
+    "highway": "motorway",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 1581997112,
+  "bounds": {
+    "minlat": 25.0704076,
+    "minlon": 121.5333150,
+    "maxlat": 25.0711431,
+    "maxlon": 121.5333424
+  },
+  "nodes": [
+    14396011754,
+    4412999192,
+    622639272
+  ],
+  "geometry": [
+    { "lat": 25.0711431, "lon": 121.5333401 },
+    { "lat": 25.0705603, "lon": 121.5333424 },
+    { "lat": 25.0704076, "lon": 121.5333150 }
+  ],
+  "tags": {
+    "highway": "motorway_link",
+    "lanes": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1581997113,
+  "bounds": {
+    "minlat": 25.0729939,
+    "minlon": 121.5301597,
+    "maxlat": 25.0732627,
+    "maxlon": 121.5309560
+  },
+  "nodes": [
+    622639276,
+    622639510,
+    9814977905,
+    14396011768
+  ],
+  "geometry": [
+    { "lat": 25.0732627, "lon": 121.5301597 },
+    { "lat": 25.0732124, "lon": 121.5303780 },
+    { "lat": 25.0730429, "lon": 121.5308140 },
+    { "lat": 25.0729939, "lon": 121.5309560 }
+  ],
+  "tags": {
+    "highway": "motorway",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+  }
+},
+{
+  "type": "way",
+  "id": 1581997114,
+  "bounds": {
+    "minlat": 25.0711431,
+    "minlon": 121.5309560,
+    "maxlat": 25.0729939,
+    "maxlon": 121.5333401
+  },
+  "nodes": [
+    14396011768,
+    14396011767,
+    14396011766,
+    14396011765,
+    14396011764,
+    14396011763,
+    14396011762,
+    14396011761,
+    14396011760,
+    14396011759,
+    14396011758,
+    14396011757,
+    14396011755,
+    14396011756,
+    14396011753,
+    14396011754
+  ],
+  "geometry": [
+    { "lat": 25.0729939, "lon": 121.5309560 },
+    { "lat": 25.0727914, "lon": 121.5313330 },
+    { "lat": 25.0724428, "lon": 121.5322611 },
+    { "lat": 25.0722934, "lon": 121.5326446 },
+    { "lat": 25.0722327, "lon": 121.5327720 },
+    { "lat": 25.0721865, "lon": 121.5328579 },
+    { "lat": 25.0721112, "lon": 121.5329678 },
+    { "lat": 25.0720116, "lon": 121.5330778 },
+    { "lat": 25.0719022, "lon": 121.5331610 },
+    { "lat": 25.0717808, "lon": 121.5332240 },
+    { "lat": 25.0716872, "lon": 121.5332575 },
+    { "lat": 25.0716095, "lon": 121.5332776 },
+    { "lat": 25.0715257, "lon": 121.5332924 },
+    { "lat": 25.0714321, "lon": 121.5333045 },
+    { "lat": 25.0712791, "lon": 121.5333138 },
+    { "lat": 25.0711431, "lon": 121.5333401 }
+  ],
+  "tags": {
+    "highway": "motorway_link"
+  }
+}
+
+  ]
+}

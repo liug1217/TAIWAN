@@ -1,0 +1,3944 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49074696,
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5319148,
+      25.0723471
+     ],
+     [
+      121.5320349,
+      25.0722512
+     ],
+     [
+      121.5321891,
+      25.0721432
+     ],
+     [
+      121.5323896,
+      25.0719697
+     ],
+     [
+      121.5324703,
+      25.0718895
+     ],
+     [
+      121.5325445,
+      25.0718164
+     ],
+     [
+      121.5326232,
+      25.0717133
+     ],
+     [
+      121.5326634,
+      25.0716617
+     ],
+     [
+      121.5327021,
+      25.0716076
+     ],
+     [
+      121.5327734,
+      25.0715062
+     ],
+     [
+      121.5328369,
+      25.0714085
+     ],
+     [
+      121.5329115,
+      25.0712797
+     ],
+     [
+      121.5329777,
+      25.0711537
+     ],
+     [
+      121.5330272,
+      25.0710383
+     ],
+     [
+      121.5330716,
+      25.0709247
+     ],
+     [
+      121.5330979,
+      25.070843
+     ],
+     [
+      121.5331252,
+      25.070751
+     ],
+     [
+      121.5331762,
+      25.0704886
+     ],
+     [
+      121.5331762,
+      25.0704036
+     ],
+     [
+      121.5331647,
+      25.0703127
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49074699,
+    "alt_name": "中山高汐止五股高架橋",
+    "alt_name:en": "Zhongshan Freeway Xhizhi-Wugu Elevated Road",
+    "alt_name:zh": "中山高汐止五股高架橋",
+    "bicycle": "no",
+    "bridge": "yes",
+    "foot": "no",
+    "hgv": "no",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "2",
+    "lit": "yes",
+    "maxspeed": "100",
+    "maxweight:goods": "5",
+    "name": "汐止五股高架道路",
+    "name:en": "Xizhi-Wugu Elevated Road",
+    "name:nan": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Hant": "汐止五股高架道路",
+    "name:nan-Latn-pehoeji": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Latn-tailo": "Si̍k-tsí Gōo-kóo Ko-kè Tō-lōo",
+    "name:zh": "汐止五股高架道路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "sidewalk": "no",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5375435,
+      25.0726488
+     ],
+     [
+      121.5383911,
+      25.0725734
+     ],
+     [
+      121.5392256,
+      25.0725199
+     ],
+     [
+      121.5439765,
+      25.0723242
+     ],
+     [
+      121.5442563,
+      25.0723186
+     ],
+     [
+      121.5445956,
+      25.0723119
+     ],
+     [
+      121.5455691,
+      25.0722926
+     ],
+     [
+      121.5461043,
+      25.0722819
+     ],
+     [
+      121.5466497,
+      25.0722711
+     ],
+     [
+      121.5484279,
+      25.0722358
+     ],
+     [
+      121.5498789,
+      25.0722297
+     ],
+     [
+      121.5509787,
+      25.0722552
+     ],
+     [
+      121.5527278,
+      25.0723126
+     ],
+     [
+      121.5536894,
+      25.0723271
+     ],
+     [
+      121.5546305,
+      25.0723195
+     ],
+     [
+      121.5565537,
+      25.072259
+     ],
+     [
+      121.5569251,
+      25.0722709
+     ],
+     [
+      121.5574351,
+      25.0722348
+     ],
+     [
+      121.5579863,
+      25.0721595
+     ],
+     [
+      121.5584634,
+      25.0720681
+     ],
+     [
+      121.5589679,
+      25.0719421
+     ],
+     [
+      121.5594615,
+      25.0717914
+     ],
+     [
+      121.5605397,
+      25.0714404
+     ],
+     [
+      121.5608656,
+      25.0713432
+     ],
+     [
+      121.5612076,
+      25.0712509
+     ],
+     [
+      121.5618044,
+      25.0711246
+     ],
+     [
+      121.5624307,
+      25.0710201
+     ],
+     [
+      121.5628773,
+      25.070974
+     ],
+     [
+      121.5635063,
+      25.0709302
+     ],
+     [
+      121.56404,
+      25.0709254
+     ],
+     [
+      121.5673467,
+      25.0709654
+     ],
+     [
+      121.5682023,
+      25.0709601
+     ],
+     [
+      121.5698854,
+      25.0708878
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49074700,
+    "alt_name": "中山高汐止五股高架橋",
+    "alt_name:en": "Zhongshan Freeway Xhizhi-Wugu Elevated Road",
+    "alt_name:zh": "中山高汐止五股高架橋",
+    "bridge": "yes",
+    "hgv": "no",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "汐止五股高架道路",
+    "name:en": "Xizhi-Wugu Elevated Road",
+    "name:nan": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Hant": "汐止五股高架道路",
+    "name:nan-Latn-pehoeji": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Latn-tailo": "Si̍k-tsí Gōo-kóo Ko-kè Tō-lōo",
+    "name:zh": "汐止五股高架道路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.537569,
+      25.0732707
+     ],
+     [
+      121.5367737,
+      25.0731772
+     ],
+     [
+      121.536259,
+      25.0731471
+     ],
+     [
+      121.535583,
+      25.0731544
+     ],
+     [
+      121.5350011,
+      25.0732042
+     ],
+     [
+      121.5343882,
+      25.0732966
+     ],
+     [
+      121.5336036,
+      25.0734411
+     ],
+     [
+      121.533043,
+      25.0735357
+     ],
+     [
+      121.5324275,
+      25.0736245
+     ],
+     [
+      121.5316041,
+      25.0737108
+     ],
+     [
+      121.5306625,
+      25.0737957
+     ],
+     [
+      121.5300443,
+      25.0738723
+     ],
+     [
+      121.5294865,
+      25.073978
+     ],
+     [
+      121.5288883,
+      25.0741419
+     ],
+     [
+      121.5282485,
+      25.0743631
+     ],
+     [
+      121.5273769,
+      25.0746886
+     ],
+     [
+      121.5260291,
+      25.0751854
+     ],
+     [
+      121.5249709,
+      25.0755741
+     ],
+     [
+      121.5241327,
+      25.0758923
+     ],
+     [
+      121.5230554,
+      25.0762673
+     ],
+     [
+      121.5223487,
+      25.0764933
+     ],
+     [
+      121.5215011,
+      25.0767532
+     ],
+     [
+      121.5203611,
+      25.0770728
+     ],
+     [
+      121.5197449,
+      25.0772312
+     ],
+     [
+      121.519114,
+      25.07738
+     ],
+     [
+      121.518033,
+      25.0776133
+     ],
+     [
+      121.5169389,
+      25.0778288
+     ],
+     [
+      121.516066,
+      25.0779751
+     ],
+     [
+      121.5153102,
+      25.0780883
+     ],
+     [
+      121.5145297,
+      25.0781831
+     ],
+     [
+      121.513481,
+      25.0782924
+     ],
+     [
+      121.5124939,
+      25.0783726
+     ],
+     [
+      121.5115042,
+      25.0784333
+     ],
+     [
+      121.510396,
+      25.0784735
+     ],
+     [
+      121.5095236,
+      25.0784523
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49074701,
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5330769,
+      25.0732655
+     ],
+     [
+      121.5329864,
+      25.0733946
+     ],
+     [
+      121.5328939,
+      25.0735148
+     ],
+     [
+      121.5326834,
+      25.0736679
+     ],
+     [
+      121.5325023,
+      25.0737809
+     ],
+     [
+      121.5323816,
+      25.073855
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49074705,
+    "highway": "motorway_link",
+    "lanes": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5329616,
+      25.0732704
+     ],
+     [
+      121.5330709,
+      25.0731042
+     ],
+     [
+      121.5332023,
+      25.0728112
+     ],
+     [
+      121.5332928,
+      25.0724711
+     ],
+     [
+      121.533333,
+      25.072216
+     ],
+     [
+      121.5333371,
+      25.0719038
+     ],
+     [
+      121.5333401,
+      25.0711431
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49074706,
+    "destination:lanes": "建國北路|松江路",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5301597,
+      25.0732627
+     ],
+     [
+      121.5303245,
+      25.0731583
+     ],
+     [
+      121.5309587,
+      25.0728601
+     ],
+     [
+      121.5313217,
+      25.0726703
+     ],
+     [
+      121.5316474,
+      25.072498
+     ],
+     [
+      121.5319148,
+      25.0723471
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49074709,
+    "highway": "motorway_link",
+    "lanes": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5343724,
+      25.0732304
+     ],
+     [
+      121.5344093,
+      25.0731869
+     ],
+     [
+      121.5344289,
+      25.0731464
+     ],
+     [
+      121.5344308,
+      25.0731096
+     ],
+     [
+      121.534421,
+      25.0730773
+     ],
+     [
+      121.5343897,
+      25.0730393
+     ],
+     [
+      121.5343429,
+      25.0729839
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49074711,
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "40",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5335417,
+      25.0709445
+     ],
+     [
+      121.5335349,
+      25.0711119
+     ],
+     [
+      121.5335449,
+      25.0712203
+     ],
+     [
+      121.5335736,
+      25.0713352
+     ],
+     [
+      121.5336058,
+      25.0714131
+     ],
+     [
+      121.5336503,
+      25.0715215
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49074713,
+    "highway": "motorway_link",
+    "lanes": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5321577,
+      25.0738137
+     ],
+     [
+      121.5323173,
+      25.073759
+     ],
+     [
+      121.5324876,
+      25.0736789
+     ],
+     [
+      121.5327196,
+      25.0735501
+     ],
+     [
+      121.5328516,
+      25.0734162
+     ],
+     [
+      121.5329616,
+      25.0732704
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49074714,
+    "destination": "建國北路",
+    "destination:lang:en": "Jianguo North Road",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5324939,
+      25.0727431
+     ],
+     [
+      121.5322783,
+      25.0728115
+     ],
+     [
+      121.5319739,
+      25.0728942
+     ],
+     [
+      121.5317606,
+      25.072984
+     ],
+     [
+      121.5316065,
+      25.0730982
+     ],
+     [
+      121.5315099,
+      25.073233
+     ],
+     [
+      121.5314683,
+      25.0733606
+     ],
+     [
+      121.5314697,
+      25.073482
+     ],
+     [
+      121.531534,
+      25.0736351
+     ],
+     [
+      121.5316763,
+      25.0737748
+     ],
+     [
+      121.5318438,
+      25.0738259
+     ],
+     [
+      121.5319873,
+      25.0738392
+     ],
+     [
+      121.5321577,
+      25.0738137
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49074715,
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5679555,
+      25.0712036
+     ],
+     [
+      121.56701,
+      25.0711963
+     ],
+     [
+      121.5640438,
+      25.0711534
+     ],
+     [
+      121.5634362,
+      25.0711692
+     ],
+     [
+      121.5628317,
+      25.071212
+     ],
+     [
+      121.562196,
+      25.0712862
+     ],
+     [
+      121.5615737,
+      25.071404
+     ],
+     [
+      121.5609555,
+      25.0715582
+     ],
+     [
+      121.5603413,
+      25.0717465
+     ],
+     [
+      121.5586126,
+      25.072366
+     ],
+     [
+      121.5580289,
+      25.0725588
+     ],
+     [
+      121.5575782,
+      25.07269
+     ],
+     [
+      121.5570096,
+      25.0728309
+     ],
+     [
+      121.5564678,
+      25.0729329
+     ],
+     [
+      121.5558522,
+      25.0730156
+     ],
+     [
+      121.5550811,
+      25.0730727
+     ],
+     [
+      121.5543274,
+      25.0730933
+     ],
+     [
+      121.5501928,
+      25.0731723
+     ],
+     [
+      121.5408225,
+      25.0733545
+     ],
+     [
+      121.5400339,
+      25.0733581
+     ],
+     [
+      121.5393071,
+      25.0733278
+     ],
+     [
+      121.5386539,
+      25.0732792
+     ],
+     [
+      121.5378372,
+      25.073182
+     ],
+     [
+      121.5368126,
+      25.0730484
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134091,
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5303406,
+      25.0733453
+     ],
+     [
+      121.5289004,
+      25.0738899
+     ],
+     [
+      121.5286707,
+      25.0740123
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134093,
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "圓山大橋",
+    "name:en": "Yuanshan Bridge",
+    "name:nan": "Înn-suann-tuā-kiô",
+    "name:zh": "圓山大橋",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5279383,
+      25.0742886
+     ],
+     [
+      121.5276892,
+      25.0743848
+     ],
+     [
+      121.5273564,
+      25.0745085
+     ],
+     [
+      121.5269236,
+      25.074673
+     ],
+     [
+      121.5262204,
+      25.0749349
+     ],
+     [
+      121.5251462,
+      25.0753576
+     ],
+     [
+      121.5243133,
+      25.0756759
+     ],
+     [
+      121.523439,
+      25.075982
+     ],
+     [
+      121.5226732,
+      25.076231
+     ],
+     [
+      121.5217486,
+      25.0765078
+     ],
+     [
+      121.5200876,
+      25.0769537
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134094,
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.527861,
+      25.0741497
+     ],
+     [
+      121.5288476,
+      25.0737719
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134095,
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5200876,
+      25.0769537
+     ],
+     [
+      121.519202,
+      25.0771628
+     ],
+     [
+      121.5189302,
+      25.077227
+     ],
+     [
+      121.5177286,
+      25.0774772
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134103,
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5288476,
+      25.0737719
+     ],
+     [
+      121.5301597,
+      25.0732627
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134106,
+    "foot": "no",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5334011,
+      25.0701962
+     ],
+     [
+      121.5334258,
+      25.0709134
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134108,
+    "destination": "桃園",
+    "destination:lang:en": "Taoyuan",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5333775,
+      25.0676535
+     ],
+     [
+      121.533338,
+      25.0677961
+     ],
+     [
+      121.5333383,
+      25.0681341
+     ],
+     [
+      121.5333384,
+      25.068194
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134109,
+    "bridge": "yes",
+    "destination": "基隆;濱江街",
+    "destination:lang:en": "Keelung;Binjiang Street",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "layer": "1",
+    "maxspeed": "40",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5338303,
+      25.0676518
+     ],
+     [
+      121.5335965,
+      25.0679974
+     ],
+     [
+      121.5334678,
+      25.0683181
+     ],
+     [
+      121.5334356,
+      25.0686486
+     ],
+     [
+      121.533457,
+      25.0690081
+     ],
+     [
+      121.5335321,
+      25.0696398
+     ],
+     [
+      121.5335374,
+      25.0702739
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134110,
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "40",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5335374,
+      25.0702739
+     ],
+     [
+      121.5335417,
+      25.0709445
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134111,
+    "highway": "motorway",
+    "lanes": "2",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.534176,
+      25.0726183
+     ],
+     [
+      121.534982,
+      25.0727107
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134112,
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5340888,
+      25.0727106
+     ],
+     [
+      121.5335067,
+      25.0726803
+     ],
+     [
+      121.5332213,
+      25.0726906
+     ],
+     [
+      121.5328067,
+      25.0727119
+     ],
+     [
+      121.5324939,
+      25.0727431
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134114,
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5368126,
+      25.0730484
+     ],
+     [
+      121.5354232,
+      25.0728698
+     ],
+     [
+      121.5350783,
+      25.0728287
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134115,
+    "highway": "motorway",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5350783,
+      25.0728287
+     ],
+     [
+      121.5347419,
+      25.0727835
+     ],
+     [
+      121.5344147,
+      25.0727441
+     ],
+     [
+      121.5340888,
+      25.0727106
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134120,
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5327582,
+      25.0725926
+     ],
+     [
+      121.5332211,
+      25.0725716
+     ],
+     [
+      121.5337308,
+      25.072579
+     ],
+     [
+      121.534176,
+      25.0726183
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134121,
+    "highway": "motorway",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5324939,
+      25.0727431
+     ],
+     [
+      121.5322649,
+      25.0727605
+     ],
+     [
+      121.5319135,
+      25.0728273
+     ],
+     [
+      121.531428,
+      25.0729548
+     ],
+     [
+      121.5309546,
+      25.0731104
+     ],
+     [
+      121.5303406,
+      25.0733453
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134122,
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.534982,
+      25.0727107
+     ],
+     [
+      121.5357236,
+      25.0728018
+     ],
+     [
+      121.5364854,
+      25.0728658
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134123,
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "layer": "1",
+    "maxspeed": "40",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5351743,
+      25.0726022
+     ],
+     [
+      121.5353159,
+      25.0726463
+     ],
+     [
+      121.5364854,
+      25.0728658
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49134131,
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.537632,
+      25.0730241
+     ],
+     [
+      121.5379754,
+      25.0730751
+     ],
+     [
+      121.5387357,
+      25.0731674
+     ],
+     [
+      121.5394573,
+      25.0732306
+     ],
+     [
+      121.5401506,
+      25.0732488
+     ],
+     [
+      121.5411631,
+      25.0732379
+     ],
+     [
+      121.5501968,
+      25.0730581
+     ],
+     [
+      121.5547123,
+      25.0729712
+     ],
+     [
+      121.5553594,
+      25.072944
+     ],
+     [
+      121.5560058,
+      25.072885
+     ],
+     [
+      121.556677,
+      25.0727824
+     ],
+     [
+      121.55731,
+      25.0726463
+     ],
+     [
+      121.5578679,
+      25.0724908
+     ],
+     [
+      121.5584892,
+      25.0722883
+     ],
+     [
+      121.5603775,
+      25.0716214
+     ],
+     [
+      121.560973,
+      25.071438
+     ],
+     [
+      121.5616167,
+      25.0712861
+     ],
+     [
+      121.5621866,
+      25.0711792
+     ],
+     [
+      121.5628998,
+      25.0710914
+     ],
+     [
+      121.5634791,
+      25.0710526
+     ],
+     [
+      121.5639941,
+      25.0710428
+     ],
+     [
+      121.5653068,
+      25.0710602
+     ],
+     [
+      121.5674606,
+      25.0710907
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49164245,
+    "alt_name": "中山高汐止五股高架橋",
+    "alt_name:en": "Zhongshan Freeway Xhizhi-Wugu Elevated Road",
+    "alt_name:zh": "中山高汐止五股高架橋",
+    "bridge": "yes",
+    "hgv": "no",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "汐止五股高架道路",
+    "name:en": "Xizhi-Wugu Elevated Road",
+    "name:nan": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Hant": "汐止五股高架道路",
+    "name:nan-Latn-pehoeji": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Latn-tailo": "Si̍k-tsí Gōo-kóo Ko-kè Tō-lōo",
+    "name:zh": "汐止五股高架道路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.509639,
+      25.0779291
+     ],
+     [
+      121.5109694,
+      25.0778513
+     ],
+     [
+      121.5117486,
+      25.0778088
+     ],
+     [
+      121.5128872,
+      25.0777384
+     ],
+     [
+      121.5141049,
+      25.0776339
+     ],
+     [
+      121.5152757,
+      25.0775052
+     ],
+     [
+      121.5164411,
+      25.0773546
+     ],
+     [
+      121.5178292,
+      25.0771335
+     ],
+     [
+      121.519063,
+      25.0769136
+     ],
+     [
+      121.5202324,
+      25.0766537
+     ],
+     [
+      121.5210143,
+      25.0764496
+     ],
+     [
+      121.5218016,
+      25.0762213
+     ],
+     [
+      121.5226813,
+      25.0759419
+     ],
+     [
+      121.5232533,
+      25.0757347
+     ],
+     [
+      121.52376,
+      25.0755255
+     ],
+     [
+      121.5243782,
+      25.0752716
+     ],
+     [
+      121.5250232,
+      25.0749753
+     ],
+     [
+      121.525783,
+      25.0746163
+     ],
+     [
+      121.5264126,
+      25.074329
+     ],
+     [
+      121.526888,
+      25.0741359
+     ],
+     [
+      121.5272616,
+      25.0740058
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49164254,
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "lanes": "4",
+    "layer": "1",
+    "maxspeed": "100",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5153384,
+      25.0775915
+     ],
+     [
+      121.515845,
+      25.0775229
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49164255,
+    "embankment": "right",
+    "highway": "motorway_link",
+    "lanes": "4",
+    "maxspeed": "100",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.515845,
+      25.0775229
+     ],
+     [
+      121.5164636,
+      25.0774263
+     ],
+     [
+      121.5173956,
+      25.0772599
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49164260,
+    "highway": "motorway",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5153792,
+      25.0778545
+     ],
+     [
+      121.514934,
+      25.0779141
+     ],
+     [
+      121.5147133,
+      25.0779495
+     ],
+     [
+      121.5145941,
+      25.0779669
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49164261,
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5158723,
+      25.0777858
+     ],
+     [
+      121.5153792,
+      25.0778545
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49164262,
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5176691,
+      25.0773274
+     ],
+     [
+      121.519011,
+      25.0770539
+     ],
+     [
+      121.5194183,
+      25.076944
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49164263,
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5153535,
+      25.0777044
+     ],
+     [
+      121.5158618,
+      25.0776337
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49164273,
+    "highway": "motorway",
+    "lanes": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5142588,
+      25.0778381
+     ],
+     [
+      121.5153535,
+      25.0777044
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49164274,
+    "highway": "motorway_link",
+    "lanes": "4",
+    "maxspeed": "100",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5142428,
+      25.0777093
+     ],
+     [
+      121.5144324,
+      25.0777025
+     ],
+     [
+      121.5153384,
+      25.0775915
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49164279,
+    "bicycle": "no",
+    "destination": "桃園",
+    "destination:ref": "1",
+    "foot": "no",
+    "highway": "motorway_link",
+    "junction:ref": "25",
+    "maxspeed": "50",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5143771,
+      25.0764942
+     ],
+     [
+      121.514507,
+      25.0765981
+     ],
+     [
+      121.5146789,
+      25.0766867
+     ],
+     [
+      121.5149797,
+      25.0768449
+     ],
+     [
+      121.5152452,
+      25.0770376
+     ],
+     [
+      121.5154132,
+      25.077244
+     ],
+     [
+      121.5155003,
+      25.0774236
+     ],
+     [
+      121.515542,
+      25.0776436
+     ],
+     [
+      121.5155668,
+      25.0777862
+     ],
+     [
+      121.5155784,
+      25.0780164
+     ],
+     [
+      121.5155462,
+      25.0781915
+     ],
+     [
+      121.5154657,
+      25.0784115
+     ],
+     [
+      121.5153888,
+      25.0785444
+     ],
+     [
+      121.5153034,
+      25.0786724
+     ],
+     [
+      121.5151942,
+      25.0788019
+     ],
+     [
+      121.5150804,
+      25.0789097
+     ],
+     [
+      121.5148891,
+      25.0790589
+     ],
+     [
+      121.5146268,
+      25.0792075
+     ],
+     [
+      121.5143192,
+      25.0793338
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 49164288,
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "圓山大橋",
+    "name:en": "Yuanshan Bridge",
+    "name:nan": "Înn-suann-tuā-kiô",
+    "name:zh": "圓山大橋",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.520074,
+      25.0768039
+     ],
+     [
+      121.521722,
+      25.076356
+     ],
+     [
+      121.5226222,
+      25.0760832
+     ],
+     [
+      121.5233616,
+      25.0758423
+     ],
+     [
+      121.524518,
+      25.0754383
+     ],
+     [
+      121.5260448,
+      25.0748437
+     ],
+     [
+      121.5272317,
+      25.074393
+     ],
+     [
+      121.527861,
+      25.0741497
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 98716307,
+    "bridge": "viaduct",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "layer": "1",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5315072,
+      25.073951
+     ],
+     [
+      121.5311142,
+      25.0739024
+     ],
+     [
+      121.5302103,
+      25.0737845
+     ],
+     [
+      121.5297745,
+      25.0737858
+     ],
+     [
+      121.5293654,
+      25.0738465
+     ],
+     [
+      121.5289926,
+      25.07394
+     ],
+     [
+      121.5286707,
+      25.0740123
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 98717318,
+    "highway": "motorway_link",
+    "lanes": "3",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5323816,
+      25.073855
+     ],
+     [
+      121.5322354,
+      25.0739194
+     ],
+     [
+      121.5320517,
+      25.0739558
+     ],
+     [
+      121.5317781,
+      25.0739691
+     ],
+     [
+      121.5315072,
+      25.073951
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 98717319,
+    "bridge": "viaduct",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "layer": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5339613,
+      25.0729682
+     ],
+     [
+      121.5338166,
+      25.0729884
+     ],
+     [
+      121.5337004,
+      25.0730195
+     ],
+     [
+      121.5336085,
+      25.0730526
+     ],
+     [
+      121.533534,
+      25.0730857
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 137317900,
+    "bridge": "yes",
+    "destination": "濱江街",
+    "destination:lang:en": "Binjiang Street",
+    "highway": "motorway_link",
+    "layer": "3",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "name:en": "Yuanshan Interchange",
+    "name:nan": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Hant": "圓山仔交流道",
+    "name:nan-Latn-pehoeji": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Latn-tailo": "Înn-suann-á Kau-liû-tō",
+    "name:zh": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.537632,
+      25.0730241
+     ],
+     [
+      121.5379453,
+      25.0729751
+     ],
+     [
+      121.5385253,
+      25.0730301
+     ],
+     [
+      121.5391472,
+      25.0730731
+     ],
+     [
+      121.5397987,
+      25.0730993
+     ],
+     [
+      121.5404208,
+      25.0731071
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 137317901,
+    "destination": "濱江街",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "name:en": "Yuanshan Interchange",
+    "name:nan": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Hant": "圓山仔交流道",
+    "name:nan-Latn-pehoeji": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Latn-tailo": "Înn-suann-á Kau-liû-tō",
+    "name:zh": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5404208,
+      25.0731071
+     ],
+     [
+      121.5411597,
+      25.0730971
+     ],
+     [
+      121.5416254,
+      25.0730608
+     ],
+     [
+      121.5417576,
+      25.0730311
+     ],
+     [
+      121.5419118,
+      25.0729606
+     ],
+     [
+      121.5420564,
+      25.0728331
+     ],
+     [
+      121.5421774,
+      25.0726742
+     ],
+     [
+      121.5422027,
+      25.0726385
+     ],
+     [
+      121.5422302,
+      25.0725998
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 199239739,
+    "bicycle": "no",
+    "foot": "no",
+    "highway": "motorway_link",
+    "maxspeed": "40",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.515785,
+      25.0770583
+     ],
+     [
+      121.5161511,
+      25.0771688
+     ],
+     [
+      121.5165427,
+      25.0772405
+     ],
+     [
+      121.5170336,
+      25.077266
+     ],
+     [
+      121.5173956,
+      25.0772599
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 291325256,
+    "bridge": "viaduct",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5286707,
+      25.0740123
+     ],
+     [
+      121.5279383,
+      25.0742886
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 291325258,
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5334258,
+      25.0709134
+     ],
+     [
+      121.533419,
+      25.0722302
+     ],
+     [
+      121.5333767,
+      25.0724944
+     ],
+     [
+      121.5332962,
+      25.0728042
+     ],
+     [
+      121.5332499,
+      25.0729218
+     ],
+     [
+      121.5331721,
+      25.0730906
+     ],
+     [
+      121.5330769,
+      25.0732655
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 302246988,
+    "highway": "motorway",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.530956,
+      25.0729939
+     ],
+     [
+      121.5312524,
+      25.0728917
+     ],
+     [
+      121.5318492,
+      25.0727253
+     ],
+     [
+      121.5323334,
+      25.0726402
+     ],
+     [
+      121.5327582,
+      25.0725926
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 302246989,
+    "access": "no",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5319148,
+      25.0723471
+     ],
+     [
+      121.5320087,
+      25.0723378
+     ],
+     [
+      121.5323454,
+      25.0721167
+     ],
+     [
+      121.5326176,
+      25.0718917
+     ],
+     [
+      121.5328778,
+      25.0716317
+     ],
+     [
+      121.5330548,
+      25.0713669
+     ],
+     [
+      121.5331581,
+      25.071141
+     ],
+     [
+      121.5332495,
+      25.0708503
+     ],
+     [
+      121.5332855,
+      25.0705676
+     ],
+     [
+      121.533315,
+      25.0704076
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 324318755,
+    "alt_name": "中山高汐止五股高架橋",
+    "alt_name:en": "Zhongshan Freeway Xhizhi-Wugu Elevated Road",
+    "alt_name:zh": "中山高汐止五股高架橋",
+    "bridge": "yes",
+    "hgv": "no",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "汐止五股高架道路",
+    "name:en": "Xizhi-Wugu Elevated Road",
+    "name:nan": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Hant": "汐止五股高架道路",
+    "name:nan-Latn-pehoeji": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Latn-tailo": "Si̍k-tsí Gōo-kóo Ko-kè Tō-lōo",
+    "name:zh": "汐止五股高架道路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5683629,
+      25.0713018
+     ],
+     [
+      121.5675183,
+      25.0713117
+     ],
+     [
+      121.5638426,
+      25.0712906
+     ],
+     [
+      121.5631814,
+      25.0713174
+     ],
+     [
+      121.5625085,
+      25.0713797
+     ],
+     [
+      121.5618768,
+      25.0714768
+     ],
+     [
+      121.5612036,
+      25.0716274
+     ],
+     [
+      121.5605089,
+      25.0718291
+     ],
+     [
+      121.558685,
+      25.0724704
+     ],
+     [
+      121.5580788,
+      25.0726721
+     ],
+     [
+      121.5574428,
+      25.0728552
+     ],
+     [
+      121.5568474,
+      25.0729913
+     ],
+     [
+      121.5561852,
+      25.0730997
+     ],
+     [
+      121.5554609,
+      25.0731774
+     ],
+     [
+      121.5545151,
+      25.073216
+     ],
+     [
+      121.5527158,
+      25.0732491
+     ],
+     [
+      121.5509854,
+      25.0732828
+     ],
+     [
+      121.5449058,
+      25.0733999
+     ],
+     [
+      121.5425351,
+      25.073448
+     ],
+     [
+      121.5400205,
+      25.073487
+     ],
+     [
+      121.5393392,
+      25.0734626
+     ],
+     [
+      121.5386459,
+      25.0734068
+     ],
+     [
+      121.537569,
+      25.0732707
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 339483436,
+    "alt_name": "中山高汐止五股高架橋",
+    "alt_name:en": "Zhongshan Freeway Xhizhi-Wugu Elevated Road",
+    "alt_name:zh": "中山高汐止五股高架橋",
+    "bridge": "yes",
+    "hgv": "no",
+    "highway": "motorway",
+    "lanes": "2",
+    "layer": "3",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "汐止五股高架道路",
+    "name:en": "Xizhi-Wugu Elevated Road",
+    "name:nan": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Hant": "汐止五股高架道路",
+    "name:nan-Latn-pehoeji": "Se̍k-chí Gō͘-kó͘ Ko-kè Tō-lō͘",
+    "name:nan-Latn-tailo": "Si̍k-tsí Gōo-kóo Ko-kè Tō-lōo",
+    "name:zh": "汐止五股高架道路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5272616,
+      25.0740058
+     ],
+     [
+      121.5275217,
+      25.073933
+     ],
+     [
+      121.5278215,
+      25.0738577
+     ],
+     [
+      121.5281929,
+      25.0737824
+     ],
+     [
+      121.5286054,
+      25.0737193
+     ],
+     [
+      121.5291424,
+      25.0736713
+     ],
+     [
+      121.5298147,
+      25.0736448
+     ],
+     [
+      121.5310548,
+      25.073602
+     ],
+     [
+      121.5320359,
+      25.0735286
+     ],
+     [
+      121.5328533,
+      25.0734393
+     ],
+     [
+      121.5336666,
+      25.0733221
+     ],
+     [
+      121.5342313,
+      25.0732206
+     ],
+     [
+      121.5354249,
+      25.0729819
+     ],
+     [
+      121.5365151,
+      25.0727851
+     ],
+     [
+      121.5375435,
+      25.0726488
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 425635504,
+    "bridge": "viaduct",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "layer": "1",
+    "maxspeed": "40",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5336503,
+      25.0715215
+     ],
+     [
+      121.5337399,
+      25.0716609
+     ],
+     [
+      121.5338246,
+      25.0717823
+     ],
+     [
+      121.5339196,
+      25.0718935
+     ],
+     [
+      121.5340258,
+      25.071988
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 425635505,
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "40",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5340258,
+      25.071988
+     ],
+     [
+      121.5342216,
+      25.0721313
+     ],
+     [
+      121.5344469,
+      25.0722867
+     ],
+     [
+      121.5347151,
+      25.0724325
+     ],
+     [
+      121.5349726,
+      25.0725394
+     ],
+     [
+      121.5351743,
+      25.0726022
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 454315057,
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Hant": "中山高速公路",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5364854,
+      25.0728658
+     ],
+     [
+      121.537632,
+      25.0730241
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 668037875,
+    "foot": "no",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "sidewalk": "no",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.533315,
+      25.0704076
+     ],
+     [
+      121.5332937,
+      25.0701998
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 779271026,
+    "destination": "濱江街",
+    "highway": "motorway_link",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "name:en": "Yuanshan Interchange",
+    "name:nan": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Hant": "圓山仔交流道",
+    "name:nan-Latn-pehoeji": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Latn-tailo": "Înn-suann-á Kau-liû-tō",
+    "name:zh": "圓山交流道",
+    "oneway": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5422302,
+      25.0725998
+     ],
+     [
+      121.5422505,
+      25.0725706
+     ],
+     [
+      121.5423015,
+      25.0724975
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 846770305,
+    "highway": "motorway_link",
+    "lanes": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.533534,
+      25.0730857
+     ],
+     [
+      121.5333859,
+      25.0731785
+     ],
+     [
+      121.5332826,
+      25.0732591
+     ],
+     [
+      121.5332033,
+      25.0733215
+     ],
+     [
+      121.5331382,
+      25.0733888
+     ],
+     [
+      121.5329149,
+      25.0736031
+     ],
+     [
+      121.5328455,
+      25.073663
+     ],
+     [
+      121.5325987,
+      25.0738015
+     ],
+     [
+      121.5323816,
+      25.073855
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 846770306,
+    "highway": "motorway_link",
+    "lanes": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5349082,
+      25.0731218
+     ],
+     [
+      121.5347278,
+      25.0730705
+     ],
+     [
+      121.5343429,
+      25.0729839
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 857513613,
+    "bridge": "yes",
+    "highway": "motorway",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5194183,
+      25.076944
+     ],
+     [
+      121.5196241,
+      25.0769048
+     ],
+     [
+      121.520074,
+      25.0768039
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 857513614,
+    "bridge": "yes",
+    "highway": "motorway_link",
+    "lanes": "4",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5173956,
+      25.0772599
+     ],
+     [
+      121.519023,
+      25.0769713
+     ],
+     [
+      121.5194183,
+      25.076944
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 1069281615,
+    "destination": "濱江街",
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "name:en": "Yuanshan Interchange",
+    "name:nan": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Hant": "圓山仔交流道",
+    "name:nan-Latn-pehoeji": "Îⁿ-soaⁿ-á Kau-liû-tō",
+    "name:nan-Latn-tailo": "Înn-suann-á Kau-liû-tō",
+    "name:zh": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5420564,
+      25.0728331
+     ],
+     [
+      121.5420642,
+      25.0727105
+     ],
+     [
+      121.5420513,
+      25.0726462
+     ],
+     [
+      121.5420313,
+      25.0726184
+     ],
+     [
+      121.5420058,
+      25.0725827
+     ],
+     [
+      121.5419993,
+      25.0725737
+     ],
+     [
+      121.5419055,
+      25.0725367
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 1280909687,
+    "destination": "桃園",
+    "destination:lang:en": "Taoyuan",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5333384,
+      25.068194
+     ],
+     [
+      121.5333519,
+      25.0683065
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 1330349850,
+    "highway": "motorway_link",
+    "lanes": "1",
+    "maxspeed": "40",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5335913,
+      25.0699763
+     ],
+     [
+      121.533579,
+      25.0705482
+     ],
+     [
+      121.5335417,
+      25.0709445
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 1458653559,
+    "destination": "桃園",
+    "destination:lang:en": "Taoyuan",
+    "emergency": "yes",
+    "highway": "motorway_link",
+    "lanes": "2",
+    "maxspeed": "50",
+    "motor_vehicle": "no",
+    "motor_vehicle:conditional": "yes @ (Mo-Fr 19:00-17:00)",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "psv": "yes",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5333519,
+      25.0683065
+     ],
+     [
+      121.5333543,
+      25.068381
+     ],
+     [
+      121.5333605,
+      25.0685028
+     ],
+     [
+      121.5333545,
+      25.0687321
+     ],
+     [
+      121.5333712,
+      25.0689595
+     ],
+     [
+      121.5334155,
+      25.0693859
+     ],
+     [
+      121.5334597,
+      25.0697758
+     ],
+     [
+      121.5334771,
+      25.0702181
+     ],
+     [
+      121.5334258,
+      25.0709134
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 1465081240,
+    "bicycle": "no",
+    "bridge": "yes",
+    "foot": "no",
+    "highway": "motorway_link",
+    "layer": "1",
+    "maxspeed": "40",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5156965,
+      25.0770256
+     ],
+     [
+      121.515785,
+      25.0770583
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 1465081241,
+    "bicycle": "no",
+    "foot": "no",
+    "highway": "motorway_link",
+    "maxspeed": "40",
+    "name": "台北交流道",
+    "name:en": "Taipei Interchange",
+    "name:nan": "Tâi-pak Kau-liû-tō",
+    "name:nan-Hant": "台北交流道",
+    "name:nan-Latn-pehoeji": "Tâi-pak Kau-liû-tō",
+    "name:nan-Latn-tailo": "Tâi-pak Kau-liû-tō",
+    "name:zh": "台北交流道",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5143771,
+      25.0764942
+     ],
+     [
+      121.5145729,
+      25.0765687
+     ],
+     [
+      121.5156965,
+      25.0770256
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 1532900613,
+    "embankment": "right",
+    "highway": "motorway",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5177286,
+      25.0774772
+     ],
+     [
+      121.5165806,
+      25.0776861
+     ],
+     [
+      121.5162767,
+      25.0777278
+     ],
+     [
+      121.5158723,
+      25.0777858
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 1532900614,
+    "highway": "motorway",
+    "lanes": "3",
+    "layer": "1",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5158618,
+      25.0776337
+     ],
+     [
+      121.5165108,
+      25.0775367
+     ],
+     [
+      121.5176691,
+      25.0773274
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 1581997112,
+    "highway": "motorway_link",
+    "lanes": "1",
+    "name": "圓山交流道",
+    "oneway": "yes",
+    "toll": "yes"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5333401,
+      25.0711431
+     ],
+     [
+      121.5333424,
+      25.0705603
+     ],
+     [
+      121.533315,
+      25.0704076
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "osm_id": 1581997113,
+    "highway": "motorway",
+    "lanes": "4",
+    "lit": "yes",
+    "maxspeed": "100",
+    "name": "中山高速公路",
+    "name:en": "Sun Yat-sen Freeway",
+    "name:nan": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-pehoeji": "Tiong-san-ko-sok-kong-lō͘",
+    "name:nan-Latn-tailo": "Tiong-san-ko-sok-kong-lōo",
+    "name:zh": "中山高速公路",
+    "oneway": "yes",
+    "ref": "1",
+    "ref:en": "Freeway 1",
+    "ref:nan": "1",
+    "ref:nan-Hant": "1",
+    "ref:nan-Latn-pehoeji": "1",
+    "ref:nan-Latn-tailo": "1",
+    "ref:zh": "國道1號",
+    "surface": "asphalt",
+    "toll": "yes",
+    "toll:method": "etag計程收費",
+    "wikidata": "Q572051",
+    "wikipedia": "zh:中山高速公路"
+   },
+   "geometry": {
+    "type": "LineString",
+    "coordinates": [
+     [
+      121.5301597,
+      25.0732627
+     ],
+     [
+      121.530378,
+      25.0732124
+     ],
+     [
+      121.530814,
+      25.0730429
+     ],
+     [
+      121.530956,
+      25.0729939
+     ]
+    ]
+   }
+  }
+ ]
+}

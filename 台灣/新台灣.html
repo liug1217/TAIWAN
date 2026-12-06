@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>新台灣</title>
+<!--
+  新台灣：把 Blender 做好的模型放到網頁上，看起來要跟 Blender 算圖一樣。
+
+  穩定做法（不依賴網路、不依賴實驗功能）：
+  1. Blender：tools/export_web.py 把程式材質烘成貼圖（底色、粗糙度、法線、遮蔽），
+     用 Blender 內建的 glTF 2.0 匯出成 .glb（glTF 是業界標準格式）。
+  2. 天空：同一個 Blender 世界算成全景 sky.hdr，網頁用它打光 → 光線方向、強弱一樣。
+  3. 色調：Blender 用 AgX + 曝光 1.5 檔；網頁也用 three.js 的 AgX，曝光 2^1.5。
+  4. three.js 固定版本、放在本機 web/vendor/（不從網路 CDN 抓，版本不會自己變）。
+  5. 每台 Blender 算圖相機都匯出成 cameras.json，可以切到同一個角度，用滑桿跟 Blender 算圖疊在一起比。
+
+  要用本機伺服器開（瀏覽器不允許 file:// 讀模組和模型）：見 web/README.md
+-->
+<script type="importmap">
+{
+  "imports": {
+    "three": "./web/vendor/three/build/three.module.js",
+    "three/addons/": "./web/vendor/three/examples/jsm/"
+  }
+}
+</script>
+<style>
+  :root { --bg:#1d1f22; --panel:#26292d; --line:#3a3e44; --text:#e8e6e1; --dim:#9a9890; --accent:#7fb3a3; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; background:var(--bg); color:var(--text);
+    font-family: "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif; }
+  body { display:grid; grid-template-columns: 260px 1fr; }
+  aside { background:var(--panel); border-right:1px solid var(--line); padding:16px; overflow:auto; }
+  h1 { font-size:20px; margin:0 0 4px; letter-spacing:.08em; }
+  .sub { color:var(--dim); font-size:12px; margin-bottom:16px; }
+  h2 { font-size:13px; color:var(--dim); font-weight:normal; margin:18px 0 8px; }
+  button.view { display:block; width:100%; text-align:left; background:none; color:var(--text);
+    border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin:4px 0; cursor:pointer; font:inherit; font-size:13px; }
+  button.view:hover { border-color:var(--accent); }
+  button.view.on { background:var(--accent); color:#11201b; border-color:var(--accent); }
+  label { font-size:13px; display:block; margin:10px 0 4px; }
+  input[type=range] { width:100%; }
+  .note { font-size:12px; color:var(--dim); line-height:1.6; }
+  main { position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; background:#111; }
+  #stage { position:relative; }
+  #stage canvas { display:block; }
+  #ref { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  #ref img { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; }
+  #wipe { position:absolute; top:0; bottom:0; width:2px; background:#fff8; pointer-events:none; }
+  .tag { position:absolute; top:8px; font-size:12px; background:#000a; padding:2px 8px; border-radius:4px; pointer-events:none; }
+  #status { position:absolute; left:12px; bottom:10px; font-size:12px; color:var(--dim); }
+</style>
+</head>
+<body>
+<aside>
+  <h1>新台灣</h1>
+  <div class="sub" id="sub">國道一號 圓山大橋</div>
+
+  <h2>場景</h2>
+  <div id="scenes"></div>
+
+  <h2>視角（跟 Blender 算圖同一台相機）</h2>
+  <div id="views"></div>
+  <button class="view" id="free">自由轉動</button>
+
+  <h2>跟 Blender 算圖比對</h2>
+  <label>滑桿：左 = Blender，右 = 網頁 <span id="wv"></span></label>
+  <input id="wipeR" type="range" min="0" max="100" value="50">
+  <label><input id="showRef" type="checkbox" checked> 疊上 Blender 算圖</label>
+
+  <h2>說明</h2>
+  <div class="note">
+    自由轉動：滑鼠拖曳轉向，W A S D 移動，Q E 上下，按住 Shift 加速<br>
+    模型：Blender → 烘貼圖 → glTF（.glb）<br>
+    打光：Blender 陰天天空 → sky.hdr<br>
+    色調：AgX，曝光跟 Blender 相同<br>
+    three.js 放在本機，版本固定
+  </div>
+</aside>
+<main>
+  <div id="stage">
+    <div id="ref"><img id="refImg" alt=""></div>
+    <div id="wipe"></div>
+    <div class="tag" id="tagL" style="left:8px">Blender</div>
+    <div class="tag" id="tagR" style="right:8px">網頁</div>
+  </div>
+  <div id="status">載入中…</div>
+</main>
+
+<script type="module">
+import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { HDRLoader } from "three/addons/loaders/HDRLoader.js";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const SCENES = [
+  { id: "yuanshan", name: "圓山大橋（整段場景）", sub: "國道一號 圓山大橋 · 建造區 w3 全部物件", first: "Cam_w_sv03_driver_east_h110" },
+  { id: "parapet", name: "橋外側護牆（精細模型）", sub: "國道一號 圓山大橋 · 橋外側護牆與鋼管欄杆", first: "Cam_sv_p1" },
+];
+const sceneId = new URLSearchParams(location.search).get("scene") || "yuanshan";
+const SCENE = SCENES.find(s => s.id === sceneId) || SCENES[0];
+const BASE = `./web/${SCENE.id}/`;
+document.getElementById("sub").textContent = SCENE.sub;
+for (const s of SCENES) {
+  const b = document.createElement("button");
+  b.className = "view" + (s === SCENE ? " on" : "");
+  b.textContent = s.name;
+  b.onclick = () => { location.search = "?scene=" + s.id; };
+  document.getElementById("scenes").appendChild(b);
+}
+const stage = document.getElementById("stage");
+const statusEl = document.getElementById("status");
+const refBox = document.getElementById("ref");
+const refImg = document.getElementById("refImg");
+const wipe = document.getElementById("wipe");
+const wipeR = document.getElementById("wipeR");
+const showRef = document.getElementById("showRef");
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true });   // 標線離路面只有 4 mm，遠處才不會閃
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.AgXToneMapping;          // 跟 Blender 的 AgX 一樣
+renderer.setPixelRatio(window.devicePixelRatio);
+stage.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40, 16 / 9, 0.02, 3000);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enabled = false;
+let current = null;     // 目前的 Blender 相機設定
+let aspect = 800 / 485;
+
+function layout() {
+  const main = stage.parentElement;
+  const W = main.clientWidth - 24, H = main.clientHeight - 24;
+  let w = W, h = W / aspect;
+  if (h > H) { h = H; w = H * aspect; }
+  w = Math.floor(w); h = Math.floor(h);
+  stage.style.width = w + "px"; stage.style.height = h + "px";
+  renderer.setSize(w, h);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  updateWipe();
+}
+
+function updateWipe() {
+  const p = wipeR.value / 100;
+  document.getElementById("wv").textContent = Math.round(p * 100) + "%";
+  const on = showRef.checked && current && !controls.enabled;
+  refBox.style.display = wipe.style.display = on ? "" : "none";
+  document.getElementById("tagL").style.display = document.getElementById("tagR").style.display = on ? "" : "none";
+  refBox.style.clipPath = `inset(0 ${100 - p * 100}% 0 0)`;
+  wipe.style.left = (p * 100) + "%";
+}
+wipeR.oninput = updateWipe;
+showRef.onchange = updateWipe;
+
+function useCam(c, btn) {
+  current = c;
+  controls.enabled = false;
+  aspect = c.res[0] / c.res[1];
+  camera.position.fromArray(c.pos);
+  camera.quaternion.fromArray(c.quat);
+  camera.fov = c.vfov;
+  refImg.src = BASE + c.ref;
+  document.querySelectorAll("button.view").forEach(b => b.classList.toggle("on", b === btn));
+  layout();
+}
+
+document.getElementById("free").onclick = (e) => {
+  controls.enabled = true;
+  const dir = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion);
+  controls.target.copy(camera.position).addScaledVector(dir, 4);
+  controls.update();
+  document.querySelectorAll("button.view").forEach(b => b.classList.toggle("on", b === e.target));
+  aspect = 16 / 9;
+  layout();
+};
+
+const NAMES = { Cam_front: "支架正面（你的照片角度）", Cam_oblique: "支架斜看（你的照片角度）",
+  Cam_sv_p0: "街景 p0 正面", Cam_sv_p1: "街景 p1 近看", Cam_sv_p2: "街景 p2 往前", Cam_sv_p3: "街景 p3 往後",
+  Cam_close: "近看護牆", Cam_bracket: "支架特寫", Cam_under: "橋下往上看",
+  Cam_w_sv03_driver_east_h110: "駕駛視角 往東（街景 sv03）", Cam_w_sv02_driver_west_h290: "駕駛視角 往西（街景 sv02）",
+  Cam_w_sv01_outer_edge_h200: "看橋外側（街景 sv01）", Cam_sv01_oblique_west_h320: "斜看往西", Cam_Aerial: "空拍" };
+
+// 自由模式：W A S D 前後左右、Q E 上下，Shift 加速（移動相機和轉動中心一起移）
+const keys = new Set();
+addEventListener("keydown", e => keys.add(e.key.toLowerCase()));
+addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
+const clock = new THREE.Clock();
+function fly() {
+  const dt = Math.min(clock.getDelta(), 0.1);
+  if (!controls.enabled || !keys.size) return;
+  const speed = (keys.has("shift") ? 60 : 12) * dt;
+  const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
+  fwd.y = 0; fwd.normalize();
+  const right = new THREE.Vector3().crossVectors(fwd, camera.up).normalize();
+  const mv = new THREE.Vector3();
+  if (keys.has("w")) mv.add(fwd);
+  if (keys.has("s")) mv.sub(fwd);
+  if (keys.has("d")) mv.add(right);
+  if (keys.has("a")) mv.sub(right);
+  if (keys.has("e")) mv.y += 1;
+  if (keys.has("q")) mv.y -= 1;
+  mv.multiplyScalar(speed);
+  camera.position.add(mv); controls.target.add(mv);
+}
+
+async function main() {
+  const meta = await (await fetch(BASE + "cameras.json")).json();
+  renderer.toneMappingExposure = Math.pow(2, meta.exposure_stops);   // Blender 曝光（檔）→ 倍數
+
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const hdr = await new HDRLoader().loadAsync(BASE + "sky.hdr");
+  hdr.mapping = THREE.EquirectangularReflectionMapping;
+  scene.environment = pmrem.fromEquirectangular(hdr).texture;
+  scene.background = hdr;
+
+  statusEl.textContent = "載入模型…";
+  const gltf = await new GLTFLoader().loadAsync(BASE + "model.glb");
+  // 校正：three.js 斜看粗糙柏油的反光比 Cycles 強很多。實測（街景 p0、p1 兩個視角，路面亮度跟 Blender 算圖比）
+  // 柏油反光強度 0.03 時兩邊差 < 3（sRGB 0–255）。只動柏油，其他材質照 glTF 原值。
+  const ASPHALT_SPEC = 0.03;
+  // 光照貼圖（lightmap）：粗模（材質名 _lit）的明暗是 Blender Cycles 烘好的（含高架下遮擋、地面反彈光），
+  // 網頁不再自己打光，直接「底色貼圖 × 光照貼圖」（three.js 內建 lightMap，第二組 UV）。
+  let riverEnv = null;
+  if (SCENE.id === "yuanshan") {
+    const ph = await new HDRLoader().loadAsync(BASE + "probe_river.hdr").catch(() => null);
+    if (ph) { ph.mapping = THREE.EquirectangularReflectionMapping; riverEnv = pmrem.fromEquirectangular(ph).texture; }
+  }
+  const lmLoader = new THREE.TextureLoader();
+  const lmTex = {};
+  for (const [name, file] of Object.entries(meta.lightmaps || {})) {
+    const t = await lmLoader.loadAsync(BASE + file);
+    t.flipY = false;                          // glTF 的 UV 方向
+    t.colorSpace = THREE.SRGBColorSpace;      // 匯出時存成 sRGB 編碼
+    t.channel = 1;                            // 第二組 UV（TEXCOORD_1 = Blender 的 LM）
+    lmTex[name] = t;
+  }
+  // 每段不同的護欄（外側護牆、中央護欄）：每段各自烘好的貼圖（Blender 的隨機值），GPU 壓縮格式 BC1 直接上傳
+  const uqTex = {};
+  const s3tc = renderer.extensions.has("WEBGL_compressed_texture_s3tc");
+  async function loadBC1(file, srgb) {
+    const buf = await (await fetch(BASE + file)).arrayBuffer();
+    const [magic, W, H, n] = new Uint32Array(buf, 0, 4);
+    const mips = [];
+    let off = 16, w = W, h = H;
+    for (let i = 0; i < n; i++) {
+      const size = Math.ceil(w / 4) * Math.ceil(h / 4) * 8;
+      mips.push({ data: new Uint8Array(buf, off, size), width: w, height: h });
+      off += size; w = Math.max(1, w >> 1); h = Math.max(1, h >> 1);
+    }
+    const t = new THREE.CompressedTexture(mips, W, H, THREE.RGB_S3TC_DXT1_Format, THREE.UnsignedByteType);
+    t.flipY = false;
+    t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.magFilter = THREE.LinearFilter;
+    t.generateMipmaps = false;
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    t.needsUpdate = true;
+    return t;
+  }
+  if (s3tc && meta.unique) {
+    statusEl.textContent = "載入每段護欄貼圖…";
+    await Promise.all(Object.entries(meta.unique).map(async ([name, f]) => {
+      const [color, normal, orm] = await Promise.all([loadBC1(f.color, true), loadBC1(f.normal, false), loadBC1(f.orm, false)]);
+      uqTex[name] = { color, normal, orm };
+    }));
+  } else if (meta.unique) console.warn("這台顯示卡不支援 BC1，每段護欄貼圖沒載入");
+  gltf.scene.traverse(o => {
+    if (!o.isMesh || !o.material) return;
+    const m = o.material;
+    const u = uqTex[m.name];
+    if (u) {
+      m.map = u.color; m.normalMap = u.normal; m.roughnessMap = u.orm; m.aoMap = u.orm;
+      m.needsUpdate = true;
+    }
+    if (m.name.startsWith("Asphalt")) m.specularIntensity = ASPHALT_SPEC;
+    if (m.name.startsWith("River") && riverEnv) m.envMap = riverEnv;   // 河面倒映橋與河岸（Blender 反射探針）
+    if (lmTex[m.name] && o.geometry.attributes.uv1) {
+      // three.js r186 的 MeshBasicMaterial 會把 lightMap 乘 1/π（著色器 RECIPROCAL_PI），強度給 π 抵消
+      o.material = new THREE.MeshBasicMaterial({ name: m.name, map: m.map, lightMap: lmTex[m.name], lightMapIntensity: Math.PI });
+    }
+  });
+  scene.add(gltf.scene);
+  Object.assign(window, { __scene: scene, __renderer: renderer, __camera: camera });   // 方便檢查
+
+  const box = document.getElementById("views");
+  let first = null;
+  for (const c of meta.cameras) {
+    const b = document.createElement("button");
+    b.className = "view";
+    b.textContent = NAMES[c.name] || c.name;
+    b.onclick = () => useCam(c, b);
+    box.appendChild(b);
+    if (!first || c.name === SCENE.first) first = [c, b];
+  }
+  useCam(...first);
+  statusEl.textContent = "";
+  renderer.setAnimationLoop(() => { fly(); if (controls.enabled) controls.update(); renderer.render(scene, camera); });
+}
+
+window.addEventListener("resize", layout);
+layout();
+main().catch(err => { statusEl.textContent = "載入失敗：" + err.message; console.error(err); });
+</script>
+</body>
+</html>
