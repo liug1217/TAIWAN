@@ -323,7 +323,9 @@ async function main() {
   // 每段不同的護欄（外側護牆、中央護欄）：每段各自烘好的貼圖（Blender 的隨機值），GPU 壓縮格式 BC1 直接上傳
   const uqTex = {};
   // ?nobc1：在電腦上模擬手機（不支援 BC1）測手機版貼圖
-  const s3tc = renderer.extensions.has("WEBGL_compressed_texture_s3tc") && !new URLSearchParams(location.search).has("nobc1");
+  // 手機（觸控螢幕）一律用 JPG 版：有些手機回報支援 S3TC 但畫出來沒顏色，而且 4096 圖集太吃手機記憶體
+  const isMobile = matchMedia("(pointer: coarse)").matches || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  const s3tc = renderer.extensions.has("WEBGL_compressed_texture_s3tc") && !isMobile && !new URLSearchParams(location.search).has("nobc1");
   async function loadBC1(file, srgb) {
     const buf = await (await fetch(BASE + file)).arrayBuffer();
     const [magic, W, H, n] = new Uint32Array(buf, 0, 4);
