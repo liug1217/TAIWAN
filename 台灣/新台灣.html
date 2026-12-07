@@ -322,7 +322,8 @@ async function main() {
   }
   // 每段不同的護欄（外側護牆、中央護欄）：每段各自烘好的貼圖（Blender 的隨機值），GPU 壓縮格式 BC1 直接上傳
   const uqTex = {};
-  const s3tc = renderer.extensions.has("WEBGL_compressed_texture_s3tc");
+  // ?nobc1：在電腦上模擬手機（不支援 BC1）測手機版貼圖
+  const s3tc = renderer.extensions.has("WEBGL_compressed_texture_s3tc") && !new URLSearchParams(location.search).has("nobc1");
   async function loadBC1(file, srgb) {
     const buf = await (await fetch(BASE + file)).arrayBuffer();
     const [magic, W, H, n] = new Uint32Array(buf, 0, 4);
@@ -349,7 +350,24 @@ async function main() {
       const [color, normal, orm] = await Promise.all([loadBC1(f.color, true), loadBC1(f.normal, false), loadBC1(f.orm, false)]);
       uqTex[name] = { color, normal, orm };
     }));
-  } else if (meta.unique) console.warn("這台顯示卡不支援 BC1，每段護欄貼圖沒載入");
+  } else if (meta.unique) {
+    // 手機（沒有 S3TC）：改載同一份貼圖解出來的 JPG（tools/make_bc1_fallback.py：底色 1024、法線／ORM 512）
+    statusEl.textContent = "載入每段護欄貼圖（手機版）…";
+    const jl = new THREE.TextureLoader();
+    const loadJpg = async (file, srgb) => {
+      const t = await jl.loadAsync(BASE + file.replace(/\.bc1$/, "_lo.jpg"));
+      t.flipY = false;
+      t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
+      t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+      return t;
+    };
+    await Promise.all(Object.entries(meta.unique).map(async ([name, f]) => {
+      try {
+        const [color, normal, orm] = await Promise.all([loadJpg(f.color, true), loadJpg(f.normal, false), loadJpg(f.orm, false)]);
+        uqTex[name] = { color, normal, orm };
+      } catch (e) { console.warn("護欄手機版貼圖沒載入", name, e); }
+    }));
+  }
   gltf.scene.traverse(o => {
     if (!o.isMesh || !o.material) return;
     const m = o.material;
