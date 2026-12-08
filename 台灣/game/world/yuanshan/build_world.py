@@ -40,6 +40,7 @@ PARAPET_JITTER = 0.012  # 每段前後錯位（街景接縫處看得到小台階
 PANO = (25.075561, 121.5242358)   # 街景比對點（圓山大橋上）
 SV_CAM_H = 2.57         # 街景車相機高（用車道寬反推）
 BLOCKOUTS = True        # 加上周邊粗模（blockouts.py）
+EXTEND = True           # 接上西段＋東段到汐止（build_extension：圓山同斷面、同高度；中線取 osm/fw1_xizhi 兩向中點）
 VER = "w9"              # 算圖版本號（w9：精細汐五高架＋OSM 頂面道路、鵝頸路燈、基隆端做法的樹與草、程序式河水、刪穿模房子；w8：刪除車流粗模；w4：橋外側精細護牆；w5：所有道路曲線改貝茲；w6：刪除不存在的路面字；w7：精細防眩板＋護牆尾端彎管）
 LINE_W = 0.15           # 標線寬
 DASH, GAP = 4.0, 6.0    # 車道虛線：劃 4 m、空 6 m
@@ -110,13 +111,14 @@ def median_line(ways):
 
 # ===================== 網格 =====================
 def ribbon(name, mid, left, s, off0, off1, z, mat, u_by_s=True):
-    """沿中線、在橫向偏移 off0..off1 之間的帶狀面；UV 用公尺（u = 沿路、v = 橫向）。"""
+    """沿中線、在橫向偏移 off0..off1 之間的帶狀面；UV 用公尺（u = 沿路、v = 橫向）。z 可以是常數或每點陣列。"""
     verts, faces, uvs = [], [], []
     n = len(mid)
+    zz = np.broadcast_to(np.asarray(z, float), (n,))
     for i in range(n):
         for off in (off0, off1):
             p = mid[i] + left[i] * off
-            verts.append((p[0], p[1], z))
+            verts.append((p[0], p[1], zz[i]))
     for i in range(n - 1):
         faces.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2))
     me = bpy.data.meshes.new(name)
@@ -136,13 +138,14 @@ def dashed(name, mid, left, s, off, z, mat, dash=None, gap=None):
     """標線：實線（dash=None）或虛線，寬 LINE_W，沿弧長切段，彎道也貼齊。"""
     verts, faces = [], []
     h = LINE_W / 2
+    zz = np.broadcast_to(np.asarray(z, float), (len(s),))      # 常數或每點陣列（延伸段高架）
 
     def at(t):
         i = int(np.clip(np.searchsorted(s, t) - 1, 0, len(s) - 2))
         f = (t - s[i]) / max(s[i + 1] - s[i], 1e-9)
         p = mid[i] * (1 - f) + mid[i + 1] * f
         l = left[i] * (1 - f) + left[i + 1] * f
-        return p, l / np.linalg.norm(l)
+        return p, l / np.linalg.norm(l), zz[i] * (1 - f) + zz[i + 1] * f
 
     pieces = [(0.0, s[-1])] if dash is None else \
         [(t, min(t + dash, s[-1])) for t in np.arange(0, s[-1], dash + gap)]
@@ -150,10 +153,10 @@ def dashed(name, mid, left, s, off, z, mat, dash=None, gap=None):
         ts = np.append(np.arange(t0, t1, 1.0), t1)
         base = len(verts)
         for t in ts:
-            p, l = at(t)
+            p, l, zt = at(t)
             for o in (off - h, off + h):
                 q = p + l * o
-                verts.append((q[0], q[1], z))
+                verts.append((q[0], q[1], zt))
         for k in range(len(ts) - 1):
             j = base + 2 * k
             faces.append((j, j + 1, j + 3, j + 2))
@@ -300,10 +303,11 @@ def barrier_mesh():
     return me
 
 
-def place_barriers(me, mid, tan, s):
+def place_barriers(me, mid, tan, s, z=None):
     col = bpy.data.collections.new("NJ_Barriers")
     bpy.context.scene.collection.children.link(col)
     n = 0
+    zf = (lambda t: 0.0) if z is None else (lambda t: float(np.interp(t, s, z)))
     for t in np.arange(0, s[-1] - SEG_LEN, SEG_LEN):
         i = int(np.clip(np.searchsorted(s, t) - 1, 0, len(s) - 2))
         f = (t - s[i]) / (s[i + 1] - s[i])
@@ -313,8 +317,9 @@ def place_barriers(me, mid, tan, s):
         q = mid[j] + (mid[j + 1] - mid[j]) * ((t + SEG_LEN - s[j]) / (s[j + 1] - s[j]))
         ang = math.atan2(q[1] - p[1], q[0] - p[0])
         ob = bpy.data.objects.new(f"NJ_Barrier.{n:04d}", me)
-        ob.location = (p[0], p[1], 0.0)
-        ob.rotation_euler = (0, 0, ang)
+        ob.location = (p[0], p[1], zf(t))
+        pitch = math.atan2(zf(t + SEG_LEN) - zf(t), SEG_LEN)     # 坡道：順著坡度傾斜
+        ob.rotation_euler = (0, -pitch, ang)
         col.objects.link(ob)
         n += 1
     print(f"護欄 {n} 段")
@@ -518,7 +523,7 @@ GLARE_STEP = 4.0        # 防眩板間距（每段護欄一支，沿用粗模間
 GLARE_T0 = 2.0          # 第一支在第一段護欄中間
 
 
-def place_glare_posts(bme, mid, left, s):
+def place_glare_posts(bme, mid, left, s, z=None):
     """game/assets 的精細防眩板（lab/glare_post m7），放在中央護欄頂、中線上；元件 y 軸沿路。"""
     path = os.path.join(ASSETS, "roadside", "glare_post", "glare_post.blend")
     with bpy.data.libraries.load(path, link=False) as (src, dst):
@@ -539,7 +544,7 @@ def place_glare_posts(bme, mid, left, s):
         p, l = frame_at(mid, left, s, t)
         p = p + l * yc
         o = bpy.data.objects.new(f"Glare_Post.{n:04d}", me)
-        o.location = (p[0], p[1], top)
+        o.location = (p[0], p[1], top + (0.0 if z is None else float(np.interp(t, s, z))))
         o.rotation_euler = (0, 0, math.atan2(l[1], l[0]) + math.pi)   # 元件 +y → 沿路方向
         col.objects.link(o)
         n += 1
@@ -568,14 +573,16 @@ def sv_cam(name, pos, heading, pitch_t, fov=75.0):
     return ob
 
 
-def write_road_json(mid, left, s, side_a, pano, k):
+def write_road_json(mid, left, s, side_a, pano, k, z=None, wall_l=None, wall_r=None):
     """網頁開車用的道路資料 web/yuanshan/road.json（座標已換成 three.js：x, 高, −y）。
-    中線每 2 m 一點＋左法線；橫向尺寸跟路面、護欄、護牆同一組參數。"""
+    中線每 2 m 一點＋左法線；橫向尺寸跟路面、護欄、護牆同一組參數。z = 每點路面高（高架段）。
+    wall_l / wall_r = 每點左／右側護牆內面偏移（車道數沿線會變；沒給就全線用 wall_off）。"""
     idx = list(range(0, len(s), 2)) + ([len(s) - 1] if (len(s) - 1) % 2 else [])
-    to3 = lambda p: [round(float(p[0]), 3), 0.0, round(float(-p[1]), 3)]
+    zz = np.zeros(len(s)) if z is None else z
+    to3 = lambda i: [round(float(mid[i][0]), 3), round(float(zz[i]), 3), round(float(-mid[i][1]), 3)]
     d = {
-        "note": "build_world.py 產生：中線（沿 A 方向）、左法線；side_a 那一側的車道往 s 增加的方向開（台灣靠右）",
-        "mid": [to3(mid[i]) for i in idx],
+        "note": "build_world.py 產生：中線（沿 A 方向，含路面高）、左法線；side_a 那一側的車道往 s 增加的方向開（台灣靠右）",
+        "mid": [to3(i) for i in idx],
         "left": [[round(float(left[i][0]), 5), 0.0, round(float(-left[i][1]), 5)] for i in idx],
         "s": [round(float(s[i]), 3) for i in idx],
         "side_a": int(side_a),
@@ -584,6 +591,9 @@ def write_road_json(mid, left, s, side_a, pano, k):
         "wall_off": INNER_SH + LANES * LANE_W + OUTER_SH,        # 中線 → 護牆內面
         "start": {"s": round(float(s[k]), 3), "lat": round(float(np.dot(pano - mid[k], left[k])), 3)},
     }
+    if wall_l is not None:
+        d["wall_l"] = [round(float(wall_l[i]), 2) for i in idx]
+        d["wall_r"] = [round(float(wall_r[i]), 2) for i in idx]
     out = os.path.join(ROOT, "web", "yuanshan", "road.json")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, "w", encoding="utf-8") as f:
@@ -638,7 +648,12 @@ def main():
                edge_lamps=False)    # 街景：主線外側沒有路燈（看到的都是高架上的）
     if BLOCKOUTS:
         blockouts.build_all(ctx)
-    write_road_json(mid, left, s, side_a, pano, k)
+    if EXTEND:                               # 西 ~0.6 km＋東到汐止（extension.py）：主線、高架段、汐五；road.json 串全線含高度
+        import extension
+        F, L, S, Z, k0, WL, WR = extension.build(globals(), mid, tan, left, bme, asphalt, white, yellow, steel)
+        write_road_json(F, L, S, side_a, pano, k + k0, Z, WL, WR)
+    else:
+        write_road_json(mid, left, s, side_a, pano, k)
     red = bpy.data.materials.new("OSM_Red")
     red.use_nodes = True
     rp = red.node_tree.nodes["Principled BSDF"]

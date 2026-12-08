@@ -144,7 +144,9 @@ export class Drive {
     const d = this.road.d, r = this.road.locate(this.pos);
     const side = Math.sign(prev.lat) || 1;
     const half = CAR.wid / 2;
-    const inner = d.barrier_half + half + 0.05, outer = d.wall_off - half - 0.05;
+    // 外側護牆：每點兩側各自的偏移（車道數沿線會變）；舊資料沒有就用固定 wall_off
+    const wall = d.wall_l ? (side > 0 ? d.wall_l[r.i] : d.wall_r[r.i]) : d.wall_off;
+    const inner = d.barrier_half + half + 0.05, outer = wall - half - 0.05;
     let lat = r.lat * side, hit = false;
     if (lat < inner) { lat = inner; hit = true; }
     if (lat > outer) { lat = outer; hit = true; }
@@ -161,9 +163,14 @@ export class Drive {
       const a2 = this.road.at(Math.min(Math.max(r.s, s0), s1), r.lat);
       this.pos.copy(a2.p); this.v = 0;
     }
-    // 車子
-    this.car.position.set(this.pos.x, 0, this.pos.z);
-    this.car.rotation.y = this.heading;
+    // 車子：高度、前後傾跟著路面（road.json 的 mid y = 路面高，高架段／坡道）
+    const rr = this.road.locate(this.pos);
+    this.h = rr.m.y;
+    const i2 = Math.min(rr.i, this.road.mid.length - 2);
+    const slope = (this.road.mid[i2 + 1].y - this.road.mid[i2].y) / Math.max(this.road.s[i2 + 1] - this.road.s[i2], 1e-6);
+    const travel2 = Math.sign(fwd.dot(this.road.tangent(i2))) || 1;
+    this.car.position.set(this.pos.x, this.h, this.pos.z);
+    this.car.rotation.set(-Math.atan(slope * travel2), this.heading, 0, "YXZ");
     this.wheelSpin += this.v * dt / 0.33;
     const w = this.car.userData.wheels;
     for (let i = 0; i < 4; i++) {
@@ -175,23 +182,24 @@ export class Drive {
   updateCamera(dt, fwd) {
     const cam = this.camera, id = VIEWS[this.view].id;
     const right = new THREE.Vector3(-fwd.z, 0, fwd.x);     // 車子右手邊
+    const h = this.h || 0;                                  // 路面高（高架段）
     const base = new THREE.Vector3(this.pos.x, 0, this.pos.z);
     let pos, look, fov = 60, follow = 1;
     if (id === "driver") {
-      pos = base.clone().addScaledVector(right, -CAR.seatLat).addScaledVector(fwd, 0.15).setY(CAR.eye);
-      look = pos.clone().addScaledVector(fwd, 20).setY(CAR.eye - 0.25);
+      pos = base.clone().addScaledVector(right, -CAR.seatLat).addScaledVector(fwd, 0.15).setY(h + CAR.eye);
+      look = pos.clone().addScaledVector(fwd, 20).setY(h + CAR.eye - 0.25);
       fov = 70;
     } else if (id === "hood") {
-      pos = base.clone().addScaledVector(fwd, CAR.len / 2 - 0.2).setY(1.0);
-      look = pos.clone().addScaledVector(fwd, 20).setY(0.9);
+      pos = base.clone().addScaledVector(fwd, CAR.len / 2 - 0.2).setY(h + 1.0);
+      look = pos.clone().addScaledVector(fwd, 20).setY(h + 0.9);
       fov = 70;
     } else if (id === "chase") {
-      pos = base.clone().addScaledVector(fwd, -6.5).setY(2.3);
-      look = base.clone().addScaledVector(fwd, 5).setY(1.0);
+      pos = base.clone().addScaledVector(fwd, -6.5).setY(h + 2.3);
+      look = base.clone().addScaledVector(fwd, 5).setY(h + 1.0);
       follow = 6;
     } else {
-      pos = base.clone().addScaledVector(fwd, -15).setY(6.5);
-      look = base.clone().addScaledVector(fwd, 8).setY(0.5);
+      pos = base.clone().addScaledVector(fwd, -15).setY(h + 6.5);
+      look = base.clone().addScaledVector(fwd, 8).setY(h + 0.5);
       follow = 4;
     }
     this.car.visible = id !== "driver" && id !== "hood";

@@ -5,3 +5,7 @@ __pycache__/
 data/terrain_grid.npz
 data/landcover/
 data/landcover.npy
+
+# 太大（> 100 MB），留本機
+台灣/kaggle_upload/
+台灣/game/world/yuanshan/yuanshan_world_before_extend.blend

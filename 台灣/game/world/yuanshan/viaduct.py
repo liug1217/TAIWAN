@@ -127,30 +127,32 @@ def world(r, left, lat, z):
 
 
 def build(name, r, left, s, sp, mats, coll):
+    """sp["z_top"] 可以是常數或每點陣列（延伸段跟著下面主線升降）；sp["D"] 給了就用它當梁深（交界漸變）；
+    sp["ground_z"] 橋墩底高；sp["pier_ok"](i) 回傳 None（不放）或 (lat 偏移, 半寬)。"""
     con, steel = mats["concrete"], mats["steel"]
     piers = all_piers(sp, s[-1])
-    D = depth_at(s, piers, sp)
-    z0 = sp["z_top"]
-    rings = [[world(r[i], left[i], y, z) for y, z in section(D[i], z0)] for i in range(len(s))]
+    D = sp["D"] if "D" in sp else depth_at(s, piers, sp)
+    Z = np.broadcast_to(np.asarray(sp["z_top"], float), (len(s),))
+    rings = [[world(r[i], left[i], y, z) for y, z in section(D[i], Z[i])] for i in range(len(s))]
     loft(f"{name}_Girder", rings, con, coll, svals=s)
     # 混凝土護欄（兩側）
     b, t = PARAPET_W
     for sg in (+1, -1):
-        prof = [(HALF_W, z0), (HALF_W, z0 + PARAPET_H), (HALF_W - t, z0 + PARAPET_H), (HALF_W - b, z0)]
+        prof = [(HALF_W, 0.0), (HALF_W, PARAPET_H), (HALF_W - t, PARAPET_H), (HALF_W - b, 0.0)]
         prof = [(sg * y, z) for y, z in prof]
-        rings = [[world(r[i], left[i], y, z) for y, z in prof] for i in range(len(s))]
+        rings = [[world(r[i], left[i], y, Z[i] + z) for y, z in prof] for i in range(len(s))]
         # 街景：高架兩側護欄跟主線中央紐澤西護欄同一種髒污混凝土 → 直接套主線 NJ_Concrete
         pmat = mats.get("parapet")
         loft(f"{name}_Parapet_{'L' if sg > 0 else 'R'}", rings, pmat or con, coll, svals=s, swap_uv=pmat is not None)
         # 扶手：方管 + 每 2 m 一支短柱
         ry = sg * (HALF_W - 0.15)
-        rz = z0 + PARAPET_H + RAIL_H
+        rz = PARAPET_H + RAIL_H
         tube = [(ry - 0.04, rz - 0.04), (ry + 0.04, rz - 0.04), (ry + 0.04, rz + 0.04), (ry - 0.04, rz + 0.04)]
-        rings = [[world(r[i], left[i], y, z) for y, z in tube] for i in range(len(s))]
+        rings = [[world(r[i], left[i], y, Z[i] + z) for y, z in tube] for i in range(len(s))]
         loft(f"{name}_Rail_{'L' if sg > 0 else 'R'}", rings, steel, coll)
         v, f = [], []
         for k in range(0, len(s), int(RAIL_STEP)):
-            c = world(r[k], left[k], ry, z0 + PARAPET_H)
+            c = world(r[k], left[k], ry, Z[k] + PARAPET_H)
             n = len(v)
             for zz in (0, RAIL_H):
                 for dx, dy in ((-0.03, -0.03), (0.03, -0.03), (0.03, 0.03), (-0.03, 0.03)):
@@ -166,20 +168,27 @@ def build(name, r, left, s, sp, mats, coll):
         if ps < 0 or ps > s[-1]:
             continue
         i = int(np.argmin(np.abs(s - ps)))
-        Dp = pier_depth(ps, sp)
+        Dp = float(D[i]) if "D" in sp else pier_depth(ps, sp)
         bw = CANT_ROOT[0] - WEB_SLOPE * (Dp - CANT_ROOT[1]) - CHAMFER
         tdir = np.array([-left[i][1], left[i][0]])
-        top = z0 - Dp
+        top = Z[i] - Dp
+        lat0, hw = 0.0, bw * 0.92
+        if "pier_ok" in sp:                       # 延伸段：墩不能站在主線車道上 → 移到中央分隔、變細，或不放
+            got = sp["pier_ok"](r[i], left[i], hw)
+            if got is None:
+                continue
+            lat0, hw = got
+        gz = sp.get("ground_z", GROUND_Z)
         v, f = [], []
-        for z_a, z_b, half_w, half_t in ((GROUND_Z, top - PIER_CAP_H, bw * 0.92, PIER_T / 2),
-                                         (top - PIER_CAP_H, top, bw * 0.92 - 0.35, PIER_T / 2 - 0.35)):
+        for z_a, z_b, half_w, half_t in ((gz, top - PIER_CAP_H, hw, PIER_T / 2),
+                                         (top - PIER_CAP_H, top, max(hw - 0.35, 0.3), PIER_T / 2 - 0.35)):
             n = len(v)
             c = PIER_CH
             ring = [(half_t - c, -half_w), (half_t, -half_w + c), (half_t, half_w - c), (half_t - c, half_w),
                     (-half_t + c, half_w), (-half_t, half_w - c), (-half_t, -half_w + c), (-half_t + c, -half_w)]
             for zz in (z_a, z_b):
                 for a, l in ring:
-                    p = r[i] + tdir * a + left[i] * l
+                    p = r[i] + tdir * a + left[i] * (l + lat0)
                     v.append((p[0], p[1], zz))
             m = len(ring)
             f.append(tuple(range(n + m - 1, n - 1, -1)))
@@ -197,7 +206,7 @@ def build(name, r, left, s, sp, mats, coll):
     lm = mats.get("lamp_mesh")                  # 精細鵝頸單臂燈（details.lamp_mesh("viaduct")）
     if lm is not None:
         for j, k in enumerate(range(int(LAMP_STEP / 2), len(s), int(LAMP_STEP))):
-            base = world(r[k], left[k], sg_out * (HALF_W - 0.25), z0 + PARAPET_H)
+            base = world(r[k], left[k], sg_out * (HALF_W - 0.25), Z[k] + PARAPET_H)
             arm_dir = -sg_out * np.array(left[k])
             ob = bpy.data.objects.new(f"{name}_Lamp.{j:03d}", lm)
             ob.location = tuple(base)
@@ -205,7 +214,7 @@ def build(name, r, left, s, sp, mats, coll):
             coll.objects.link(ob)
     v, f = [], []
     for k in (range(int(LAMP_STEP / 2), len(s), int(LAMP_STEP)) if lm is None else ()):
-        base = np.array(world(r[k], left[k], sg_out * (HALF_W - 0.25), z0 + PARAPET_H))
+        base = np.array(world(r[k], left[k], sg_out * (HALF_W - 0.25), Z[k] + PARAPET_H))
         arm_dir = -sg_out * np.array([left[k][0], left[k][1], 0.0])
         tdir = np.array([-left[k][1], left[k][0], 0.0])
         def bx(c, ext_t, ext_l, ext_z):
@@ -227,7 +236,7 @@ def build(name, r, left, s, sp, mats, coll):
     v, f = [], []
     for k in range(0, len(s), int(UNDER_STEP)):
         for sg in (+1, -1):
-            c = np.array(world(r[k], left[k], sg * (HALF_W - 0.6), z0 - FASCIA - 0.06))
+            c = np.array(world(r[k], left[k], sg * (HALF_W - 0.6), Z[k] - FASCIA - 0.06))
             n = len(v)
             for zz in (0, 0.06):
                 for dx, dy in ((-0.12, -0.12), (0.12, -0.12), (0.12, 0.12), (-0.12, 0.12)):
@@ -259,9 +268,10 @@ def ribbon(name, r, left, s, lat0, lat1, z, mat, coll, keep=None):
     bm = bmesh.new()
     uv = bm.loops.layers.uv.new("UVMap")
     prev = None
+    zz = np.broadcast_to(np.asarray(z, float), (len(s),))
     for i in range(len(s)):
-        a = bm.verts.new(world(r[i], left[i], lat0, z))
-        b = bm.verts.new(world(r[i], left[i], lat1, z))
+        a = bm.verts.new(world(r[i], left[i], lat0, zz[i]))
+        b = bm.verts.new(world(r[i], left[i], lat1, zz[i]))
         if prev is not None and (keep is None or keep(0.5 * (s[i] + s[i - 1]))):
             f = bm.faces.new((prev[0], a, b, prev[1]) if lat1 > lat0 else (prev[1], b, a, prev[0]))
             for lp in f.loops:
@@ -277,7 +287,7 @@ def ribbon(name, r, left, s, lat0, lat1, z, mat, coll, keep=None):
 
 
 def deck_road(name, r, left, s, sp, mats, coll):
-    z0 = sp["z_top"]
+    z0 = np.broadcast_to(np.asarray(sp["z_top"], float), (len(s),))
     clear = HALF_W - PARAPET_W[0]                 # 護欄內面
     ribbon(f"{name}_Asphalt", r, left, s, -clear, clear, z0 + 0.01, mats["asphalt"], coll)
     zl = z0 + 0.014

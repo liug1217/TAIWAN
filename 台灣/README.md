@@ -38,6 +38,7 @@ powershell -File tools\blender_run.ps1 lab\guardrail_nj\build_nj_barrier.py
 | 橋外側護牆＋鋼管欄杆 | `game/assets/roadside/bridge_parapet/`（實驗：`lab/bridge_parapet/`，`promote.py` 搬入） | p1e 已搬入（2026-12-06）：單元 `BP_Module` = 護牆一段 5.55 m＋兩支支架＋兩節鋼管 |
 | 護牆尾端彎管 | `game/assets/roadside/bridge_parapet/bridge_parapet_end.blend`（實驗：`lab/pipe_rail_end/`，`build.py asset` 搬入） | 2026-12-06 搬入：`BP_Module_EndX`（+x 端彎下）、`BP_Module_Start`（−x 端彎下），場景裡每側護牆頭尾各一段 |
 | 防眩板綠色支柱（護欄上方） | `game/assets/roadside/glare_post/`（實驗：`lab/glare_post/`，`build.py asset` 搬入） | m7 搬入（2026-12-06）：圓角板＋兩條直肋＋螺栓、圓背楔形加勁板、圓角底板；每 4 m 一支 |
+| 重慶北路三段西側房子（Shih Hsin、灰屋、龍駿汽車、大展當鋪） | `game/assets/buildings/cq_west_row/`（實驗：`lab/cq_west_row/`，`build.py asset` 搬入） | m2 搬入（2026-12-07）：4 層材質＋照街景畫的招牌；集合 `CQ_West_Row`、根物件 `CQ_West_Row_Root`（原點 = OSM 949711639 南端前緣，x 沿街往北） |
 
 ## 建造狀態
 

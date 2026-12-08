@@ -8,15 +8,18 @@
   "City_1_lit": "tex/lm_City_1_lit.png",
   "Ground_Grass_lit": "tex/lm_Ground_Grass_lit.png",
   "River_Water_lit": "tex/lm_River_Water_lit.png",
+  "WBeam_Galv_Keelung_lit": "tex/lm_WBeam_Galv_Keelung_lit.png",
   "Asphalt_Freeway_lit": "tex/lm_Asphalt_Freeway_lit.png",
   "Xiwu_Concrete_m2_lit": "tex/lm_Xiwu_Concrete_m2_lit.png",
-  "Xiwu_Concrete_m2_pier_lit": "tex/lm_Xiwu_Concrete_m2_pier_lit.png"
+  "Xiwu_Concrete_m2_pier_lit": "tex/lm_Xiwu_Concrete_m2_pier_lit.png",
+  "Xiwu_Concrete_m2.001_lit": "tex/lm_Xiwu_Concrete_m2.001_lit.png",
+  "Xiwu_Concrete_m2_pier.001_lit": "tex/lm_Xiwu_Concrete_m2_pier.001_lit.png"
  },
  "unique": {
   "UQ_BP_Module_EndX_00": {
-   "color": "tex/uq2_BP_Module_EndX_00_color.bc1",
-   "normal": "tex/uq2_BP_Module_EndX_00_normal.bc1",
-   "orm": "tex/uq2_BP_Module_EndX_00_orm.bc1"
+   "color": "tex/uq2_BP_Module_EndX_00_color.bc7",
+   "normal": "tex/uq2_BP_Module_EndX_00_normal.bc7",
+   "orm": "tex/uq2_BP_Module_EndX_00_orm.bc7"
   },
   "UQ_BP_Module_00": {
    "color": "tex/uq2_BP_Module_00_color.bc1",
@@ -127,6 +130,46 @@
    "color": "tex/uq2_Xiwu_49164245_Parapet_R_00_color.bc1",
    "normal": "tex/uq2_Xiwu_49164245_Parapet_R_00_normal.bc1",
    "orm": "tex/uq2_Xiwu_49164245_Parapet_R_00_orm.bc1"
+  },
+  "UQ_Xiwu_Ext_0_0_Parapet_L_00": {
+   "color": "tex/uq2_Xiwu_Ext_0_0_Parapet_L_00_color.bc7",
+   "normal": "tex/uq2_Xiwu_Ext_0_0_Parapet_L_00_normal.bc7",
+   "orm": "tex/uq2_Xiwu_Ext_0_0_Parapet_L_00_orm.bc7"
+  },
+  "UQ_Xiwu_Ext_0_0_Parapet_R_00": {
+   "color": "tex/uq2_Xiwu_Ext_0_0_Parapet_R_00_color.bc7",
+   "normal": "tex/uq2_Xiwu_Ext_0_0_Parapet_R_00_normal.bc7",
+   "orm": "tex/uq2_Xiwu_Ext_0_0_Parapet_R_00_orm.bc7"
+  },
+  "UQ_Xiwu_Ext_0_1_Parapet_L_00": {
+   "color": "tex/uq2_Xiwu_Ext_0_1_Parapet_L_00_color.bc7",
+   "normal": "tex/uq2_Xiwu_Ext_0_1_Parapet_L_00_normal.bc7",
+   "orm": "tex/uq2_Xiwu_Ext_0_1_Parapet_L_00_orm.bc7"
+  },
+  "UQ_Xiwu_Ext_0_1_Parapet_R_00": {
+   "color": "tex/uq2_Xiwu_Ext_0_1_Parapet_R_00_color.bc7",
+   "normal": "tex/uq2_Xiwu_Ext_0_1_Parapet_R_00_normal.bc7",
+   "orm": "tex/uq2_Xiwu_Ext_0_1_Parapet_R_00_orm.bc7"
+  },
+  "UQ_Xiwu_Ext_1_2_Parapet_L_00": {
+   "color": "tex/uq2_Xiwu_Ext_1_2_Parapet_L_00_color.bc7",
+   "normal": "tex/uq2_Xiwu_Ext_1_2_Parapet_L_00_normal.bc7",
+   "orm": "tex/uq2_Xiwu_Ext_1_2_Parapet_L_00_orm.bc7"
+  },
+  "UQ_Xiwu_Ext_1_2_Parapet_R_00": {
+   "color": "tex/uq2_Xiwu_Ext_1_2_Parapet_R_00_color.bc7",
+   "normal": "tex/uq2_Xiwu_Ext_1_2_Parapet_R_00_normal.bc7",
+   "orm": "tex/uq2_Xiwu_Ext_1_2_Parapet_R_00_orm.bc7"
+  },
+  "UQ_Xiwu_Ext_1_3_Parapet_L_00": {
+   "color": "tex/uq2_Xiwu_Ext_1_3_Parapet_L_00_color.bc7",
+   "normal": "tex/uq2_Xiwu_Ext_1_3_Parapet_L_00_normal.bc7",
+   "orm": "tex/uq2_Xiwu_Ext_1_3_Parapet_L_00_orm.bc7"
+  },
+  "UQ_Xiwu_Ext_1_3_Parapet_R_00": {
+   "color": "tex/uq2_Xiwu_Ext_1_3_Parapet_R_00_color.bc7",
+   "normal": "tex/uq2_Xiwu_Ext_1_3_Parapet_R_00_normal.bc7",
+   "orm": "tex/uq2_Xiwu_Ext_1_3_Parapet_R_00_orm.bc7"
   }
  },
  "cameras": [
@@ -230,5 +273,11 @@
    ],
    "ref": "ref/w9_aerial.png"
   }
+ ],
+ "model_parts": [
+  "model_0.glb",
+  "model_1.glb",
+  "model_2.glb",
+  "model_3.glb"
  ]
 }

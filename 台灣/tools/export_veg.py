@@ -190,15 +190,12 @@ def atlas(cards, res, key):
     out = bpy.data.images.new("veg_" + key, W, H, alpha=True)
     out.colorspace_settings.name = "Non-Color"           # 算圖已經是 sRGB 編碼，存檔不要再轉
     out.pixels = A.ravel()
-    path = os.path.join(TEXD, key + ".webp")
+    path = os.path.join(TEXD, key + ".png")          # 高畫質：無損 PNG（不再存有損 WebP）
     out.filepath_raw = path
-    out.file_format = "WEBP"
-    try:
-        out.save(quality=92)
-    except TypeError:
-        out.save()
+    out.file_format = "PNG"
+    out.save()
     bpy.data.images.remove(out)
-    return uvs, "veg/" + key + ".webp"
+    return uvs, "veg/" + key + ".png"
 
 
 # ---------------- 3. 每種網格：切片 → 卡片網格 ----------------

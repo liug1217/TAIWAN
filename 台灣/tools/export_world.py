@@ -9,7 +9,7 @@ export_web.py 是「每個物件各烘一張貼圖」，適合 lab 的單一元�
   4. 純數值材質（鋼、車、水、招牌）：直接帶數值；柏油用原掃描貼圖（跟建造腳本同樣的增益）。
   0. 每段不同的材質（用了「物件隨機值 Object Info › Random」：外側護牆混凝土、中央護欄混凝土）：
      不共用。每個物件用自己的名字（= Blender 的隨機值）各烘一格 1024×512，32 格拼一張 4096 圖集，
-     壓成 GPU 格式 BC1（.bc1，網頁直接上傳、記憶體只要 1/8）。烘出來就是 Blender 算的那一段，網頁不重算。
+     先存無損 PNG 母檔，再壓成高畫質 GPU 格式 BC7（.bc7，網頁直接上傳；手機另存 _lo.jpg）。烘出來就是 Blender 算的那一段，網頁不重算。
      同一網格裡不用隨機值的部分（鋼管、支架的漆）每段在 Blender 也完全一樣 → 那部分照舊共用一張。
 最後同材質的物件合併成一個網格（網頁上少很多次繪製，比較順）。
 
@@ -32,6 +32,11 @@ ARGS = sys.argv[sys.argv.index("--") + 1:]
 OUT = os.path.abspath(ARGS[0])
 REUSE = "rebake" not in ARGS
 REUSE_LM = REUSE and "rebake_lm" not in ARGS     # rebake_lm：只重烘光照貼圖（幾何／遮擋變了），護欄每段貼圖照舊
+# 分段（Kaggle 多台同時烘）：part=K/N → 每段各烘的圖集只烘 a % N == K 那幾張；uq_only → 烘完圖集就結束。
+# 沒有 texconv（Linux）時只存 PNG 母檔，回本機再跑一次（不加 rebake）就會把 PNG 壓成 BC7 並沿用。
+_part = next((a.split("=", 1)[1] for a in ARGS if a.startswith("part=")), "0/1")
+PART_K, PART_N = (int(x) for x in _part.split("/"))
+UQ_ONLY = "uq_only" in ARGS
 TEX = os.path.join(OUT, "tex")
 os.makedirs(TEX, exist_ok=True)
 BLEND = bpy.data.filepath
@@ -61,12 +66,11 @@ SWATCH_M = {"Ground_Grass": 24.0, "Trees": 24.0, "City": 12.0, "Viaduct_Concrete
 SWATCH_RES = 1024
 
 
-def save_img(im, name, jpeg):
-    path = os.path.join(TEX, name + (".jpg" if jpeg else ".png"))
+def save_img(im, name, jpeg=False):
+    """高畫質：烘焙圖一律存無損 PNG（不再存 JPG）。"""
+    path = os.path.join(TEX, name + ".png")
     im.filepath_raw = path
-    im.file_format = "JPEG" if jpeg else "PNG"
-    if jpeg:
-        sc.render.image_settings.quality = 90
+    im.file_format = "PNG"
     im.save()
     return path
 
@@ -98,8 +102,7 @@ KINDS = (("color", "DIFFUSE", {"pass_filter": {"COLOR"}}, False, True),
 
 def bake(ob, name, res, uv_name, kinds=("color", "rough", "normal", "ao")):
     """把 ob 的材質烘到 uv_name 這組 UV，回傳 {種類: 圖}。已經烘過就讀舊檔。"""
-    files = {k: os.path.join(TEX, f"{name}_{k}." + ("jpg" if j else "png"))
-             for k, _, _, nc, j in KINDS if k in kinds}
+    files = {k: os.path.join(TEX, f"{name}_{k}.png") for k, *_ in KINDS if k in kinds}
     if REUSE and all(os.path.exists(p) for p in files.values()):
         print("reuse", name)
         return {k: load_img(p, k != "color") for k, p in files.items()}
@@ -146,7 +149,7 @@ def make_seamless(im):
 def swatch(mat, size_m):
     """在 size_m × size_m 的平面上烘這個材質，做成無縫貼圖。"""
     name = "sw_" + mat.name.replace(".", "_")
-    files = {k: os.path.join(TEX, f"{name}_{k}." + ("png" if k == "normal" else "jpg")) for k in ("color", "rough", "normal")}
+    files = {k: os.path.join(TEX, f"{name}_{k}.png") for k in ("color", "rough", "normal")}
     if REUSE and all(os.path.exists(p) for p in files.values()):
         print("reuse", name)
         return {k: load_img(p, k != "color") for k, p in files.items()}
@@ -350,7 +353,7 @@ UQ_TILE = (1024, 512)            # 每段一格（寬 × 高 像素）；護牆 
 UQ_ATLAS = 4096
 UQ_COLS, UQ_ROWS = UQ_ATLAS // UQ_TILE[0], UQ_ATLAS // UQ_TILE[1]
 UQ_PER = UQ_COLS * UQ_ROWS
-UQ_SAMPLES = {"color": 8, "rough": 4, "normal": 4, "ao": 16}   # 每格像素取樣數（底色要抗鋸齒，遮蔽要去雜點）
+UQ_SAMPLES = {"color": 16, "rough": 8, "normal": 8, "ao": 32}   # 每格像素取樣數（底色要抗鋸齒，遮蔽要去雜點）
 uq_meta = {}                     # 網頁材質名 → {color, normal, orm}
 
 
@@ -477,6 +480,72 @@ def write_bc1(path, img):
     os.replace(path + ".tmp", path)
 
 
+TEXCONV = os.path.expanduser(r"~\Documents\tools\texconv\texconv.exe")     # 微軟 DirectXTex（BC7 壓縮，用顯示卡算）
+
+
+def write_png8(path, img):
+    """無損 8 位元 RGB PNG（第 0 列 = 圖的最上面，跟 glTF UV 一樣）。"""
+    import struct
+    import zlib
+    img = np.ascontiguousarray(img, dtype=np.uint8)
+    h, w = img.shape[:2]
+    raw = np.concatenate([np.zeros((h, 1), np.uint8), img.reshape(h, w * 3)], 1).tobytes()
+
+    def chunk(t, d):
+        return struct.pack(">I", len(d)) + t + d + struct.pack(">I", zlib.crc32(t + d) & 0xffffffff)
+
+    with open(path + ".tmp", "wb") as f:
+        f.write(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+                + chunk(b"IDAT", zlib.compress(raw, 6)) + chunk(b"IEND", b""))
+    os.replace(path + ".tmp", path)
+
+
+def write_bc7(png, dst):
+    """無損 PNG → .bc7（texconv 壓 BC7 含全部縮小層，再把 DDS 的資料搬進跟 .bc1 一樣的簡單格式：
+    表頭 'BC7\\0' 寬 高 層數（<u4），接著每層 BC7 資料，每 4×4 一塊 16 位元組）。原值照存，不做 gamma 轉換。"""
+    import subprocess
+    import tempfile
+    tmp = tempfile.mkdtemp(prefix="bc7_")
+    subprocess.run([TEXCONV, "-nologo", "-y", "-f", "BC7_UNORM", "-m", "0", "--ignore-srgb", "-o", tmp, png],
+                   check=True, stdout=subprocess.DEVNULL)
+    dds = os.path.join(tmp, os.path.splitext(os.path.basename(png))[0] + ".dds")
+    buf = open(dds, "rb").read()
+    h, w = (int(x) for x in np.frombuffer(buf, "<u4", 2, 12))          # DDS 表頭：dwHeight、dwWidth
+    mips = int(np.frombuffer(buf, "<u4", 1, 28)[0]) or 1               # dwMipMapCount
+    four = buf[84:88]                                                  # 像素格式的 FourCC
+    off = 4 + 124 + (20 if four == b"DX10" else 0)
+    with open(dst + ".tmp", "wb") as f:
+        f.write(b"BC7\0" + np.array([w, h, mips], "<u4").tobytes() + buf[off:])
+    os.replace(dst + ".tmp", dst)
+    shutil.rmtree(tmp, ignore_errors=True)
+
+
+def write_lo_jpg(img, dst, size):
+    """手機版（還不支援 BC7）：縮成 size 的 JPG。"""
+    f = img.shape[0] // size
+    small = img.reshape(size, f, img.shape[1] // f, f, 3).mean((1, 3)) if f > 1 else img.astype(np.float32)
+    h, w = small.shape[:2]
+    im = bpy.data.images.new("lo", w, h, alpha=False)
+    im.colorspace_settings.name = "Non-Color"
+    a = np.ones((h, w, 4), np.float32)
+    a[..., :3] = np.flipud(small) / 255.0
+    im.pixels = a.ravel()
+    im.filepath_raw = dst
+    im.file_format = "JPEG"
+    sc.render.image_settings.quality = 95
+    im.save()
+    bpy.data.images.remove(im)
+
+
+def write_uq(stem, img, lo_size):
+    """每段護欄圖集：無損 PNG 母檔 → 電腦用 .bc7、手機用 _lo.jpg。"""
+    png = stem + ".png"
+    write_png8(png, img)
+    if os.path.exists(TEXCONV):
+        write_bc7(png, stem + ".bc7")
+    write_lo_jpg(img, stem + "_lo.jpg", lo_size)
+
+
 def placeholder(name, rgb, nc):
     im = bpy.data.images.new(name, 4, 4, alpha=False)
     im.colorspace_settings.name = "Non-Color" if nc else "sRGB"
@@ -540,19 +609,50 @@ for tpl_name, obs in uq_groups.items():
             p.matrix_world = mw
             extra_objs.append(p)
     # ---- 烘「各自」的部分：每種一次烘全部段（每段寫進自己圖集裡自己的格子）----
-    all_files = [{k: os.path.join(TEX, f"uq2_{tag}_{a:02d}_{k}.bc1") for k in ("color", "normal", "orm")}   # uq2：長邊轉橫的排法
+    all_files = [{k: os.path.join(TEX, f"uq2_{tag}_{a:02d}_{k}.bc7") for k in ("color", "normal", "orm")}   # uq2：長邊轉橫的排法
                  for a in range(n_atlas)]
-    if not (REUSE and all(os.path.exists(p) for f in all_files for p in f.values())):
+    def atlas_names(a):
+        return [o.name for o in obs if o["uq_atlas"] == a]
+
+    def atlas_done(a):
+        # 跑過的不重跑：.bc7（或 Kaggle 的 png 母檔）已存在就沿用；有清單（.json）時段落名單要一樣才算
+        f = all_files[a]
+        if not REUSE:
+            return False
+        man = f["color"][:-len("_color.bc7")] + ".json"
+        if os.path.exists(man):
+            with open(man, encoding="utf-8") as fh:
+                if json.load(fh) != atlas_names(a):
+                    print("段落變了，重烘", tag, a, flush=True)
+                    return False
+        if all(os.path.exists(p) for p in f.values()):
+            return True                             # 已經是 BC7 的不再跑；只有舊 .bc1 的不算好（送 Kaggle 烘 PNG 母檔，回來壓 BC7）
+        pngs = {k: p[:-4] + ".png" for k, p in f.items()}
+        if all(os.path.exists(p) for p in pngs.values()):     # Kaggle 烘好的 PNG 母檔：有 texconv 就壓成 BC7
+            if os.path.exists(TEXCONV):
+                for k in f:
+                    write_bc7(pngs[k], f[k])
+                print("png → bc7", tag, a, flush=True)
+            return True
+        return False
+
+    todo = [a for a in range(n_atlas) if a % PART_N == PART_K and not atlas_done(a)]
+    print(f"  {tag}: {len(obs)} 段 {n_atlas} 張，要烘 {todo}", flush=True)
+    if "dry" in ARGS:                               # dry：只列出要烘哪些，不烘
+        todo = []
+    if todo:
+        bobs = [o for o in obs if o["uq_atlas"] in todo]
+        print(f"  烘圖集 {todo}（part {PART_K}/{PART_N}），{len(bobs)} 段", flush=True)
         for o in bpy.context.view_layer.objects:
             o.select_set(False)
-        for o in obs:
+        for o in bobs:
             o.select_set(True)
-        bpy.context.view_layer.objects.active = obs[0]
-        got = [{k: np.zeros((UQ_ATLAS, UQ_ATLAS, 3), np.uint8) for k, *_ in KINDS} for _ in range(n_atlas)]
+        bpy.context.view_layer.objects.active = bobs[0]
+        got = {a: {k: np.zeros((UQ_ATLAS, UQ_ATLAS, 3), np.uint8) for k, *_ in KINDS} for a in todo}
         TW, TH = UQ_TILE
         for k, btype, extra, nc, _ in KINDS:
             ims = {}
-            for ob in obs:
+            for ob in bobs:
                 im = bpy.data.images.new(f"uq_{k}_{ob.name}", TW, TH, alpha=False)
                 im.colorspace_settings.name = "Non-Color" if nc else "sRGB"
                 for mb, n in obj_mats_bake[ob.name]:
@@ -565,7 +665,7 @@ for tpl_name, obs in uq_groups.items():
             print(f"  {tag} {k} {time.time() - t0:.0f} s", flush=True)
             sc.cycles.samples = 16
             px = np.empty(TW * TH * 4, np.float32)
-            for ob in obs:
+            for ob in bobs:
                 im = ims[ob.name]
                 im.pixels.foreach_get(px)
                 t = ob["uq_tile"]
@@ -575,22 +675,28 @@ for tpl_name, obs in uq_groups.items():
                 got[ob["uq_atlas"]][k][y0:y0 + TH, col * TW:(col + 1) * TW] = \
                     np.round(np.flipud(px.reshape(TH, TW, 4)[..., :3]) * 255.0).astype(np.uint8)
                 bpy.data.images.remove(im)
-        for a in range(n_atlas):
+        for a in todo:
             g, files = got[a], all_files[a]
-            write_bc1(files["color"], g["color"])
-            write_bc1(files["normal"], g["normal"])
+            write_uq(files["color"][:-4], g["color"], 1024)
+            write_uq(files["normal"][:-4], g["normal"], 512)
             orm = np.stack([g["ao"][..., 0], g["rough"][..., 0], np.zeros_like(g["ao"][..., 0])], -1).astype(np.float32)
             orm = orm.reshape(UQ_ATLAS // 2, 2, UQ_ATLAS // 2, 2, 3).mean((1, 3))   # 遮蔽／粗糙度變化慢，半解析度
-            write_bc1(files["orm"], orm)
+            write_uq(files["orm"][:-4], np.round(orm).astype(np.uint8), 512)
             got[a] = None
+            with open(files["color"][:-len("_color.bc7")] + ".json", "w", encoding="utf-8") as fh:
+                json.dump(atlas_names(a), fh)
             print("uq written", tag, a, flush=True)
     else:
         print("reuse uq", tag)
+    if UQ_ONLY:
+        continue
     for a in range(n_atlas):
         files = all_files[a]
         aobs = [o for o in obs if o["uq_atlas"] == a]
         wm = pbr(f"UQ_{tag}_{a:02d}", PH)
-        uq_meta[wm.name] = {k: "tex/" + os.path.basename(p) for k, p in files.items()}
+        uq_meta[wm.name] = {k: "tex/" + os.path.basename(p if os.path.exists(p) or not os.path.exists(p[:-4] + ".bc1")
+                                                          else p[:-4] + ".bc1")      # 沿用的舊圖集是 .bc1
+                            for k, p in files.items()}
         for o in aobs:
             final[o.name] = [wm]
     for o in obs:                                   # UV 從「自己小圖」換成「圖集裡自己的格子」
@@ -620,6 +726,9 @@ for tpl_name, obs in uq_groups.items():
         for p in extra_objs:
             if p.data is Tp:
                 final[p.name] = [shared_done[Tp.name]]
+if UQ_ONLY:
+    print(f"== uq_only part {PART_K}/{PART_N} 完成", flush=True)
+    sys.exit(0)
 meshes += extra_objs
 print("每段各烘的材質", len(uq_meta))
 
