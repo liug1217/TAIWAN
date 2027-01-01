@@ -981,6 +981,7 @@ const SW={
   B:{mould:1,cap:'#dedbd0',post:'#dfdcd1',post2:'#c08f61',rows:()=>['#ad6c3a','#b5723e','#c9c7b8','#cbc9bb'],wear:.9},
   T:{cap:'#cdd0d6',post:'#c3c8d2',rows:()=>['#3a9c5e','#a6d1a5','#d2d5da','#d5d8dc'],wear:.5,peel:1},
   D:{cap:'#73a552',post:'#6b9f4c',rows:()=>['#8fcf98','#8fcf98','#8fcf98','#8fcf98'],wear:.4,mold:1},
+  V:{cap:'#c9b48e',post:'#8a5f3c',rows:()=>['#c8b28a','#c8b28a','#c8b28a','#c8b28a'],wear:.55},
   L:{cap:'#bcbbb4',post:'#b9b5ac',rows:()=>['#96c48f','#98c691','#97c590','#99c792'],wear:.6}
 };
 const rng=q=>{q=(q*7919+13)%2147483647||1;return()=>(q=(q*16807)%2147483647)/2147483647;};
@@ -1008,7 +1009,7 @@ function noiseWall(type,variant=0,far=false){const W=SW[type],A=new MB(),M=new M
   // 撞彎的柱:[跨號, 彎折起點, 彎折終點, 位移]
   const bend=({N:[[2,.95,1.75,.055]],T:[[2,.55,.95,.045],[4,1.75,1.80,-.075]],B:[[3,.95,1.65,.075],[4,1.1,1.6,-.02]],M:[],Y:[[5,1.1,1.9,.012]]}[type]||[]).filter(()=>variant===0);
   for(let b=0;b<6;b++){const x0=b*BAY,x1=x0+BAY,R=W.rows(b+variant*6),h=R.length*.4;H=y0+.03+h;const rect=(a,c)=>[[x0,a],[x1,a],[x1,c],[x0,c]],ya=y0+.03;
-    let diag=null;if(type==='D')diag=[['\\','#8fcf98'],['\\','#8fcf98','#ffffff'],['/','#8fcf98','#ffffff'],['/','#8fcf98'],['\\','#8fcf98'],['/','#8fcf98']][b];if(type==='T'&&variant===1)diag=[['T','#4aab6c',1],['T','#4aab6c',-1],['T','#3a9a60',1],['T','#3a9a60',-1],['T','#92cc9c',1],['T','#92cc9c',-1]][b];
+    let diag=null;if(type==='V')diag=[['\\','#c8b28a'],['/','#cdb892'],['\\','#c3ab82'],['/','#c9b48c'],['\\','#cbb68f'],['/','#c4ad85']][b];if(type==='D')diag=[['\\','#8fcf98'],['\\','#8fcf98','#ffffff'],['/','#8fcf98','#ffffff'],['/','#8fcf98'],['\\','#8fcf98'],['/','#8fcf98']][b];if(type==='T'&&variant===1)diag=[['T','#4aab6c',1],['T','#4aab6c',-1],['T','#3a9a60',1],['T','#3a9a60',-1],['T','#92cc9c',1],['T','#92cc9c',-1]][b];
     if(far){if(diag&&diag[0]!=='T'){A.add(new THREE.PlaneGeometry(BAY,h),mul(hex(diag[1]),.86),new THREE.Matrix4().makeTranslation((x0+x1)/2,ya+h/2,z));}else R.forEach((c,i)=>A.add(new THREE.PlaneGeometry(BAY,.4),mul(hex(c),.86),new THREE.Matrix4().makeTranslation((x0+x1)/2,ya+(i+.5)*.4,z)));if(diag?.[0]==='T'){const u=diag[2]>0;A.add(new THREE.ShapeGeometry(new THREE.Shape((u?[[x0,ya],[x1,ya],[x1,ya+h*.95]]:[[x0,ya],[x1,ya],[x0,ya+h*.95]]).map(q=>new THREE.Vector2(...q)))),mul(hex(diag[1]),.86),new THREE.Matrix4().makeTranslation(0,0,z+.02));}}
     else if(diag&&diag[0]!=='T'){const s=diag[0]==='\\'?-1:1,an=s*.80,r=rect(ya,ya+h);if(diag[2]){ // 白色三角:在上角
         const k=s<0?[[[x0+.35,ya+h],[x1,ya+h],[x1,ya+h-1.02]],[[x0,ya],[x0,ya+h],[x0+.35,ya+h],[x1,ya+h-1.02],[x1,ya]]]:[[[x0,ya+h],[x1-.35,ya+h],[x0,ya+h-1.02]],[[x0,ya],[x1,ya],[x1,ya+h],[x1-.35,ya+h],[x0,ya+h-1.02]]];A.ribbed(k[0],an,z,hex(diag[2]),.118,PD);A.ribbed(k[1],an,z,hex(diag[1]),.118,PD);}else A.ribbed(r,an,z,hex(diag[1]),.118,PD);}
