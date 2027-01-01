@@ -1836,6 +1836,53 @@ function netTower({w=34,d=20,fl=11,crane=true}={}){const A=new MB(),fh=3.3,H=fl*
  if(crane){const c=[.62,.10,.06],X=w*.32,T=H+17;for(const a of [-1,1])for(const b of [-1,1])A.tube([X+a,0,b],[X+a,T,b],.12,c,5);for(let y=0,i=0;y<T-2;y+=2.4,i++)for(const b of [-1,1]){A.tube([X-1,y,b],[X+1,y+2.4,b],.06,c,4);A.tube([X+b,y,-1],[X+b,y+2.4,1],.06,c,4);}A.box(2.2,2.2,2.2,X+1.6,T+.6,0,[.7,.7,.66]);const tip=[X-26,T+22,0];for(const e of [[0,.7],[0,-.7],[1.2,0]])A.tube([X,T+e[0],e[1]],tip,.09,c,5);for(let i=1;i<16;i++){const t=i/16,u=(i+1)/16;A.tube([X-26*t,T+22*t,.7*(1-t)],[X-26*u,T+22*u+1.2*(1-u),0],.05,c,4);}A.box(4.5,1.6,1.8,X+5,T+.2,0,[.4,.4,.38]);A.tube(tip,[X-26,T+4,0],.03,[.1,.1,.1],4);}
  return[[A.geo(),matteMat()]];}
 
+/* ───────── 中央分隔島防眩板(2027-01-01 依土城交流道與南港段街景重做) ─────────
+   尺寸由街景反推(相機高 2.5 m):土城型全高 1.10 m、板 0.34×0.69;南港型全高 0.88 m、板 0.31×0.57。
+   板厚、肋深、螺栓徑為推定值。原點在護欄頂面中央;x 沿路、y 向上、z 橫越分隔島(板面朝行車方向)。 */
+const GLARE={土城:{w:.34,h:.690,sh:.405,plate:'#62c88c',stand:'#74b69e'},南港:{w:.305,h:.572,sh:.302,plate:'#4e9779',stand:'#539c7c'},深綠:{w:.34,h:.690,sh:.405,plate:'#0f5a3a',stand:'#1a5f48'},中綠:{w:.34,h:.690,sh:.405,plate:'#2f7f55',stand:'#3d8a4c'},
+  南港淡:{w:.305,h:.572,sh:.302,plate:'#7fb3a0',stand:'#8dbfae'},南港混:{w:.305,h:.572,sh:.302,plate:'#7fb3a0',stand:'#1f9a55'}};
+let GLRM;function glareMats(){if(GLRM)return GLRM;
+  // 粉體烤漆:粉化泛白、雨水直痕、下緣積塵、螺栓處銹水
+  const dirt=k=>`float a=fbm(S*vec2(4.,3.)),b=vn(S*120.),st=fbm(vec2((vLP.z+vLP.x)*30.,vLP.y*1.3+vWP.x*.7));diffuseColor.rgb*=.86+.20*a+.07*b;
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(dot(diffuseColor.rgb,vec3(.34)))*1.25+vec3(.02,.03,.025),.22*smoothstep(.45,.75,fbm(S*vec2(7.,2.)+vWP.x)));
+    diffuseColor.rgb*=1.-.26*smoothstep(.52,.80,st);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.13,.115,.085),smoothstep(${k},.0,vLP.y)*(.22+.60*fbm(S*vec2(16.,20.))));
+    float sc=vn(vec2((vLP.z+vLP.x)*14.+vLP.y*55.,vLP.y*230.+vWP.x*3.));diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.2+.035,.40*smoothstep(.84,.97,sc)*smoothstep(.45,.7,fbm(S*3.+vWP.x)));
+    float ch=fbm(S*vec2(48.,52.)+vWP.x*.3);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.075,.05),.75*smoothstep(.81,.86,ch));`;
+  return GLRM={paint:gloss(wearMat({roughness:.56,metalness:0,side:THREE.DoubleSide},dirt('.10'),'glare'),.026,.20,0,'glare'),steel:gloss(wearMat({roughness:.42,metalness:.5},`float a=fbm(S*vec2(30.,30.));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.16,.065,.028),smoothstep(.42,.70,a)*.8);`,'glbolt'),.06,.40,0,'glbolt')};}
+function antiGlare(type='土城',{lod=0}={}){const G=GLARE[type],B=type.startsWith('南港'),{w,h,sh}=G,A=new MB(),K=new MB(),cp=hex(G.plate),cs=hex(G.stand),y0=sh+.004,TOP=y0+h,R=.046;
+  const outline=(r,y,hh,ww,n)=>{const P=[];for(const [cx,cy,a0] of [[ww/2-r,y+hh-r,0],[-ww/2+r,y+hh-r,1],[-ww/2+r,y+r,2],[ww/2-r,y+r,3]])for(let i=0;i<=n;i++){const q=(a0+i/n)*Math.PI/2;P.push([cx+r*Math.cos(q),cy+r*Math.sin(q),Math.cos(q),Math.sin(q)]);}return P;};
+  // 面板:us=[u,深度,明暗],vs=[v0,v1] 列;dep(u,v) 可再挖溝。兩面都做
+  const quad=(p,n,c,flip)=>{const b=A.p.length/3;for(const q of p){A.p.push(...q);A.n.push(...n);A.u.push(q[0],q[1]);A.c.push(...c);}flip?A.i.push(b,b+2,b+1,b,b+3,b+2):A.i.push(b,b+1,b+2,b,b+2,b+3);};
+  const cut=(x,r,W)=>{const d=Math.max(0,Math.abs(x)-(W/2-r));return r-Math.sqrt(Math.max(0,r*r-d*d));};
+  const flute=(W,y,H,r,us,rows,z,col)=>{for(const s of [1,-1])for(let j=1;j<us.length;j++){const [ua,da,ka=1]=us[j-1],[ub,db]=us[j],N=(Math.abs(ua-.5)>.34||Math.abs(ub-.5)>.34)?3:1;for(let m=0;m<N;m++){const f=m/N,g=(m+1)/N,x0=(ua+(ub-ua)*f-.5)*W*s,x1=(ua+(ub-ua)*g-.5)*W*s,z0=z+da+(db-da)*f,z1=z+da+(db-da)*g;if(Math.abs(x1-x0)<1e-6)continue;const c0=cut(x0,r,W),c1=cut(x1,r,W),sl=(z1-z0)/(x1-x0),l=Math.hypot(1,sl);
+    for(const [v0,v1] of rows){const lo=k=>Math.max(y+k,y+v0*H),hi=k=>Math.min(y+H-k,y+v1*H);quad([[x0,lo(c0),z0*s],[x1,lo(c1),z1*s],[x1,hi(c1),z1*s],[x0,hi(c0),z0*s]],[-sl/l*1,0,s/l],col.map(c=>c*ka),false);}}}};
+  // 平面挖溝:xs、ys 為格線,groove(i,j) 為真的格子凹下去,四周補溝壁
+  const grid=(W,y,H,r,xs,ys,groove,z,d,col)=>{for(const s of [1,-1]){const X=xs.map(u=>(u-.5)*W*s),Y=ys.map(v=>y+v*H),dz=(i,j)=>(z-(groove(i,j)?d:0))*s;for(let i=0;i<X.length-1;i++)for(let j=0;j<Y.length-1;j++){const g=groove(i,j),c0=cut(X[i],r,W),c1=cut(X[i+1],r,W),a=k=>Math.max(Y[j],y+k),b=k=>Math.min(Y[j+1],y+H-k),q=dz(i,j),c=g?mul(col,.10):col;if(b(c0)<=a(c0)&&b(c1)<=a(c1))continue;quad([[X[i],a(c0),q],[X[i+1],a(c1),q],[X[i+1],Math.max(a(c1),b(c1)),q],[X[i],Math.max(a(c0),b(c0)),q]],[0,0,s],c,s<0);
+      if(g){const o=z*s,w0=mul(col,.13);quad([[X[i],Y[j],q],[X[i],Y[j],o],[X[i],Y[j+1],o],[X[i],Y[j+1],q]],[1,0,0],w0);quad([[X[i+1],Y[j],q],[X[i+1],Y[j],o],[X[i+1],Y[j+1],o],[X[i+1],Y[j+1],q]],[-1,0,0],w0);}}}};
+  // 滾圓的外框:沿外形連續掃掠
+  const rim=(P,ro,rz,col)=>{const M=lod?4:10,b=A.p.length/3,n=P.length;for(let i=0;i<=n;i++){const [x,y,nx,ny]=P[i%n];for(let j=0;j<=M;j++){const q=j/M*Math.PI*2,c=Math.cos(q),e=Math.sin(q);A.p.push(x+nx*(c-1)*ro,y+ny*(c-1)*ro,e*rz);const l=Math.hypot(c/ro,e/rz);A.n.push(nx*c/ro/l,ny*c/ro/l,e/rz/l);A.u.push(0,0);A.c.push(...col);if(i&&j){const k=b+i*(M+1)+j;A.i.push(k,k-1,k-M-1,k-1,k-M-2,k-M-1);}}}};
+  const solid=(P,d,col)=>A.prism(P.map(p=>[p[0],p[1]]),d,col,new THREE.Matrix4().makeTranslation(0,0,-d/2));
+  const nut=(x,y,z,s,stud)=>{if(lod)return;const c=[.40,.36,.31];K.tube([x,y,z],[x,y,z+s*.0025],.0115,mul(c,.8),16);K.tube([x,y,z+s*.0025],[x,y,z+s*.0095],.0078,c,6);if(stud)K.tube([x,y,z+s*.0095],[x,y,z+s*.026],.0044,mul(c,.85),10);};
+  // 上板
+  const po=outline(R,y0,h,w,lod?3:9);solid(outline(R-.002,y0+.002,h-.004,w-.004,lod?3:7),.007,mul(cp,.55));rim(po,.0085,.0165,mul(cp,1.14));
+  if(B)flute(w-.008,y0+.004,h-.008,R-.004,[[0,.004],[.10,.004],[.125,.0115,1.42],[.165,.0115,1.22],[.19,.004],[.235,.004],[.26,.0115,1.42],[.30,.0115,1.22],[.325,.004],[.46,.004],[.475,.0095,1.36],[.525,.0095,1.18],[.54,.004],[.675,.004],[.70,.0115,1.42],[.74,.0115,1.22],[.765,.004],[.81,.004],[.835,.0115,1.42],[.875,.0115,1.22],[.90,.004],[1,.004]],[[0,.331],[.338,.662],[.669,1]],0,cp);
+  else{const xs=[0,.10,.186,.210,.42,.606,.630,.95,1],ys=[0,.055,.10,.458,.470,.548,.585,.936,.948,1];grid(w-.008,y0+.004,h-.008,R-.004,xs,ys,(i,j)=>((i===2||i===5)&&(j===2||j===1||j===3||j===6||j===7))||(j===3&&(i===4))||(j===7&&(i===4||i===6)),.0085,.0060,cp);
+    for(const s of [1,-1])for(const v of [.098,.600])for(const u of [.315,.755])nut((u-.5)*w*s,y0+v*h,.0085*s,s,false);}
+  // 立座:豎板
+  const sw=w-.006;solid(outline(.004,.010,sh-.010,sw,2),B?.008:.009,mul(cs,B?.8:.95));
+  if(B)flute(sw,.010,sh-.010,.004,[[0,.0045],[.12,.0045],[.145,.0115,1.40],[.185,.0115,1.2],[.21,.0045],[.46,.0045],[.54,.0045],[.70,.0045],[.725,.0115,1.40],[.765,.0115,1.2],[.79,.0045],[.88,.0045],[.895,.008,1.05],[.93,.008,.95],[.945,.0045],[1,.0045]],[[0,1]],0,cs);
+  else grid(sw,.010,sh-.010,.004,[0,.205,.216,.755,.766,1],[0,1],i=>i===1||i===3,.0085,.004,cs);
+  A.box(.20,.10,.007,0,sh+.01,0,mul(cs,.7));
+  for(const s of [1,-1])for(const [u,v] of [[.30,.735],[.30,.475],[.70,.735],[.70,.475]])nut((u-.5)*w*s,sh*v,.0085*s,s,B);
+  // 兩側三角撐板,斜邊為圓滾厚邊
+  const gx=-.010,top=sh*.965,run=.158;for(const s of [1,-1]){const M4=new THREE.Matrix4().makeRotationY(-s*Math.PI/2).setPosition(gx*s+s*.0035,0,0);A.prism([[.004,.010],[run,.010],[run,.022],[.014,top-.01],[.004,top-.01]],.007,mul(cs,.92),M4);
+    const a=new THREE.Vector3(gx*s,top-.012,s*.014),b=new THREE.Vector3(gx*s,.016,s*(run+.002)),d=b.clone().sub(a),L=d.length(),g=new THREE.CapsuleGeometry(.0245,L,lod?2:6,lod?6:16);g.scale(1,1,.62);A.add(g,mul(cs,1.22),new THREE.Matrix4().compose(a.add(b).multiplyScalar(.5),new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,-1,0),d.normalize()),new THREE.Vector3(1,1,1)));}
+  // 底板:圓角方板、微凸、四支化學錨栓
+  {const P=outline(.075,-.18,.36,.37,lod?3:9).map(p=>[p[0],p[1]]),m=new THREE.Matrix4().makeRotationX(-Math.PI/2);A.prism(P,.006,mul(cs,.88),m.clone().setPosition(0,.003,0),.003);}
+  if(!lod)for(const x of [-.128,.128])for(const z of [-.125,.125]){const c=[.42,.40,.36];K.tube([x,.011,z],[x,.0145,z],.0165,mul(c,.8),18);K.tube([x,.0145,z],[x,.0255,z],.0115,c,6);K.tube([x,.0255,z],[x,.034,z],.0062,mul(c,.85),12);}
+  // 依法線校正每個三角形的正反面(否則雙面材質會把受光面當成背光面)
+  {const P=A.p,N=A.n,I=A.i;for(let i=0;i<I.length;i+=3){const a=I[i]*3,b=I[i+1]*3,c=I[i+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2];if((uy*vz-uz*vy)*(N[a]+N[b]+N[c])+(uz*vx-ux*vz)*(N[a+1]+N[b+1]+N[c+1])+(ux*vy-uy*vx)*(N[a+2]+N[b+2]+N[c+2])<0){const k=I[i+1];I[i+1]=I[i+2];I[i+2]=k;}}}
+  const turn=new THREE.Matrix4().makeRotationY(Math.PI/2),M=glareMats(),o=[[A.geo().applyMatrix4(turn),M.paint]];if(!lod)o.push([K.geo().applyMatrix4(turn),M.steel]);return o;}
 /* ───────── 車子(原創設計四門轎跑,非任何廠牌) ─────────
    +x 右、+y 上、-z 車頭;原點在地面、兩軸正中間。全長 4.68、寬 1.85、高 1.46、軸距 2.80 公尺。 */
 const pch=P=>{const n=P.length,d=[],m=[];for(let i=0;i<n-1;i++)d.push((P[i+1][1]-P[i][1])/(P[i+1][0]-P[i][0]));m[0]=d[0];m[n-1]=d[n-2];for(let i=1;i<n-1;i++)m[i]=d[i-1]*d[i]<=0?0:2*d[i-1]*d[i]/(d[i-1]+d[i]);
@@ -2394,6 +2441,11 @@ const DM={
 //DRUM0
  防撞桶:{info:'國道 3 號各出口分流端・高 1.07 m・凹槽反光帶、提把、注水塞、外擴底座・附黃黑斜紋混凝土鼻端',sunZ:0,shadow:6,light:{sun:2.7,hemi:2.35,sky:0xe9effa,gnd:0x74766c,dir:[-.30,.80,.30]},build(g){return goreDemo(g);},
   views:{街景土城:['土城',dexit(...GC.t,54,-8)],街景新店:['新店',dexit(...GC.x,-12.5,-6)],近看:['土城',()=>{nightOn(false);near(-1.0,1.35,2.3,0,.60,0);}],桶頂特寫:['土城',()=>{nightOn(false);near(.12,1.55,1.15,.12,.98,.1);}],反光帶特寫:['土城',()=>{nightOn(false);near(-.55,.75,.72,-.25,.62,.1);}],底座特寫:['土城',()=>{nightOn(false);near(-.9,.5,1.1,-.25,.14,.1);}],舊桶近看:['新店',()=>{nightOn(false);near(-1.3,1.4,2.6,0,.65,-.2);}],黃黑鼻端:['新店',()=>{nightOn(false);near(3.4,1.7,2.4,.9,.45,-.9);}],夜間車燈:['新店',()=>{near(-1.0,1.25,9,0,.9,-.4);nightOn(true);}]}},
+ 防眩板:{info:'國道 3 號中央分隔島・土城型高 1.10 m、南港型高 0.88 m・滾圓外框、溝槽、三角撐板、錨栓皆為實體',sunZ:0,shadow:9,light:{sun:2.9,hemi:2.1,sky:0xe9effa,gnd:0x74766c,dir:[-.72,.60,.14]},build(g){g.position.z=0;const mt=mats.g.clone();mt.color.setRGB(.62,.60,.55);const out={};
+   for(const [k,L,X,types] of [['土城',4.58,[-12.6,-10.55,-8.5,-6.45,-4.53,-2.27,-.1,2.05,4.2,6.3,8.4],['土城']],['南港',9.25,[-10.6,-9,-7.4,-6.4,-4.9,-3.24,-1.56,0,1.63,3.18,4.65,5.2,6.7,8.3,9.9,11.5,13.1],['南港']],['深綠',4.58,[-12.6,-10.55,-8.5,-6.45,-4.53,-2.27,-.1,2.05,4.2,6.3,8.4],['深綠']]]){const S=new THREE.Group();for(const i of [-3,-2,-1,0,1,2]){const b=createConcreteBarrier({sections:[{len:8.4,holes:[1.55,4.55,7.45],mat:mt}]});b.position.set(i*8.41+(k==='南港'?-1.0:-4.45+8.41),0,.38);S.add(b);}
+    const parts=antiGlare(types[0]);for(const [q,m] of parts){const e=new THREE.InstancedMesh(q,m,X.length);X.forEach((x,i)=>e.setMatrixAt(i,new THREE.Matrix4().makeRotationY(.175+.03*Math.sin(i*7.3)).setPosition(x,.813,0)));e.castShadow=e.receiveShadow=true;e.frustumCulled=false;S.add(e);}g.add(S);out[k]=S;}
+   g.add(plane(90,.15,0,.002,1.0,new THREE.MeshStandardMaterial({color:0xb98a35,roughness:.8})),plane(90,90,0,-.002,0,(()=>{const a=asp.clone();a.color.setRGB(.42,.42,.44);return a;})()));return out;},
+  views:(()=>{const T=(a,p,f)=>dexit(0,2.43,4.58,a,p,f),N=(a,p,f)=>dexit(0,2.64,9.25,a,p,f),sh=f=>()=>{f();sun.intensity=.25;hemi.intensity=3.5;scene.background.set(0x20231f);};return{街景土城:['土城',sh(T(-57,-6,15))],街景土城二:['土城',sh(T(-45,-9,18))],街景土城側:['土城',sh(T(-28,-12,30))],街景南港:['南港',N(28,-7,15)],街景南港二:['南港',N(19,-9,15)],街景南港側:['南港',N(-12,-10,25)],街景南港遠:['南港',N(48,-5,50)],近看土城型:['土城',()=>{nightOn(false);near(-1.6,1.75,1.7,0,1.32,0);}],近看南港型:['南港',()=>{nightOn(false);near(-1.6,1.7,1.7,0,1.25,0);}],深綠舊款:['深綠',()=>{nightOn(false);near(-3.4,1.9,2.6,-2.27,1.3,0);}],底座特寫:['土城',()=>{nightOn(false);near(-.75,1.25,.75,-.1,.98,.02);}],板面特寫:['土城',()=>{nightOn(false);near(-.75,1.85,.45,-.1,1.62,0);}],板頂側看:['南港',()=>{nightOn(false);near(-.62,1.98,.62,0,1.60,0);}],沿路看:['南港',()=>{nightOn(false);near(-9.5,2.0,3.0,1,1.2,0);}]};})()},
  菱形警示牌:{info:'國道 3 號各出口分流端・邊長 0.40 m・九顆橘色反光片・小太陽能板・黃黑斜紋立柱',sunZ:0,shadow:6,light:{sun:2.7,hemi:2.35,sky:0xe9effa,gnd:0x74766c,dir:[-.30,.80,.30]},build(g){return goreDemo(g);},
   views:{街景土城:['土城',dexit(...GC.t,47,-6)],街景新店:['新店',dexit(...GC.x,-12.5,-6)],正面近看:['土城',()=>{nightOn(false);near(GD.t[0]-.35,1.75,GD.t[1]+1.35,GD.t[0],1.62,GD.t[1]);}],反光片特寫:['土城',()=>{nightOn(false);near(GD.t[0]-.10,1.70,GD.t[1]+.34,GD.t[0],1.64,GD.t[1]);}],背面:['土城',()=>{nightOn(false);near(GD.t[0]+.55,1.8,GD.t[1]-1.2,GD.t[0],1.6,GD.t[1]);}],太陽能板:['土城',()=>{nightOn(false);near(GD.t[0]-.35,2.35,GD.t[1]+.55,GD.t[0],1.94,GD.t[1]);}],斜紋立柱:['土城',()=>{nightOn(false);near(GD.t[0]-.5,1.0,GD.t[1]+1.0,GD.t[0],.75,GD.t[1]);}],夜間車燈:['新店',()=>{near(-1.0,1.25,9,0,1.2,-.4);nightOn(true);}]}},
 //DRUM1
