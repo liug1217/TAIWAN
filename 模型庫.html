@@ -1074,38 +1074,55 @@ void surf(vec2 p,out vec3 col,out float hgt){
  vec2 q=p+vec2(uSeed*37.7,uSeed*11.3);float T=uDip,y0=T*.295;
  float grain=vn(q*420.)*.6+vn(q*900.)*.4,mid=fbm(q*34.),big=fbm(q*1.6),b2=fbm(q*vec2(5.,3.5)),t=(p.y-y0)/(v3-y0);
  float st=fbm(vec2(q.x*9.,q.y*.8)),s2=vn(vec2(q.x*55.+vn(q*8.)*1.5,q.y*2.)),s3=vn(vec2(q.x*170.,q.y*6.)),ed=(fbm(vec2(q.x*3.,3.))-.5)*.03+(fbm(vec2(q.x*24.,5.))-.5)*.026;
- vec3 c=mix(lin(vec3(96,92,83)),lin(vec3(74,66,63)),T);
- c*=max(.25,1.+(st-.5)*.62+(s2-.5)*.20+(s3-.5)*.14+(big-.5)*.80+(b2-.5)*.75+(fbm(q*vec2(13.,11.))-.5)*.60);
- c*=1.-.24*smoothstep(.45,.96,t+(s2-.5)*.25);c*=mix(.76,1.,smoothstep(v2-.05,v2+.03,p.y));
- // 淺色水痕:只在局部成束
- float ru=smoothstep(.60,.82,vn(vec2(q.x*2.1,q.y*.35+3.)))*smoothstep(.42,.80,vn(vec2(q.x*34.,q.y*2.4)))*(.35+.65*vn(q*vec2(60.,14.)));
- c=mix(c,lin(vec3(158,146,132)),ru*.36);
- // 局部洗白、灰白斑
- float pl=smoothstep(.64,.80,fbm(q*vec2(2.2,3.1)+17.))*smoothstep(.38,.62,fbm(q*vec2(26.,19.)));c=mix(c,lin(vec3(146,139,125)),pl*.30);
- // 底部:一般段是模板踢腳,高架段是濺起的灰土
+ // 表面只有兩種東西:露出的灰白混凝土(帶骨料斑點),和長在上面、邊緣毛毛的黑黴。黴的濃淡由上而下不同
+ float pa=fbm(q*vec2(1.5,2.1)+3.),pb=fbm(q*vec2(7.,5.5)+11.),pc=fbm(q*vec2(31.,24.)+5.),pd=vn(q*210.)*.6+vn(q*430.)*.4;
+ float ol=mix(.35+.65*h11(uSeed*3.7+.3),.12,T);
+ vec3 bare=mix(lin(vec3(134,128,117)),lin(vec3(126,122,115)),T)*(.72+.34*pb+.30*pc);
+ vec3 alg=mix(mix(lin(vec3(56,54,51)),lin(vec3(62,53,38)),ol),lin(vec3(96,86,70)),uCrack*.98)*(.62+.50*pb+.34*s2);
+ // 黴量:中段最重,底部被沖刷變淡;高架段頂緣下方一條紫黑
+ float prof=mix(smoothstep(.16,.44,t+ed*3.)*(1.-.14*smoothstep(.80,1.,t)),smoothstep(.02,.34,t+ed*3.)*(1.-.10*smoothstep(.86,1.,t)),T);
+ float mo=prof*1.02+(pa-.47)*1.15+(pb-.47)*.95+(st-.5)*mix(.55,.22,T)+(pc-.47)*.60-.16-uCrack*.10+uCrack*.34*(1.-smoothstep(.16,.44,t));
+ float am=smoothstep(mix(.06,.10,T),mix(.90,.88,T),mo+(pd-.5)*.46+(st-.5)*.25);
+ vec3 c=mix(bare,alg,am*.93);
+ // 黴裡透出的骨料白點、直向拉長的地衣斑,靠頂緣最多
+ float fl=smoothstep(.70,.80,vn(q*mix(vec2(74.,38.),vec2(118.,82.),T))+(pd-.5)*.35)*smoothstep(.34,.60,fbm(q*vec2(4.5,1.5)+29.));
+ c=mix(c,mix(lin(vec3(170,161,140)),lin(vec3(150,146,136)),T)*(.72+.5*pd),fl*(.16+.30*smoothstep(.35,.95,t))*am);
+ c*=1.+(pd-.5)*.62;
+ // 由頂緣往下流的白色析出物:寬窄不一、邊緣破碎、長短不同
+ for(int i=0;i<5;i++){float f=float(i)+uSeed*9.3,x=(float(i)+h11(f*2.7))*uLen/5.,len=mix(.22,.95,h11(f*6.1)),w=mix(.016,.060,pow(h11(f*4.3),1.6))*(.55+.9*vn(vec2(p.y*9.,f)));
+  float dx=abs(p.x-x-(fbm(vec2(p.y*3.,f))-.5)*.14)+(pc-.47)*.050+(pd-.5)*.016,a=(1.-smoothstep(w*.35,w,dx))*smoothstep(1.-len-.10,1.-len+.16,t)*step(.30,h11(f*8.9));
+  a*=smoothstep(.20,.46,vn(vec2(p.x*30.,p.y*11.+f)))*.5+.5*a;c=mix(c,lin(vec3(172,169,158))*(.72+.5*pd),a*mix(.34,.74,T));}
+ // 直向細流痕(深、淺各一組)
+ float sd=smoothstep(.60,.86,vn(vec2(q.x*46.+(pb-.5)*2.,q.y*1.3)))*smoothstep(.25,.8,t);c*=1.-.34*sd;
+ c=mix(c,bare*1.05,.22*smoothstep(.66,.90,vn(vec2(q.x*63.+9.,q.y*1.9)))*smoothstep(.2,.6,t));
+ c*=mix(1.,.72,T*(1.-uCrack)*smoothstep(.86,.93,t+(pb-.5)*.08)*(1.-smoothstep(.97,1.,t)));c*=mix(.80,1.,smoothstep(v2-.05,v2+.03,p.y));
+ // 底部:濺起的灰土與模板踢腳
  float kick=(1.-smoothstep(v1-.004,v1+.006,p.y+ed*.35))*(1.-T);
- vec3 k=lin(vec3(138,132,116))*(.72+.60*fbm(q*vec2(5.,18.)))*(1.-.45*smoothstep(.55,.75,fbm(q*vec2(3.,11.)+8.)));
- c=mix(c,k,kick*.85);
- float du=(1.-smoothstep(0.,mix(.05,.17,T)+.10*vn(vec2(q.x*4.,7.)),p.y-y0-(1.-T)*v1))*(1.-kick);c=mix(c,lin(vec3(136,127,111)),du*(.25+.45*vn(vec2(q.x*30.,q.y*18.))));
- // 高架段的砂漿縫:寬窄不一、斷斷續續,上半常是黑縫
- for(int i=0;i<6;i++){float f=float(i)+uSeed*7.,x=(float(i)+.5+(h11(f*3.1)-.5)*.75)*uLen/6.;
-  float dx=abs(p.x-x-(fbm(vec2(p.y*4.5,f))-.5)*.11),w=.006+.016*vn(vec2(p.y*22.,f*3.)),on=step(.16,h11(f*5.3))*T;
-  float a=(1.-smoothstep(w*.65,w,dx+(vn(q*160.)-.5)*.006))*smoothstep(.18,.34,vn(vec2(p.y*6.,f*9.)));
-  float dk=step(.6,h11(f*7.7))*smoothstep(.42,.55,t);
-  c=mix(c,lin(vec3(178,169,150))*(.75+.4*vn(q*90.)),a*on*(1.-dk)*.86);c*=1.-a*on*dk*.8;
-  c=mix(c,lin(vec3(150,141,126)),on*(1.-smoothstep(.01,.085,dx))*vn(vec2(q.x*70.,q.y*5.))*.20);}
+ c=mix(c,lin(vec3(136,129,112))*(.66+.55*fbm(q*vec2(5.,18.))+.3*(pd-.5)),kick*mix(.80,.12,uCrack));
+ float du=(1.-smoothstep(0.,mix(.07,.15,T)+.10*vn(vec2(q.x*4.,7.)),p.y-y0-(1.-T)*v1))*(1.-kick);c=mix(c,lin(vec3(122,117,106))*(.7+.6*pd),du*(.30+.45*vn(vec2(q.x*30.,q.y*18.))));
+ // 高架段少數幾道砂漿縫,多半斷斷續續
+ for(int i=0;i<4;i++){float f=float(i)+uSeed*7.,x=(float(i)+.5+(h11(f*3.1)-.5)*.75)*uLen/4.;
+  float dx=abs(p.x-x-(fbm(vec2(p.y*4.5,f))-.5)*.10),w=.004+.011*vn(vec2(p.y*22.,f*3.)),on=step(.50,h11(f*5.3))*T;
+  float a=(1.-smoothstep(w*.5,w,dx+(vn(q*160.)-.5)*.010))*smoothstep(.30,.52,vn(vec2(p.y*7.,f*9.)));
+  float dk=step(.45,h11(f*7.7));c=mix(c,lin(vec3(158,152,138))*(.75+.4*vn(q*90.)),a*on*(1.-dk)*.66);c*=1.-a*on*dk*.72;}
  // 一般段:細裂紋與擦撞的橫向刮痕
  for(int i=0;i<2;i++){float f=float(i)+uSeed*5.,yy=v2-.02+.30*h11(f*2.3),x=uLen*h11(f*4.9),L=.10+.34*h11(f*6.1),dy=abs(p.y-yy-(p.x-x)*(h11(f)-.5)*.10-(vn(vec2(p.x*9.,f))-.5)*.012);
   float a=(1.-smoothstep(.001,.005+.012*vn(vec2(p.x*30.,f)),dy))*(1.-smoothstep(L*.6,L,abs(p.x-x)))*smoothstep(.35,.6,vn(vec2(p.x*42.,p.y*160.)));c=mix(c,lin(vec3(168,163,150)),a*.34*(1.-T));}
  // 頂面:較淺,夾黑色苔漬
- float top=smoothstep(v3-.012,v3+.010,p.y+ed);vec3 cT=lin(vec3(122,114,98))*(1.+(fbm(q*9.)-.5)*.7);cT=mix(cT,lin(vec3(62,58,49)),smoothstep(.44,.66,fbm(q*vec2(5.,7.)+4.))*.7);c=mix(c,cT,top);
- col=c*(.74+.52*grain)*(.80+.40*mid);
+ float top=smoothstep(v3-.012,v3+.010,p.y+ed);vec3 cT=lin(vec3(146,136,116))*(.70+.42*fbm(q*9.)+.34*pc);cT=mix(cT,lin(vec3(66,60,48)),smoothstep(.46,.62,fbm(q*vec2(5.,7.)+4.)+(pd-.5)*.16)*.74);c=mix(c,cT,top);
+ c*=1.-uCrack*(.36-.16*pb)*(1.-smoothstep(v2-.06,v2+.10,p.y+(pb-.47)*.16));
+ col=c*(.78+.44*grain)*(.84+.32*mid);
  vec3 hd=abs(vec3(p.x)-uHole);float hx=min(hd.x,min(hd.y,hd.z));col*=1.-.35*kick*(1.-smoothstep(.17,.32,hx+(mid-.5)*.12));
  float pt=max(pits(q,.030,.34,.0012,.0042),pits(q+7.,.012,.22,.0007,.0019));col*=1.-pt*.40;
- hgt=grain*.6+mid*1.7-pt*1.8+big*1.1;
+ hgt=grain*.9+mid*1.7-pt*1.8+big*1.1+fl*.35-am*.25*pd;
 }`+WALL.slice((()=>{const a=WALL.indexOf('void surf(');let i=WALL.indexOf('{',a),d=0;for(;i<WALL.length;i++){if(WALL[i]==='{')d++;if(WALL[i]==='}'&&!--d)break;}return i+1;})());
-function agedWall(kind,seed,len,holes=[-9,-9,-9]){const t=bake(TEXW,1024,len,VT,WALL2,1.0,{uSeed:{value:seed},uLen:{value:len},uDip:{value:kind==='高架'?1:0},uCrack:{value:0},uHole:{value:new THREE.Vector3(...holes)}});
-  return new THREE.MeshStandardMaterial({...t,roughness:.97,metalness:0,vertexColors:true,normalScale:new THREE.Vector2(.7,.7)});}
+function agedWall(kind,seed,len,holes=[-9,-9,-9]){const t=bake(TEXW,1024,len,VT,WALL2,1.0,{uSeed:{value:seed},uLen:{value:len},uDip:{value:kind.startsWith('高架')?1:0},uCrack:{value:kind.endsWith('淺')?1:0},uHole:{value:new THREE.Vector3(...holes)}});
+  const T=kind.startsWith('高架')?'1.':'0.',m=new THREE.MeshStandardMaterial({...t,roughness:.97,metalness:0,vertexColors:true,normalScale:new THREE.Vector2(.9,.9)});m.customProgramCacheKey=()=>'aged-'+kind;m.color.setScalar(kind.endsWith('淺')?1.75:kind==='一般'?1.3:1.1);
+  m.onBeforeCompile=s=>{s.vertexShader='varying vec2 vBW;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n{float h=0.;\n#ifdef USE_INSTANCING\nh=fract(sin(dot(floor(instanceMatrix[3].xz*3.),vec2(12.9898,78.233)))*43758.5453);\n#endif\nvBW=vec2(uv.x*8.4+floor(h*211.)*9.7,uv.y*'+VT.toFixed(4)+');}');
+   s.fragmentShader='varying vec2 vBW;\n'+NOISE+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+{vec2 P=vBW;float a=fbm(P*vec2(.55,1.3)),b=fbm(P*vec2(2.3,3.1)+31.),l=dot(diffuseColor.rgb,vec3(.3,.6,.1));float k=(a-.47)*1.5+(b-.47)*.9;
+    diffuseColor.rgb*=1.+clamp(k,-.42,.46);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(l)*mix(vec3(1.10,1.0,.80),vec3(.98,1.0,1.03),smoothstep(.35,.62,fbm(P*vec2(.21,.5)+70.))),.45);
+    float w=smoothstep(.62,.78,fbm(vec2(P.x*1.15,P.y*.7)+55.))*smoothstep(.40,.62,fbm(P*vec2(15.,7.)));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.33,.315,.275),w*${T==='1.'?'.34':'.26'});}`);};return m;}
 /* 接縫:乾掉的灰白砂漿,邊緣不齊;高架段上半部脫落成黑縫 */
 function mortarJoint(kind){const A=new MB(),hi=kind==='高架',r=rng(hi?31:32),n=PROFILE.length,Q=[];for(let i=1;i<n;i++){const a=PROFILE[i-1],b=PROFILE[i],m=Math.max(1,Math.ceil(Math.hypot(b.y-a.y,b.s-a.s)/.02));for(let k=0;k<m;k++){const t=k/m;Q.push([a.s+(b.s-a.s)*t,a.y+(b.y-a.y)*t,a.ns+(b.ns-a.ns)*t,a.ny+(b.ny-a.ny)*t]);}}
   const o=A.p.length/3,w=Q.map(()=>[.010+.010*r(),.010+.010*r()]);let g=0;Q.forEach(([s,y,ns,ny],i)=>{const gap=hi&&y>.50&&y<.80&&s<.3;g=gap?0:.8+.4*r();for(const u of [-1,-.5,.5,1]){const d=gap?-.02:Math.abs(u)<1?.006:-.006,l=gap?.10:g;A.p.push(u*(u<0?w[i][0]:w[i][1]),y+ny*d,-(s+ns*d));A.n.push(u*.3,ny,-ns);A.u.push(0,0);A.c.push(.40*l,.375*l,.315*l);}});
@@ -1119,25 +1136,28 @@ const PR={Y:1.119,Z:-.34,r:.070,base:.813,pitch:2.8,col:[[.45,.462,.425],[.74,.7
 let RAILM={};function railMat(st=0){if(RAILM[st])return RAILM[st];
   const m=new THREE.MeshStandardMaterial({vertexColors:true,roughness:[.74,.62,.50,.36][st],metalness:[.05,.02,.18,.34][st]});m.customProgramCacheKey=()=>'rail2-'+st;
   const body=[
-   // 0 舊灰:上緣乾淨偏米色,下半直向黑黴,成片分布
-   `float pt=smoothstep(.34,.66,fbm(vec2(X*.9,3.)));float sk=vn(vec2(X*26.,A*1.1)),s2=vn(vec2(X*75.,A*2.2));
-    diffuseColor.rgb*=.90+.16*fn+.10*lo;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.74,.745,.66),.72*smoothstep(.15,.85,U));
-    float mo=smoothstep(.40,.74,.46*sk+.20*s2+.52*pt+.22*(-U)+.06);mo*=1.-.85*smoothstep(.30,.80,U);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.105,.088),mo*.74);
-    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.06,.062,.05),.55*smoothstep(-.70,-.98,U));`,
-   // 1 白漆剝落:順著管身的刮痕,局部露出粉褐底漆與鏽
-   `float sc=vn(vec2(X*5.,A*16.)),s2=vn(vec2(X*16.,A*44.)),pa=fbm(vec2(X*1.5,A*1.6+5.));diffuseColor.rgb*=.90+.12*fn+.08*lo;
-    float pe=smoothstep(.50,.64,.55*pa+.30*sc+.18*s2);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.47,.40,.33)*(.75+.4*s2),pe*.40);
-    float ru=smoothstep(.60,.74,fbm(vec2(X*3.1,A*2.5+9.)))*smoothstep(-.2,.5,U);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.20,.095),ru*.34);
-    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.10,.09),.62*smoothstep(.66,.80,fbm(vec2(X*2.3+40.,A*3.)))*smoothstep(.1,-.7,U));`,
-   // 2 藍灰:面很乾淨,只有底緣一排黑黴
-   `diffuseColor.rgb*=.93+.10*fn+.07*lo;float e=vn(vec2(X*30.,1.))*.5+vn(vec2(X*9.,7.))*.5;float mo=smoothstep(-.18-.45*e,-.72-.1*e,U)*(.35+.65*smoothstep(.30,.62,fbm(vec2(X*1.7,2.))));
-    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.055,.062,.055),mo*.88);diffuseColor.rgb*=.92+.14*U;`,
-   // 3 銀亮:細微汙點與底緣灰塵
-   `diffuseColor.rgb*=.95+.07*fn+.05*lo;diffuseColor.rgb*=1.-.62*smoothstep(.05,-.75,U)*(.5+.5*vn(vec2(X*13.,3.)));diffuseColor.rgb*=1.-.20*smoothstep(.70,.86,fbm(vec2(X*4.,A*3.)));`][st];
+   // 0 舊灰:底色灰綠,整支罩著霧狀黑黴,只有頂面一道被雨洗淨;黴點邊緣是散開的顆粒
+   `float gr=vn(vec2(X*210.,A*26.))*.6+vn(vec2(X*420.,A*55.))*.4,pt=fbm(vec2(X*1.1,A*.9+3.)),c1=fbm(vec2(X*9.,A*3.2)),c2=fbm(vec2(X*34.,A*9.)),sk=vn(vec2(X*31.,A*1.2));
+    diffuseColor.rgb*=.80+.20*c1+.16*gr;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.50,.515,.455),.55*smoothstep(.30,.92,U+(c1-.47)*.5));
+    float mo=.50+(pt-.47)*1.35+(c1-.47)*.95+(c2-.47)*.75+(sk-.5)*.24-.50*smoothstep(.05,.95,U)+.16*smoothstep(.1,-.6,U);float m1=smoothstep(.30,.88,mo+(gr-.5)*.34);
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.088,.094,.082),m1*.84);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.42,.43,.37),.34*smoothstep(.60,.74,c2+(gr-.5)*.2)*m1);
+    diffuseColor.rgb*=1.-.34*smoothstep(-.60,-.98,U);`,
+   // 1 白漆剝落:底色偏粉白,順著管身的細刮痕、上緣一段段鏽、底緣暗
+   `float gr=vn(vec2(X*190.,A*24.)),sc=vn(vec2(X*4.,A*30.)),s2=vn(vec2(X*13.,A*70.)),pa=fbm(vec2(X*1.5,A*1.6+5.)),c2=fbm(vec2(X*22.,A*8.));diffuseColor.rgb*=vec3(1.0,.985,.985)*(.84+.14*pa+.10*c2+.06*gr);
+    diffuseColor.rgb*=1.-.26*smoothstep(.56,.78,.6*sc+.4*s2)*smoothstep(.38,.6,pa);
+    float pe=smoothstep(.49,.60,.52*pa+.26*c2+.22*s2+(gr-.5)*.08);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.44,.385,.33)*(.7+.5*s2),pe*.52);
+    float rb=fbm(vec2(X*.85,A*1.2+9.)),ru=smoothstep(.50,.66,rb*.62+.30*sc+.14*c2)*smoothstep(-.15,.45,U)*(1.-.4*smoothstep(.93,1.,U));diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.50,.25,.115),vec3(.20,.085,.04),smoothstep(.55,.78,c2+.12*gr)),ru*.60);
+    float mo=smoothstep(.46,.70,fbm(vec2(X*3.1+40.,A*2.6))+(gr-.5)*.16+(c2-.47)*.5)*smoothstep(.35,-.55,U);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.105,.10,.088),mo*.66);diffuseColor.rgb*=1.-.22*smoothstep(-.3,-.95,U);`,
+   // 2 藍灰:面乾淨但有細微水漬與灰點,底緣一排往上暈開的黑黴
+   `float gr=vn(vec2(X*200.,A*25.))*.6+vn(vec2(X*410.,A*50.))*.4,c1=fbm(vec2(X*7.,A*2.6)),c2=fbm(vec2(X*30.,A*8.));diffuseColor.rgb*=.84+.15*c1+.11*c2+.08*gr;diffuseColor.rgb*=1.-.15*smoothstep(.62,.85,vn(vec2(X*41.,A*1.2)))*smoothstep(.7,-.2,U);
+    float e=vn(vec2(X*26.,1.))*.45+vn(vec2(X*8.,7.))*.55;float mo=smoothstep(-.02-.50*e,-.80,U+(c2-.47)*.55+(gr-.5)*.22)*(.40+.60*smoothstep(.34,.60,fbm(vec2(X*1.7,2.))));
+    diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.070,.076,.068),mo*.86);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.17,.175,.16),.42*smoothstep(.56,.70,fbm(vec2(X*2.4+13.,A*2.))+(c2-.47)*.45+(gr-.5)*.12));diffuseColor.rgb*=.93+.12*U;`,
+   // 3 銀亮:鍍鋅結晶細紋、灰塵與底緣髒
+   `float gr=vn(vec2(X*180.,A*22.)),c1=fbm(vec2(X*6.,A*2.4)),sp=vn(vec2(X*52.,A*7.));diffuseColor.rgb*=.86+.12*c1+.07*gr+.07*sp;diffuseColor.rgb*=1.-.62*smoothstep(.10,-.75,U+(c1-.47)*.6)*(.5+.5*vn(vec2(X*13.,3.)));diffuseColor.rgb*=1.-.28*smoothstep(.58,.78,fbm(vec2(X*4.,A*3.))+(gr-.5)*.10);`][st];
   m.onBeforeCompile=s=>{s.vertexShader='varying vec3 vRP,vRN;varying float vRS;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvRP=position;vRN=normal;vRS=0.;\n#ifdef USE_INSTANCING\nvRS=fract(sin(dot(floor(instanceMatrix[3].xz*4.),vec2(12.9898,78.233)))*43758.5453);\n#endif');
     s.fragmentShader='varying vec3 vRP,vRN;varying float vRS;\n'+NOISE+s.fragmentShader.replace('#include <color_fragment>',`#include <color_fragment>\n{vec3 N0=normalize(vRN);float X=vRP.x+vRS*190.+floor(vRP.x/2.8+.001)*17.3,U=N0.y,A=atan(N0.y,N0.z)+3.2,fn=vn(vec2(X*90.,A*9.)),lo=fbm(vec2(X*1.1,A*.7));
     if(vRP.y<1.045&&vRP.y>.5&&vRP.z>-.60){ // 支座:灰底,凹槽與下緣積塵
-      diffuseColor.rgb*=.90+.14*fbm(vRP.xy*28.+vRS*50.)+.08*fn;diffuseColor.rgb*=1.-.30*smoothstep(.55,.80,fbm(vec2(vRP.x*30.+vRS*80.,vRP.y*7.)))-.22*smoothstep(.85,.815,vRP.y);
+      {float g=vn(vRP.xy*260.+vRP.z*190.),b1=fbm(vRP.xy*16.+vRS*50.+vRP.z*9.);diffuseColor.rgb*=.78+.26*b1+.14*g;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.10,.10,.088),.55*smoothstep(.50,.72,b1+(g-.5)*.2+.10*smoothstep(.95,.82,vRP.y)));}diffuseColor.rgb*=1.-.30*smoothstep(.55,.80,fbm(vec2(vRP.x*30.+vRS*80.,vRP.y*7.)))-.22*smoothstep(.85,.815,vRP.y);
     }else if(vColor.r>.05){${body}}}`);};return RAILM[st]=m;}
 /* 鑄鐵支座,底面中心在 (x, base, Z) */
 function pipePost(A,x,c,far){const {Y,Z,r,base}=PR,H=Y-base-.02,W=y=>.0965-.0055*Math.min(1,y/H),F=y=>y<=.022?.100:.053+.047*Math.pow(1-Math.min(1,(y-.022)/.155),2.1),B=y=>y<=.022?.088:.050+.038*Math.pow(1-Math.min(1,(y-.022)/.155),2.1);
@@ -1164,9 +1184,11 @@ function pipeRail(far=false,style=0,dbl=0){const A=new MB(),{Y,Z,r,pitch}=PR,c=P
     pipePost(A,x0+px,mul(c,PR.post[style]),far);if(dbl&&i===1)pipePost(A,x0+px+(left?.92:-.92),mul(c,PR.post[style]*.97),far);}
   return[[A.geo(),railMat(style)]];}
 /* 管端:往下彎 90 度插進護欄頂。接在管端 x=0,往 -x 方向彎 */
-function pipeEnd(style=0){const A=new MB(),{Y,Z,r,base}=PR,c=PR.col[style],R=.20,P=[[.0035,Y,0]],K=28;for(let i=0;i<=16;i++){const t=i/16*Math.PI/2;P.push([-.05-R*Math.sin(t),Y-R+R*Math.cos(t),t]);}P.push([-.05-R,base-.28,Math.PI/2]);
-  P.forEach(([x,y,t],i)=>{for(let j=0;j<=K;j++){const a=j/K*6.28319,u=Math.cos(a),v=Math.sin(a),nx=u*-Math.sin(t),ny=u*Math.cos(t);A.p.push(x+nx*r,y+ny*r,Z+v*r);A.n.push(nx,ny,v);A.u.push(0,0);A.c.push(...c);if(i&&j){const q=i*(K+1)+j,o=q-K-1;A.i.push(o-1,q-1,o,o,q-1,q);}}});
-  A.tube([-.05-R,base-.01,Z],[-.05-R,base+.010,Z],r+.016,mul(c,.5),24,r+.004);return[[A.geo(),railMat(style)]];}
+function pipeEnd(style=0,red=false){const A=new MB(),{Y,Z,r,base}=PR,c=PR.col[style],R=.20,P=[[.0035,Y,0]],K=28;for(let i=0;i<=16;i++){const t=i/16*Math.PI/2;P.push([-.05-R*Math.sin(t),Y-R+R*Math.cos(t),t]);}P.push([-.05-R,base-.28,Math.PI/2]);
+  // red:街景 北上 25K+897 的長弧管端,噴紅漆
+  if(red){P.length=1;for(let i=0;i<=26;i++){const t=i/26*1.36;P.push([-.05-.80*Math.sin(t),Y-.56+.56*Math.cos(t),Math.atan2(.56*Math.sin(t),.80*Math.cos(t))]);}}
+  P.forEach(([x,y,t],i)=>{for(let j=0;j<=K;j++){const a=j/K*6.28319,u=Math.cos(a),v=Math.sin(a),nx=u*-Math.sin(t),ny=u*Math.cos(t);A.p.push(x+nx*r,y+ny*r,Z+v*r);A.n.push(nx,ny,v);A.u.push(0,0);{const h=.5+.5*Math.sin(i*2.3+j*1.1)*Math.sin(j*.9-i*.7),k=red?sst(-.02,-.34,x+(h-.5)*.24):0;A.c.push(c[0]+(.78-c[0])*k,c[1]+(.13-c[1])*k,c[2]+(.10-c[2])*k);}if(i&&j){const q=i*(K+1)+j,o=q-K-1;A.i.push(o-1,q-1,o,o,q-1,q);}}});
+  if(!red)A.tube([-.05-R,base-.01,Z],[-.05-R,base+.010,Z],r+.016,mul(c,.5),24,r+.004);return[[A.geo(),railMat(style)]];}
 
 /* ───────── 隧道 ─────────
    內壁:白漆到 4.6 m、綠帶 0.92~1.26 m、環狀施工縫每 12 m、上半部為燻黑的混凝土;燈具兩排。
@@ -1193,7 +1215,7 @@ function tunnelBody(fr){const V=()=>({p:[],n:[],u:[],c:[],i:[],e:[]}),w=V(),k=V(
   for(const p of fr){const A=p.A,n=A.length;if(p.X){pw=-1;pd=[];}const N=A.map((_,i)=>{const a=A[Math.max(0,i-1)],b=A[Math.min(n-1,i+1)],x=b[0]-a[0],y=b[1]-a[1],l=Math.hypot(x,y)||1;return[y/l,-x/l];});
     let b;if(!p.X){b=w.p.length/3;A.forEach((q,i)=>put(w,p,q[0],q[1],A,N[i][0],N[i][1]));if(pw>=0)link(w,pw,b,n);pw=b;}
     // 側步道:路緣石立面、斜角、頂面
-    const L=A[0][0],R=A.at(-1)[0],[xl,xr]=p.X||[L,R],h=p.h??1,U=[[1.60,.0,-.25,1],[1.28,.055,-.2,1],[1.17,.275,-.95,.35],[1.13,.305,-.5,.9],[.99,.315,0,1],[.965,.45,-1,.2],[.93,.475,-.5,.9],[-.03,.505,0,1]],W=[...U.map(([u,y,nx,ny])=>[(u<0?xl:L)+(u<0?u:u*.72),y*h,-nx,ny]),...U.map(([u,y,nx,ny])=>[(u<0?xr:R)-u,y*h,nx,ny]).reverse()];b=k.p.length/3;W.forEach(q=>put(k,p,q[0],q[1],A,q[2],q[3]));if(pk>=0){link(k,pk,b,8);link(k,pk+8,b+8,8);}pk=b;if(p.X)continue;
+    const L=A[0][0],R=A.at(-1)[0]-(p.nd||0),[xl,xr]=p.X||[L,R],h=p.h??1,U=[[1.60,.0,-.25,1],[1.28,.055,-.2,1],[1.17,.275,-.95,.35],[1.13,.305,-.5,.9],[.99,.315,0,1],[.965,.45,-1,.2],[.93,.475,-.5,.9],[-.03-(p.nd||0),.505,0,1]],W=[...U.map(([u,y,nx,ny])=>[(u<0?xl:L)+(u<0?u:u*.72),y*h,-nx,ny]),...U.map(([u,y,nx,ny])=>[(u<0?xr:R)-u,y*h,nx,ny]).reverse()];b=k.p.length/3;W.forEach(q=>put(k,p,q[0],q[1],A,q[2],q[3]));if(pk>=0){link(k,pk,b,8);link(k,pk+8,b+8,8);}pk=b;if(p.X)continue;
     // 燈座旁的電纜管線(兩側各兩支)
     const nb=[];for(const sd of [-1,1])for(const y of [TUN.ly+.38,TUN.ly+.50]){const o=archAt(A,y,sd)-sd*.09,s=d.p.length/3;for(let j=0;j<6;j++){const a=j/5*6.283;put(d,p,o+.032*Math.cos(a),y+.032*Math.sin(a),A,Math.cos(a),Math.sin(a));}nb.push(s);}if(pd.length)nb.forEach((s,i)=>link(d,pd[i],s,6));pd=nb;}
   return[[w,M.wall],[k,M.walk],[d,M.dark]];}
@@ -1854,7 +1876,7 @@ function poleSigns(list,{base=2.2,gap=.03,own=false,far=false}={}){const A=new M
 /* 名稱 → 一支桿上的牌(由上往下) */
 const POLE_SET={
   南3:[PS.dir('南','SOUTH'),PS.plum()],北3:[PS.dir('北','NORTH'),PS.plum()],速:[PS.max('90'),PS.min('60')],隧號:[PS.tri('隧道'),PS.tri('號誌')],隧匯:[PS.tri('隧道'),PS.tri('匯入')],匯入:[PS.tri('匯入')],照相:[PS.tri('照相')],
-  頭燈:[PS.lamp(),PS.tab('隧道路段')],公車:[PS.noCar(),PS.bus(),PS.tab('路肩',{h:.62,w:.40})],
+  頭燈:[PS.lamp(),PS.tab('隧道路段')],景美口:[PS.tri('照相'),PS.lamp(),PS.tab('隧道路段')],公車:[PS.noCar(),PS.bus(),PS.tab('路肩',{h:.62,w:.40})],
   ...Object.fromEntries([25,40,50,60].map(n=>['匝'+n,[PS.max(''+n),PS.tab('匝道限速')]])),
   速降:[PS.col('前方','速限降低','or',{w:.95,h:1.85})],路肩:[PS.one('禁行路肩','rd',{h:2.1,z:.40})],靠左:[PS.col('前方入口易壅塞','小型車請靠左','or',{w:1.0,h:2.9})],隧禁:[PS.col('隧道內禁止','變換車道','rd',{w:1.0,h:2.3})],
   外90:[PS.max('90'),PS.tab('外二車道',{w:.46,h:1.25})],
@@ -2095,13 +2117,52 @@ function muzhaPlant(){const T=new MB(),B=new MB(),K=new MB(),C=new MB(),G=new MB
   C.tube([-.10,0,-.55],[-.10,H+1.35,-.55],.045,v=>mul([.34,.33,.27],.6+.7*n2(v.y*2,1)),10);for(const y of [.9,2.6,4.4])C.box(.14,.04,.12,-.05,y,-.55,[.40,.40,.36]);C.tube([-.06,3.9,-3.4],[-.06,0,-3.4],.055,[.40,.42,.34],10);C.tube([-.05,4.6,-.6],[-.05,4.6,-D+.3],.018,[.24,.25,.22],6);
   // 屋頂基地台天線:兩排鋼管架、平板天線、射頻模組、避雷針
   const gv=[.46,.48,.47],beige=[.52,.47,.34],gray=[.50,.52,.52];for(const z of [-3.1,-4.7]){for(const y of [H+.45,H+1.25])C.tube([5.2,y,z],[11.3,y,z],.030,gv,8);for(let x=5.2;x<11.4;x+=1.22){C.tube([x,H-.5,z],[x,H+1.3,z],.035,gv,8);C.tube([x,H+1.2,z],[x+.1,H-.5,z-.9],.022,gv,6);}}
-  for(let i=0;i<19;i++){const z=i%2?-4.7:-3.1,x=5.3+i*.325+(R()-.5)*.1,h=.85+1.0*R(),y=H+1.15+1.35*R(),old=R()<.42;C.tube([x,H-.5,z+.06],[x,y+h*.6,z+.06],.026,gv,8);panelAnt(C,x,y,z+.06,(R()-.5)*1.7,h,.20+.10*R(),old?beige:gray);if(i%3===0)C.box(.22,.32,.14,x+.13,H+.95,z+.18,[.50,.51,.49]);if(i%4===1)C.tube([x,y+h*.6,z+.06],[x,y+h*.6+.9,z+.06],.008,gv,5);cableRun(K,[[x+.03,y-h*.5,z+.1],[x+.09,H+.6,z+.15],[x+.25,H-.42,z+.3],[x+1.3,H-.45,-1.6]],2,.012,.028);}
+  for(let i=0;i<19;i++){const z=i%2?-4.7:-3.1,x=5.3+i*.325+(R()-.5)*.1,h=.85+1.0*R(),y=H+1.15+1.35*R(),old=R()<.70;C.tube([x,H-.5,z+.06],[x,y+h*.6,z+.06],.026,gv,8);panelAnt(C,x,y,z+.06,(R()-.5)*1.7,h,.20+.10*R(),old?beige:gray);if(i%3===0)C.box(.22,.32,.14,x+.13,H+.95,z+.18,[.50,.51,.49]);if(i%4===1)C.tube([x,y+h*.6,z+.06],[x,y+h*.6+.9,z+.06],.008,gv,5);cableRun(K,[[x+.03,y-h*.5,z+.1],[x+.09,H+.6,z+.15],[x+.25,H-.42,z+.3],[x+1.3,H-.45,-1.6]],2,.012,.028);}
   cableRun(K,[[5.6,H-.40,-2.1],[9,H-.38,-1.9],[13,H-.36,-1.6],[14.8,H+.05,-1.0]],8,.017,.036);
   // 鐵絲網圍籬(接到屋角與正面)、門
   const GR=[.44,.46,.44];chainLink([[2.9,1.25],[-4.4,1.25]],1.35,o,G,linkMat());chainLink([[2.9,1.25],[2.9,.1]],1.35,o,G,linkMat());chainLink([[-4.4,1.25],[-5.6,-6.8]],1.35,o,G,linkMat());for(const [x,w] of [[-5.05,1.1]]){for(const y of [.12,.75,1.55])C.box(w,.045,.03,x,y,1.25,GR);for(const s of [-1,0,1])C.box(.045,1.5,.03,x+s*w/2,.82,1.25,GR);}
   // 牆腳與圍籬邊的雜草
-  for(let i=0;i<260;i++){const x=-6+R()*23,z=1.15+R()*1.5-(x>3?R()*.9:0);grassTuft(LF,x,-.10,z,.18+R()*.34,7,R,[.085,.145,.035]);}for(let i=0;i<20;i++)taroBush(LF,-4+R()*5.5,-.08,.3-R()*3.2+(R()<.4?1.6:0),R,7,.5+R()*.5);
+  for(let i=0;i<260;i++){const x=-6+R()*23,z=1.15+R()*1.5-(x>3?R()*.9:0);grassTuft(LF,x,-.10,z,.18+R()*.34,7,R,[.085,.145,.035]);}for(let i=0;i<7;i++)taroBush(LF,-4+R()*5.5,-.08,.3-R()*3.2+(R()<.4?1.6:0),R,7,.5+R()*.5);
   o.push([T.geo(),M.wall],[B.geo(),m.conc],[C.geo(),m.galv],[K.geo(),m.metal],[G.geo(),m.metal],[LF.geo(),M.leaf]);return o;}
+/* 補件第 2 批(2027-01-02 依街景):31 安坑新店右線立牌、ETC 旁白色機櫃、邊坡階梯、排水陡槽、橋號小牌、洞內凹門與樁號牌、山坡上的白色樓房 */
+Object.assign(GS,{安坑新店右線:{k:'gsAnkXdR',w:4.3,h:4.35,tab:['31','安坑'],draw(P){const {w,h}=this;P.bg(GREEN2,'#e6ebe8',.035,.05);P.t('安坑',w*.265,h*.455,.60,{gap:.52});P.t('Ankeng',w*.265,h*.645,.40,{font:LAT,gap:.045,wx:1.05});P.t('新店',w*.765,h*.475,.60,{gap:.38});P.t('Xindian',w*.765,h*.655,.38,{font:LAT,gap:.04,wx:1.05});P.line(w*.535,h*.42,h*.73);P.t('右線',w*.53,h*.80,.54,{gap:.62});P.t('RIGHT LANE',w*.52,h*.93,.34,{font:LAT,gap:.07,wx:1.1});}}});
+// 戶外機櫃:米白烤漆、雙面門、把手盒、電表箱與線管,立在混凝土平台上
+function roadCabinet(){const A=new MB(),C=new MB(),w=1.75,h=2.3,d=1.25,c=v=>mul([.66,.65,.58],.86+.22*n2(v.x*3+v.z*2,v.y*1.6)),g=[.40,.42,.41];C.box(3.9,.55,2.1,.3,-.14,0,v=>mul([.34,.33,.29],.7+.6*n2(v.x*2,v.y*3+v.z)));A.box(w,h,d,0,h/2+.16,0,c);A.box(w+.10,.07,d+.10,0,h+.19,0,mul([.50,.50,.46],1));A.box(w+.02,.10,d+.02,0,.19,0,g);
+  for(const x of [-w/2+.01,w/2-.01])A.box(.045,h-.1,.03,x,h/2+.2,d/2,[.42,.42,.38]);A.box(.012,h-.35,.012,-.05,h/2+.16,d/2+.002,[.16,.16,.15]);A.box(.16,.24,.05,.34,1.12,d/2+.02,[.50,.50,.47]);A.box(.05,.10,.03,.34,1.12,d/2+.055,[.12,.12,.12]);for(const y of [.55,1.3,2.05])A.box(.03,.12,.03,-w/2+.07,y,d/2+.02,[.35,.35,.33]);
+  A.box(.10,.36,.52,w/2+.05,1.85,-.05,[.58,.57,.52]);A.box(.05,.22,.20,w/2+.13,1.88,.02,[.20,.21,.21]);A.tube([w/2+.05,1.67,.1],[w/2+.05,.2,.1],.022,g,8);A.tube([w/2+.05,2.03,-.1],[w/2+.05,2.75,-.1],.022,g,8);for(let i=0;i<8;i++)A.box(.007,.03,.55,-w/2-.004,1.72+i*.05,0,[.30,.30,.28]);
+  for(const x of [1.25,1.75,2.2])A.tube([x,.1,-.95],[x,1.15,-.95],.024,g,8);for(const y of [.65,1.13])A.tube([.95,y,-.95],[2.2,y,-.95],.022,g,8);A.tube([2.2,.1,-.95],[2.2,.1,.9],.02,g,6);for(const y of [.65,1.13])A.tube([2.2,y,-.95],[2.2,y,.9],.022,g,8);A.tube([2.2,.1,.9],[2.2,1.15,.9],.024,g,8);const m=detailMats();return[[A.geo(),m.metal],[C.geo(),m.conc]];}
+// 邊坡檢修階梯:h(x,z) 為坡面高,沿 (x0,z0)→(x1,z1) 逐階往上,兩側白鐵扶手
+function slopeStair(h,[x0,z0],[x1,z1],w=1.05){const C=new MB(),A=new MB(),L=Math.hypot(x1-x0,z1-z0),dx=(x1-x0)/L,dz=(z1-z0)/L,ry=Math.atan2(-dz,dx),t=.27,n=Math.floor(L/t),Y=[];let y=h(x0,z0)+.05;for(let i=0;i<=n;i++){const q=h(x0+dx*i*t,z0+dz*i*t);y=Math.max(y,Math.min(y+.24,q+.16));Y.push(y);}
+  const c=v=>mul([.46,.45,.40],.62+.6*n2(v.x*2.7+v.z,v.y*3)),at=(i,o)=>[x0+dx*i*t-dz*o,z0+dz*i*t+dx*o];for(let i=0;i<=n;i++){const [x,z]=at(i,0);C.box(t+.03,1.1,w,x,Y[i]-.55,z,c,0,ry);}
+  for(const o of [-w/2-.10,w/2+.10])for(let i=0;i<n;i+=4){const j=Math.min(n,i+4),[a,b]=at(i,o),[p,q]=at(j,o);C.tube([a,Y[i]-.2,b],[p,Y[j]-.2,q],.16,c,6);}
+  const wh=v=>mul([.72,.73,.70],.8+.25*n2(v.x*6,v.y*6));for(const o of [-w/2-.02,w/2+.02]){let P=null;for(let i=0;i<=n;i+=5){const [x,z]=at(i,o);A.tube([x,Y[i]-.1,z],[x,Y[i]+.98,z],.024,wh,8);if(P)for(const v of [.5,.97])A.tube([P[0],P[1]+v,P[2]],[x,Y[i]+v,z],.021,wh,8);P=[x,Y[i],z];}}const m=detailMats();return[[C.geo(),m.conc],[A.geo(),m.galv]];}
+// 混凝土排水陡槽:U 形斷面沿坡往上
+function slopeChute(h,x0,x1,w=2.0){const C=new MB(),n=Math.max(2,Math.round((x1-x0)/.6)),c=v=>mul([.44,.43,.38],.5+.75*n2(v.x*1.9,v.z*4+v.y)),Y=i=>h(x0+(x1-x0)*i/n,0);for(let i=0;i<n;i++){const a=Y(i),b=Y(i+1),x=x0+(x1-x0)*(i+.5)/n,dx=(x1-x0)/n,l=Math.hypot(dx,b-a)+.02,r=Math.atan2(b-a,dx),y=(a+b)/2;C.box(l,.5,w,x,y-.16,0,v=>mul([.25,.245,.20],.5+.8*n2(v.x*3,v.z*2)),0,0,r);for(const s of [-1,1])C.box(l,1.15,.20,x,y+.10,s*(w/2+.1),c,0,0,r);if(i%3===1)C.box(.16,.14,w,x,y+.14,0,c,0,0,r);}C.box(.25,1.2,w+.6,x0-.1,Y(0)-.1,0,c);return[[C.geo(),detailMats().conc]];}
+// 橋號小牌:白底黑字
+function bridgePlate(t){const A=new MB(),w=.42,h=.16;A.box(w,h,.004,0,h/2+.02,0,[.5,.52,.51]);A.box(.20,.05,.05,0,.02,-.03,[.42,.44,.43]);return[[A.geo(),detailMats().galv],filmFace(w,h,P=>{P.bg('#e4e6e0','#4a4f50',.006,.01);P.t(t,w*.5,h*.53,.085,{c:'#1b1e20',font:LAT,wx:1,gap:.008});},0,h/2+.02,.005,3)];}
+// 隧道壁:綠底樁號牌 / 凹室裡的灰鐵門、灰白告示牌與銅色銘板
+const TPM=new Map();function wallGlow(w,h,draw,k){let m=TPM.get(k);if(!m){const c=document.createElement('canvas');c.width=256;c.height=Math.round(256*h/w);draw(c.getContext('2d'),c.width,c.height);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=maxAniso;TPM.set(k,m=new THREE.MeshBasicMaterial({map:t}));}return[new THREE.PlaneGeometry(w,h),m];}
+function tunnelKm(t){const [a,b]=t.split('.');const A=new MB();A.box(.52,.30,.012,0,0,-.01,[.10,.095,.07]);return[[A.geo(),detailMats().glow],wallGlow(.50,.28,(g,w,h)=>{g.fillStyle='#4c8f55';g.fillRect(0,0,w,h);g.strokeStyle='#c9cf9a';g.lineWidth=4;g.strokeRect(6,6,w-12,h-12);g.fillStyle='#efe6b8';g.textBaseline='alphabetic';g.font='700 70px "Bahnschrift","Arial",sans-serif';g.fillText(a+'.',52,h*.68);g.font='700 104px "Bahnschrift","Arial",sans-serif';g.fillText(b,150,h*.76);},'km'+t)];}
+function nicheDoor(){const A=new MB(),k=.62,c=mul([.20,.19,.16],k*1.6);A.box(1.02,2.16,.05,0,1.08,0,mul(c,.55));A.box(.90,2.05,.05,0,1.04,.02,v=>mul(c,.9+.25*n2(v.x*4,v.y*1.2)));for(let i=0;i<9;i++)A.box(.46,.035,.02,0,.34+i*.055,.05,mul(c,.5),.6);A.box(.04,.16,.04,.36,1.06,.06,mul(c,.35));for(const y of [.35,1.1,1.85])A.box(.03,.13,.03,-.47,y,.04,mul(c,.5));return[[A.geo(),detailMats().glow],((q)=>(q[0].translate(1.05,1.55,.01),q))(wallGlow(.46,.30,(g,w,h)=>{g.fillStyle='#b5a98a';g.fillRect(0,0,w,h);g.fillStyle='#4a4233';for(let i=0;i<4;i++)g.fillRect(26,28+i*34,w-52-(i%3)*34,9);},'nd')),((q)=>(q[0].translate(-1.05,1.15,.01),q))(wallGlow(.62,.62,(g,w,h)=>{g.fillStyle='#8d8068';g.fillRect(0,0,w,h);g.strokeStyle='#4c4434';g.lineWidth=9;g.strokeRect(5,5,w-10,h-10);},'nd2'))];}
+// 山坡上的白色樓房:四層白牆、灰框分割、紅色鐵皮簷與屋頂圍欄
+function hillHouse(){const B=new MB(),R=new MB(),G=new MB(),W=13,D=10,H=13,wh=v=>mul([.74,.74,.70],.80+.26*n2(v.x*.8+v.z*.5,v.y*.35)),fr=[.40,.41,.39],red=v=>mul([.42,.10,.07],.75+.5*n2(v.x*3,v.z*3));B.box(W,H,D,0,H/2-3,0,wh);for(let f=0;f<4;f++){const y=-3+f*3.25;B.box(W+.12,.16,D+.12,0,y+3.2,0,[.56,.56,.52]);for(const x of [-W*.28,W*.22]){B.box(2.6,1.5,.06,x,y+1.7,D/2+.02,[.05,.06,.07]);for(const s of [-1,0,1])B.box(.06,1.55,.10,x+s*1.28,y+1.7,D/2+.04,fr);B.box(2.7,.06,.12,x,y+2.46,D/2+.05,fr);B.box(2.7,.06,.12,x,y+.94,D/2+.05,fr);}for(const z of [-2.4,2.2]){B.box(.06,1.3,1.9,-W/2-.02,y+1.75,z,[.05,.06,.07]);B.box(.9,.07,2.5,-W/2-.45,y+2.62,z,red,0,0,.22);for(let i=0;i<9;i++)G.box(.02,1.3,.02,-W/2-.32,y+1.7,z-1+i*.25,[.45,.46,.45]);}}
+  R.box(W*.46,.10,D+1.6,-W*.30,H-2.1,0,red,0,0,.30);R.box(W*.40,.10,D+1.6,W*.36,H-2.3,0,red,0,0,-.32);for(let i=0;i<14;i++)R.box(.03,.05,D+1.62,-W*.30-2.8+i*.43,H-2.03+(i-6.5)*.13,0,mul([.3,.08,.06],1),0,0,.30);B.box(W*.55,2.5,D*.6,.3,H-1.9,0,wh);for(const z of [-1,1]){for(const y of [.55,1.05])G.tube([-W*.24,H-.65+y,z*D*.29],[W*.3,H-.65+y,z*D*.29],.02,[.5,.52,.5],6);for(let i=0;i<20;i++)G.box(.018,1.05,.018,-W*.24+i*W*.0284,H-.1,z*D*.29,[.5,.52,.5]);}const m=detailMats();return[[B.geo(),m.conc],[R.geo(),m.metal],[G.geo(),m.galv]];}
+/* W 型護欄搭接混凝土護欄:鋼板由立柱線平順移到混凝土側面,末端魚尾形(波谷內凹),以螺栓鎖住(街景 32K+240、35K+772) */
+function wRailStrip(x0,x1,zf,dy,s0,s1,sx=1,ox=0){const M=wBeamParts(),G=new MB(),H=W_PROF.length,yr=WB.yc+WB.rise+dy,X=[],n=Math.ceil((x1-x0)/.05);for(let i=0;i<=n;i++)X.push(x0+(x1-x0)*i/n);if(s1)X.push(x1-.012,x1-.03,x1-.07,x1-.09);if(s0)X.push(x0+.012,x0+.03,x0+.07,x0+.09);X.sort((a,b)=>a-b);
+  const cut=y=>.125*Math.exp(-((y/.040)**2))+.055*sst(.118,.157,Math.abs(y)),W=X.length;
+  const pt=(x,p,b)=>{const c=cut(p.y),q=Math.max(s0?x0+c:x0,Math.min(s1?x1-c:x1,x)),fl=1-.38*(s1?sst(x1-.45,x1-.08,x):0)-.38*(s0?sst(x0+.45,x0+.08,x):0);return[sx*q+ox,yr+p.y,zf(q)+p.z*fl-(b?WB.t:0)];};
+  for(const b of [0,1]){const o=G.p.length/3;for(const x of X)for(const p of W_PROF){const q=pt(x,p,b);G.p.push(...q);G.n.push(0,b?-p.ny:p.ny,b?-p.nz:p.nz);G.u.push((x+1.3)/3.2,p.v/W_T);const k=b?.55:1;G.c.push(k,k,k);}
+    for(let i=1;i<W;i++)for(let j=1;j<H;j++){const a=o+(i-1)*H+j-1,d=o+i*H+j-1;(b!==(sx<0?1:0))?G.i.push(a,a+1,d+1,a,d+1,d):G.i.push(a,d+1,a+1,a,d,d+1);}}
+  const m=wRailStrip.m||(wRailStrip.m=Object.assign(M.rail[1].clone(),{side:THREE.DoubleSide})),O=[[G.geo(),m]];
+  const B=(x,y)=>{const a=wAt(y);for(const [g0,mt,k] of [[M.head,M.bolt,1.7]]){const g=g0.clone();g.rotateX(Math.PI/2);g.scale(k,k,1.25);g.translate(sx*x+ox,yr+y,zf(x)+a.z*.66+.002);O.push([g,mt]);}};
+  if(s1)for(const x of [x1-.20,x1-.42])for(const y of [-.112,-.046,.046,.112])B(x,y);if(s0)for(const x of [x0+.20,x0+.42])for(const y of [-.112,-.046,.046,.112])B(x,y);return O;}
+// out=true:往 +x 搭上去;型 0 一般、1 高架矮段(鋼板降低)、2 下層第二道
+const W_LAP=[[.112,0,1.45],[.222,0,.62],[.285,-.315,.60],[.112,0,.60],[.222,0,.62]];
+function wLap(kind=0,out=true){const [dz,dy,l1]=W_LAP[kind],f=x=>.003+dz*sst(.25,1.9,x);return wRailStrip(0,2+l1,f,0,false,true,out?1:-1,out?0:2).map(([g,m])=>{if(dy){const P=g.attributes.position;for(let i=0;i<P.count;i++){const x=out?P.getX(i):2-P.getX(i);P.setY(i,P.getY(i)+(kind===2?dy:dy*sst(.1,1.9,x)));}P.needsUpdate=true;}
+  // 型 4:板尾噴紅漆(街景 北上 25K+897)
+  if(kind===4&&g.attributes.color){const P=g.attributes.position,C=g.attributes.color,xe=2+l1;for(let i=0;i<P.count;i++){const x=out?P.getX(i):2-P.getX(i),y=P.getY(i),h=.5+.5*Math.sin(x*61+y*47)*Math.sin(y*83-x*23),a=sst(xe-.42,xe-.16,x+(h-.5)*.22);C.setXYZ(i,C.getX(i)*(1+.35*a),C.getY(i)*(1-.80*a),C.getZ(i)*(1-.82*a));}C.needsUpdate=true;}return[g,m];});}
+// 護燈座的短護板:兩端都是魚尾
+function wShort(len,hi){const [dz,dy]=W_LAP[hi?1:0];return wRailStrip(0,len,()=>dz+.01,dy,true,true);}
 /* ───── 電子看板門架第 2 版(2027-01-01,依街景 21.7K、17.1K、41.0K):圓管箱型桁架、看板平台、欄杆走道、籠梯、逐點彩色字幕 ───── */
 const VC={r:'#ff2a20',y:'#f4ff3a',g:'#22ff3a',w:'#f4f6ff',b:'#3a8cff'},VMX=238,VMY=64;
 /* 一行=[[顏色,文字]…];圖='工'(施工三角)|'1'(國道 1 號梅花章,放在該行最前) */
